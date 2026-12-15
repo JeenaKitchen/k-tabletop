@@ -19,7 +19,7 @@ export const themeConfig = [
     name: "Weekend Korean BBQ at Home",
     koreanName: "주말 삽결살 파티",
     notionThemeName: "Weekend Korean BBQ at Home",
-    description: "After cooking all week, Mum could take it easy on samgyeopsal and beef weekends. The table filled up with lettuce, perilla leaves, mushrooms and rinsed kimchi, while Dad grilled and showed me how. I'm not sure he was a grill master, but I can still hear that "Ahh, that hits the spot!"",
+    description: "After cooking all week, Mum could take it easy on samgyeopsal and beef weekends. The table filled up with lettuce, perilla leaves, mushrooms and rinsed kimchi, while Dad grilled and showed me how. I'm not sure he was a grill master, but I can still hear that 'Ahh, that hits the spot!'",
     koreanDescription: "일주일 내내 주방에서 고생하신 엄마가 유일하게 쉴 수 있는 날, 바로 삼겹살과 소고기를 굽는 주말이었어요. 식탁 위엔 상추, 깻잎, 버섯에 묵은지까지 한가득 차려지고, 아빠는 고기를 구우며 저에게 굽기 비법을 전수해 주셨죠. 아빠가 진짜 '고기 굽기 장인'이었는지는 잘 모르겠지만, 고기 한 점에 '캬,좋다' 하시던 아빠의 감탄사는 지금도 귓가에 생생해요.",
     background: "/Themes/weekend-bbq-home.png",
     // video: "/Videos/korean-bbq.mp4",
@@ -59,18 +59,6 @@ export const themeConfig = [
     video: "/Videos/grandmother-house.mp4",
     sound: "/Sounds/korean-grandmother-house.mp3",
     dishes: staticThemes.find(t => t.name === "Grandmother's House")?.dishes || []
-  },
-  {
-    name: "Korean Dining Room",
-    hidden: true,
-    koreanName: "한국 가정식",
-    notionThemeName: "Korean Dining Room",
-    description: "Experience the warmth of a typical Korean home meal with a spread of side dishes, soups, meats, and stews. Set in a nostalgic 2000s dining room, the scene brings back the sounds and feelings of everyday family life.",
-    koreanDescription: "일주일 내내 주방에서 고생하신 엄마가 유일하게 쉴 수 있는 날이 바로 삼겹살파티하는 주말이었어요. 식탁 위엔 상추, 깻잎, 버섯에 묵은지까지 한가득 차려지고, 아빠는 고기를 구우며 저에게 굽기 비법을 전수해 주셨죠. 아빠가 진짜 '고기 굽기 장인'이었는지는 잘 모르겠지만, 고기 한 점에 "캬, 죽인다!" 하시던 아빠의 감탄사는 지금도 귓가에 생생해요.",
-    /*background: "/Themes/korean-dining-room.jpg",*/
-    video: "/Videos/korean-dining-room.mp4",
-    sound: "/Sounds/korean-dining-room.mp3",
-    dishes: staticThemes.find(t => t.name === "Korean Dining Room")?.dishes || []
   },
   {
     name: "Namdaemun Market",
