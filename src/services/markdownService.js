@@ -141,6 +141,7 @@ class MarkdownService {
     // Map theme names to folder names
     const themeNameToFolder = {
       'Cafe in Seoul': 'korean-cafe',
+      'Weekend Korean BBQ at Home': 'korean-bbq-restaurant',
       'Grandmother\'s House': 'korean-grandmother\'s-house'
     };
     
@@ -236,7 +237,8 @@ class MarkdownService {
   async getRecipe(themeName, recipeFileName) {
     // Map theme names to folder names
     const themeNameToFolder = {
-      'Cafe in Seoul': 'korean-cafe',
+            'Cafe in Seoul': 'korean-cafe',
+      'Weekend Korean BBQ at Home': 'korean-bbq-restaurant',
       'Grandmother\'s House': 'korean-grandmother\'s-house'
     };
     
