@@ -126,8 +126,8 @@
 }
 
 .theme-description.open {
-  max-height: 200px;
-  padding: 15px 20px 20px 20px;
+  max-height: 600px;
+  padding: 20px;
 }
 
 .theme-description p {
