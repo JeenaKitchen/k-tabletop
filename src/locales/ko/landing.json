@@ -1,23 +1,34 @@
 {
   "hero": {
     "title": "G'day and 안녕하세요!",
-    "description": "Jeena’s Kitchen 지나키친은 집밥과 함께 가족과 이웃으로 연결된 따뜻한 일상이 가득한 공간입니다.",
-    "ctaButton": "레시피 보러가기"
+    "description": "지나키친은 아홉 가지 요리 테마를 통해 레시피를 인터랙티브하게 따라 할 수 있는 공간입니다. 한국 여행을 온 것처럼 느껴지도록, 생생한 오디오와 영상과 함께 요리를 탐험해 보세요.",
+    "ctaButton": "레시피 보러가기",
+    "youtubeCtaButton": "유튜브에서 보기"
   },
   "animationGrid": {
-    "title": "한국 밥상 레시피",
+    "title": "9가지 테마로 탐험하는 한국 레시피",
     "description": "다양한 한국의 식문화와 밥상 레시피를 인터렉티브하게 경험해 보세요.",
-    "ctaButton": "지금 둘러보기"
+    "ctaButton": "한국 밥상 레시피 둘러보기",
+    "image1Alt": "추석 한국 밥상 레시피 장면",
+    "image2Alt": "추석 한국 밥상 요리 미리보기",
+    "image3Alt": "추석 한국 밥상 요리 디테일",
+    "image4Alt": "추석 한국 밥상 차림"
   },
   "thingsWeLove": {
     "title": "내가 사랑하는 것들",
     "description": "집밥을 함께 나누고 감사하는 순간들. 이웃에게 인사하기, 집에서 요리하기, 음식을 나누며 감사하는 것 — 소박하지만 가장 평화롭고 행복한 일상입니다.",
     "ctaButton": "소개 보기"
   },
+  "kitchenStory": {
+    "title": "지나키친 이야기",
+    "description": "2014년, 저는 캐리어 두 개와 고향에 대한 그리움만 들고 시드니에 도착했어요. 된장찌개 한 냄비가 지나키친의 시작이었고, 한국 집밥으로 가족과 이웃, 커뮤니티를 연결하는 공간이 되었습니다.",
+    "ctaButton": "이야기 읽기",
+    "imageAlt": "시드니에 도착한 지나"
+  },
   "whatICook": {
     "title": "요리하는 일상",
     "description": "새벽 도시락부터 따뜻한 저녁 식사까지 — 유투브 영상에 담긴 제 일상 요리를 만나보세요.",
-    "ctaButton": "더 알아보기",
+    "ctaButton": "유튜브에서 보기",
     "badge": "Jeena in Sydney",
     "reels": [
       { "title": "시부모님과 6주 살기 - 시부모님에게 아침상 차려드리기" },

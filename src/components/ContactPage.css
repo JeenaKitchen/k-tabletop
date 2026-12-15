@@ -19,5 +19,5 @@
 
 .contact-page .contact-me-cta,
 .contact-page .contact-me-cta-secondary {
-  padding: 12px 24px;
+  padding: var(--button-padding);
 }

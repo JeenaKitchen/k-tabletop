@@ -280,8 +280,7 @@ export const themes = [
   {
     name: "Korean BBQ Restaurant",
     background: "/Themes/korean-bbq-restaurant.jpg",
-    video: "/Videos/korean-bbq-restaurant.mp4",
-    sound: "/Sounds/korean-bbq-restaurant.mp3",
+    video: "/Videos/korean-bbq.mp4",
     dishes: [
       {
         name: "Korean BBQ",
@@ -375,65 +374,6 @@ export const themes = [
           }
         ],
         youtubeUrl: "https://youtu.be/YvcoCSgL5pY?si=RMu3cGEwrP0_oDsw",
-      },
-      {
-        name: "Nangmyeon",
-        koreanName: "냉면",
-        image: "/Dishes/nang-myeon.png",
-        modalImage: "/modal-images/nang-myeon.jpg",
-        description: "Cold buckwheat noodles in chilled broth with cucumber and pear. Perfect for hot summer days.",
-        koreanDescription: "시원한 육수에 메밀면과 오이, 배를 넣은 냉면. 더운 여름날에 완벽한 음식입니다.",
-        cookingTime: "15 mins",
-        koreanCookingTime: "15분",
-        categories: ["Main Dish", "Beverage"],
-        koreanCategories: ["메인 요리", "음료"],
-        timePortion: "15 mins • 2 servings",
-        koreanTimePortion: "15분 • 2인분",
-        ingredients: [
-          "200g buckwheat noodles",
-          "4 cups cold beef broth",
-          "1/2 cucumber, julienned",
-          "1/2 Asian pear, julienned",
-          "2 hard-boiled eggs, halved",
-          "2 tbsp vinegar",
-          "1 tbsp sugar",
-          "1 tsp salt",
-          "Ice cubes",
-          "Sesame seeds for garnish"
-        ],
-        koreanIngredients: [
-          "메밀면 200g",
-          "차가운 소고기 육수 4컵",
-          "오이 1/2개 (채썰기)",
-          "배 1/2개 (채썰기)",
-          "삶은 계란 2개 (반으로 자르기)",
-          "식초 2큰술",
-          "설탕 1큰술",
-          "소금 1작은술",
-          "얼음",
-          "깨 (장식용)"
-        ],
-        instructions: [
-          {
-            stepName: "Prepare noodles",
-            koreanStepName: "면 준비",
-            description: "Cook buckwheat noodles according to package instructions. Rinse under cold water and drain.",
-            koreanDescription: "메밀면을 포장지 설명에 따라 삶아주세요. 찬물에 헹구고 물기를 빼주세요."
-          },
-          {
-            stepName: "Make cold broth",
-            koreanStepName: "시원한 육수 만들기",
-            description: "Mix cold beef broth with vinegar, sugar, and salt. Add ice cubes to keep it cold.",
-            koreanDescription: "차가운 소고기 육수에 식초, 설탕, 소금을 넣고 섞어주세요. 차갑게 유지하기 위해 얼음을 넣어주세요."
-          },
-          {
-            stepName: "Assemble and serve",
-            koreanStepName: "완성하고 내놓기",
-            description: "Place noodles in bowls, add cucumber and pear, top with egg halves. Pour cold broth over and garnish with sesame seeds.",
-            koreanDescription: "그릇에 면을 넣고 오이와 배를 올린 후 계란 반쪽을 얹어주세요. 차가운 육수를 부어 깨를 뿌려 완성하세요."
-          }
-        ],
-        recipeUrl: "https://www.jeenaskitchen.store/"
       },
       {
         name: "Doenjang Stew",
@@ -561,69 +501,6 @@ export const themes = [
         ],
         recipeUrl: "https://youtu.be/JMe9f_1cDXU?si=HD_ferSL_SQoDkT4"
       },
-      {
-        name: "Gyeran Jjim",
-        koreanName: "계란찜",
-        image: "/Dishes/gyeran-jjim.png",
-        modalImage: "/modal-images/gyeran-jjim.jpg",
-        description: "Steamed egg custard with green onions and carrots. A light and fluffy side dish for any meal.",
-        koreanDescription: "대파와 당근이 들어간 부드러운 계란찜. 어떤 식사에도 어울리는 가벼운 반찬입니다.",
-        cookingTime: "10 mins",
-        koreanCookingTime: "10분",
-        categories: ["Side Dish", "Entree"],
-        koreanCategories: ["반찬", "메인 요리"],
-        timePortion: "10 mins • 4 servings",
-        koreanTimePortion: "10분 • 4인분",
-        ingredients: [
-          "6 large eggs",
-          "1/2 cup water",
-          "1/2 cup milk",
-          "2 green onions, chopped",
-          "1/2 carrot, diced",
-          "1 tsp salt",
-          "1/2 tsp sugar",
-          "1 tbsp sesame oil",
-          "1 tsp sesame seeds"
-        ],
-        koreanIngredients: [
-          "계란 6개",
-          "물 1/2컵",
-          "우유 1/2컵",
-          "대파 2대 (썰어서)",
-          "당근 1/2개 (깍둑썰기)",
-          "소금 1작은술",
-          "설탕 1/2작은술",
-          "참기름 1큰술",
-          "깨 1작은술"
-        ],
-        instructions: [
-          {
-            stepName: "Prepare ingredients",
-            koreanStepName: "재료 준비",
-            description: "Beat eggs with water and milk. Chop green onions and dice carrots.",
-            koreanDescription: "계란을 물과 우유와 함께 풀어주세요. 대파는 썰고 당근은 깍둑썰기해주세요."
-          },
-          {
-            stepName: "Mix and season",
-            koreanStepName: "섞고 간 맞추기",
-            description: "Add green onions, carrots, salt, and sugar to the egg mixture. Mix well.",
-            koreanDescription: "계란물에 대파, 당근, 소금, 설탕을 넣고 잘 섞어주세요."
-          },
-          {
-            stepName: "Steam the eggs",
-            koreanStepName: "계란 찌기",
-            description: "Pour mixture into a heatproof bowl. Steam for 8-10 minutes until set.",
-            koreanDescription: "혼합물을 내열용 그릇에 부어주세요. 8-10분간 찌서 굳혀주세요."
-          },
-          {
-            stepName: "Finish and serve",
-            koreanStepName: "완성하고 내놓기",
-            description: "Drizzle with sesame oil and sprinkle sesame seeds. Serve hot.",
-            koreanDescription: "참기름을 뿌리고 깨를 뿌려주세요. 뜨거운 상태로 내놓으세요."
-          }
-        ],
-        recipeUrl: "https://www.jeenaskitchen.store/"
-      }
     ]
   },
   {
@@ -632,59 +509,6 @@ export const themes = [
     video: "/Videos/korean-cafe.mp4",
     sound: "/Sounds/korean-cafe.mp3",
     dishes: [
-      {
-        name: "Pat-Bingsu",
-        koreanName: "팥빙수",
-        image: "/Dishes/pat-bing-su.png",
-        modalImage: "/modal-images/pat-bing-su.jpg",
-        description: "Shaved ice dessert with sweet red beans, rice cakes, and condensed milk. A refreshing summer treat.",
-        koreanDescription: "달콤한 팥과 떡, 연유가 들어간 빙수. 상쾌한 여름 디저트입니다.",
-        cookingTime: "20 mins",
-        koreanCookingTime: "20분",
-        categories: ["Dessert", "Beverage"],
-        koreanCategories: ["디저트", "음료"],
-        timePortion: "20 mins • 2 servings",
-        koreanTimePortion: "20분 • 2인분",
-        ingredients: [
-          "2 cups shaved ice",
-          "1/2 cup sweet red bean paste",
-          "1/4 cup rice cakes (tteok)",
-          "2 tbsp condensed milk",
-          "1 tbsp honey",
-          "1/4 cup mixed nuts",
-          "1 tbsp sesame seeds"
-        ],
-        koreanIngredients: [
-          "얼음 2컵 (갈아서)",
-          "팥앙금 1/2컵",
-          "떡 1/4컵",
-          "연유 2큰술",
-          "꿀 1큰술",
-          "견과류 1/4컵",
-          "깨 1큰술"
-        ],
-        instructions: [
-          {
-            stepName: "Prepare the ice",
-            koreanStepName: "얼음 준비",
-            description: "Shave ice into fine, fluffy snow-like texture using an ice shaver or food processor.",
-            koreanDescription: "얼음갈이기나 푸드프로세서를 사용해 얼음을 부드럽고 푹신한 눈처럼 갈아주세요."
-          },
-          {
-            stepName: "Add toppings",
-            koreanStepName: "토핑 올리기",
-            description: "Layer sweet red bean paste, rice cakes, and condensed milk over the shaved ice.",
-            koreanDescription: "갈아놓은 얼음 위에 팥앙금, 떡, 연유를 층층이 올려주세요."
-          },
-          {
-            stepName: "Garnish and serve",
-            koreanStepName: "장식하고 내놓기",
-            description: "Drizzle with honey, sprinkle nuts and sesame seeds. Serve immediately while cold.",
-            koreanDescription: "꿀을 뿌리고 견과류와 깨를 뿌려주세요. 차가운 상태로 바로 내놓으세요."
-          }
-        ],
-        recipeUrl: "https://www.jeenaskitchen.store/"
-      },
       {
         name: "Strawberry Chapsaltteok",
         koreanName: "딸기 찹살떡",
@@ -1931,7 +1755,7 @@ export const themes = [
   },
   {
     name: "Namdaemun Market",
-    video: "/Videos/namdaemunmarket.mp4",
+    video: "/Videos/namdaemun-market.mp4",
     dishes: [
       {
         name: "Korean Street Toast",
@@ -2261,79 +2085,7 @@ export const themes = [
     name: "Han River",
     background: "/Themes/han-gang.jpg",
     video: "/Videos/han-gang.mp4",
-    sound: "/Sounds/han-gang.mp3",
     dishes: [
-      {
-        name: "Dosirak (Nostalgic lunch box)",
-        koreanName: "옛날 도시락",
-        image: "/Dishes/dosirak.png",
-        modalImage: "/modal-images/dosirak.jpg",
-        description: "Korean lunch box with rice, meat, and various side dishes. Perfect for picnics and outdoor dining.",
-        koreanDescription: "밥과 고기, 다양한 반찬이 들어간 한국 도시락. 소풍이나 야외 식사에 완벽합니다.",
-        cookingTime: "45 mins",
-        koreanCookingTime: "45분",
-        categories: ["Main Dish", "Side Dish"],
-        koreanCategories: ["메인 요리", "반찬"],
-        timePortion: "45 mins • 2 servings",
-        koreanTimePortion: "45분 • 2인분",
-        ingredients: [
-          "2 cups cooked rice",
-          "200g bulgogi (marinated beef)",
-          "1/2 cup kimchi",
-          "1/2 cup spinach namul",
-          "1/2 cup bean sprout namul",
-          "1/2 cup carrot namul",
-          "2 eggs",
-          "1 tbsp sesame oil",
-          "1 tsp salt",
-          "1 tbsp sesame seeds"
-        ],
-        koreanIngredients: [
-          "밥 2컵",
-          "불고기 200g",
-          "김치 1/2컵",
-          "시금치 나물 1/2컵",
-          "콩나물 나물 1/2컵",
-          "당근 나물 1/2컵",
-          "계란 2개",
-          "참기름 1큰술",
-          "소금 1작은술",
-          "깨 1큰술"
-        ],
-        instructions: [
-          {
-            stepName: "Prepare rice",
-            koreanStepName: "밥 준비",
-            description: "Cook rice and mix with sesame oil and salt. Let cool to room temperature.",
-            koreanDescription: "밥을 짓고 참기름과 소금을 넣어 섞어주세요. 실온까지 식혀주세요."
-          },
-          {
-            stepName: "Cook bulgogi",
-            koreanStepName: "불고기 볶기",
-            description: "Cook marinated beef in a pan until browned and cooked through.",
-            koreanDescription: "양념된 소고기를 팬에서 갈색이 되고 익을 때까지 볶아주세요."
-          },
-          {
-            stepName: "Prepare side dishes",
-            koreanStepName: "반찬 준비",
-            description: "Blanch spinach and bean sprouts, season with sesame oil and salt. Sauté carrots with a little oil.",
-            koreanDescription: "시금치와 콩나물을 데치고 참기름과 소금으로 간을 해주세요. 당근은 기름을 조금 넣고 볶아주세요."
-          },
-          {
-            stepName: "Make egg rolls",
-            koreanStepName: "계란말이 만들기",
-            description: "Beat eggs and make thin egg rolls. Cut into strips.",
-            koreanDescription: "계란을 풀어 얇은 계란말이를 만들어주세요. 길게 썰어주세요."
-          },
-          {
-            stepName: "Pack dosirak",
-            koreanStepName: "도시락 포장",
-            description: "Arrange rice, bulgogi, kimchi, and all side dishes in lunch boxes. Sprinkle with sesame seeds.",
-            koreanDescription: "도시락통에 밥, 불고기, 김치, 모든 반찬을 예쁘게 담아주세요. 깨를 뿌려 완성하세요."
-          }
-        ],
-        recipeUrl: "https://www.jeenaskitchen.store/"
-      },
       {
         name: "Gimbap",
         koreanName: "김밥",
@@ -2582,7 +2334,7 @@ export const themes = [
   },
   {
     name: "Chuseok",
-    background: "/Themes/chuseok.jpg",
+    background: "/Videos/chuseok%20food.png",
     dishes: [
       {
         name: "Nabak Kimchi",

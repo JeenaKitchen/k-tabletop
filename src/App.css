@@ -170,7 +170,7 @@ body {
   background: linear-gradient(135deg, #007AFF 0%, #0056CC 100%);
   color: white;
   border: none;
-  padding: 12px 24px;
+  padding: var(--button-padding);
   border-radius: 12px;
   font-family: var(--font-body);
   font-size: 16px;
@@ -256,7 +256,7 @@ body {
   background: linear-gradient(135deg, #007AFF 0%, #0056CC 100%);
   color: white;
   border: none;
-  padding: 8px 16px;
+  padding: var(--button-padding);
   border-radius: 8px;
   font-family: var(--font-body);
   font-size: 13px;

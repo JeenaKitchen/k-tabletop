@@ -153,20 +153,21 @@
 }
 
 .modal-recipe-button {
-  background: linear-gradient(135deg, #000000, #000000);
+  background: var(--color-button-primary);
   color: white;
   border: none;
-  padding: 12px 24px;
-  font-size: 1.1rem;
-  border-radius: 13px;
+  padding: var(--button-padding);
+  font-size: 1rem;
+  border-radius: var(--radius-button);
   cursor: pointer;
   transition: all 0.3s ease;
-  font-weight: Semibold;
+  font-weight: var(--button-font-weight);
 }
 
 .modal-recipe-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(92, 92, 92, 0.4);
+  box-shadow: 0 5px 15px rgba(27, 58, 39, 0.4);
+  background: var(--color-button-primary-hover);
 }
 
 /* New Typography Styles */
@@ -262,10 +263,10 @@
   display: inline-block;
   background: #ff0000;
   color: white;
-  padding: 12px 24px;
-  border-radius: 8px;
+  padding: var(--button-padding);
+  border-radius: var(--radius-button);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: var(--button-font-weight);
   transition: all 0.3s ease;
   border: none;
   cursor: pointer;
@@ -402,7 +403,7 @@
   }
   
   .recipe-link-button {
-    padding: 10px 20px;
+    padding: var(--button-padding);
     font-size: 14px;
   }
 }

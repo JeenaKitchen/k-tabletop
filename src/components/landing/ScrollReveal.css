@@ -32,7 +32,9 @@
 }
 
 .scroll-reveal.animation-grid-cell .video-animation,
-.scroll-reveal.animation-grid-cell--large .video-animation {
+.scroll-reveal.animation-grid-cell--large .video-animation,
+.scroll-reveal.animation-grid-cell .animation-grid-cell-image,
+.scroll-reveal.animation-grid-cell--large .animation-grid-cell-image {
   width: 100%;
   height: 100%;
 }

@@ -8,9 +8,10 @@ import './landing/ScrollReveal.css';
 import './LandingPage.css';
 import './AboutPage.css';
 
-const VIDEO_CACHE_VERSION = '2025062315';
+const VIDEO_CACHE_VERSION = '202508071042';
 const ABOUT_STORY_IMAGE_VERSION = '2025062413';
-const HERO_VIDEO_SRC = `/animations/video/animation-1.mp4?v=${VIDEO_CACHE_VERSION}`;
+const HERO_VIDEO_SRC = `/animations/video/${encodeURIComponent('jk-video-nomusic (1).mp4')}?v=${VIDEO_CACHE_VERSION}`;
+const ABOUT_PARA3_VIDEO_SRC = `/animations/video/one-two-three.mp4?v=${VIDEO_CACHE_VERSION}`;
 const PARTNERSHIP_LOTTIE_SRC = '/animations/lottie/animation-15.json';
 const ABOUT_PARA4_LOTTIE_SRC = '/animations/lottie/about-para-4.json';
 
@@ -330,20 +331,20 @@ const AboutPage = () => {
                   {t('intro.paragraph3')}
                 </p>
               </div>
-              <div className="about-image">
-                <LottieAnimation
-                  src={ABOUT_PARA4_LOTTIE_SRC}
-                  className="about-para-4-lottie"
+              <div className="about-image about-image--para-3">
+                <VideoAnimation
+                  src={ABOUT_PARA3_VIDEO_SRC}
+                  className="about-para-3-video"
+                  muted
                 />
               </div>
             </ScrollReveal>
 
             <ScrollReveal className="about-section image-left" delay={300}>
               <div className="about-image">
-                <img
-                  src={aboutStoryImage('para-about-3.jpg')}
-                  alt={t('intro.image3Alt')}
-                  className="about-image-flip-x"
+                <LottieAnimation
+                  src={ABOUT_PARA4_LOTTIE_SRC}
+                  className="about-para-4-lottie"
                 />
               </div>
               <div className="about-text">
@@ -352,6 +353,16 @@ const AboutPage = () => {
                   {'\n\n'}
                   {t('intro.paragraph4')}
                 </p>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal className="about-story-image-below" delay={350}>
+              <div className="about-image">
+                <img
+                  src={aboutStoryImage('para-about-3.jpg')}
+                  alt={t('intro.image3Alt')}
+                  className="about-image-flip-x"
+                />
               </div>
             </ScrollReveal>
           </div>
@@ -369,6 +380,12 @@ const AboutPage = () => {
                   type="button"
                   onClick={handleInstagramCtaClick}
                 >
+                  <img
+                    src="/icons/social-media/youtube-app-white-icon.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="cta-button-icon"
+                  />
                   <span>{t('carousel.ctaButton')}</span>
                   <div className="button-shine" />
                 </button>

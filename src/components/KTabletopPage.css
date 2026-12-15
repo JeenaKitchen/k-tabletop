@@ -54,6 +54,6 @@
 .k-tabletop-page .contact-me-cta,
 .k-tabletop-page .contact-me-cta-secondary,
 .k-tabletop-page .retry-button {
-  padding: 12px 24px;
+  padding: var(--button-padding);
 }
 

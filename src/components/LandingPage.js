@@ -9,16 +9,14 @@ import ScrollReveal from './landing/ScrollReveal';
 import './landing/ScrollReveal.css';
 import './LandingPage.css';
 
-const VIDEO_CACHE_VERSION = '2025062315';
-
-const VIDEO_SOURCES = {
-  1: `/animations/video/animation-1.mp4?v=${VIDEO_CACHE_VERSION}`,
-  2: `/animations/video/animation-2.mp4?v=${VIDEO_CACHE_VERSION}`,
-  3: `/animations/video/animation-3.mp4?v=${VIDEO_CACHE_VERSION}`,
-  4: `/animations/video/animation-4.mp4?v=${VIDEO_CACHE_VERSION}`,
-  5: `/animations/video/animation-5.mp4?v=${VIDEO_CACHE_VERSION}`,
-  6: `/animations/video/animation-6.mp4?v=${VIDEO_CACHE_VERSION}`,
+const ANIMATION_GRID_IMAGES = {
+  1: '/images/k-table-chuseok-1.jpg',
+  2: '/images/k-table-chuseok-2.jpg',
+  3: '/images/k-table-chuseok-3.jpg',
+  4: '/images/k-table-chuseok-4.jpg',
 };
+
+const KITCHEN_STORY_VIDEO_SRC = `/animations/video/${encodeURIComponent('jk-video-nomusic (1).mp4')}?v=202508071042`;
 
 const LOTTIE_SOURCES = {
   hero: '/animations/lottie/landing-hero.json',
@@ -305,10 +303,25 @@ const LandingPage = () => {
             <ScrollReveal className="hero-text" delay={0}>
               <h1 className="hero-title">{t('hero.title')}</h1>
               <p className="hero-description">{t('hero.description')}</p>
-              <button className="cta-button" type="button" onClick={() => navigate('/k-tabletop')}>
-                <span>{t('hero.ctaButton')}</span>
-                <div className="button-shine" />
-              </button>
+              <div className="hero-cta-buttons">
+                <button className="cta-button" type="button" onClick={() => navigate('/k-tabletop')}>
+                  <span>{t('hero.ctaButton')}</span>
+                  <div className="button-shine" />
+                </button>
+                <button
+                  className="cta-button cta-button--secondary"
+                  type="button"
+                  onClick={() => handleSocialClick('youtube')}
+                >
+                  <img
+                    src="/icons/social-media/youtube.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="cta-button-icon"
+                  />
+                  <span>{t('hero.youtubeCtaButton')}</span>
+                </button>
+              </div>
             </ScrollReveal>
             <ScrollReveal className="hero-lottie-wrap" delay={120}>
               <LottieAnimation
@@ -320,48 +333,70 @@ const LandingPage = () => {
           </div>
         </section>
 
+        {/* Jeena's Kitchen Story */}
+        <section className="kitchen-story-section">
+          <div className="landing-section-inner">
+            <div className="kitchen-story-content">
+              <ScrollReveal className="kitchen-story-video" delay={0}>
+                <div className="kitchen-story-video-inner">
+                  <VideoAnimation
+                    src={KITCHEN_STORY_VIDEO_SRC}
+                    className="kitchen-story-video-player"
+                    muted
+                    showMuteToggle
+                  />
+                </div>
+              </ScrollReveal>
+              <ScrollReveal className="kitchen-story-text" delay={120}>
+                <h2 className="section-title">{t('kitchenStory.title')}</h2>
+                <p className="section-description">{t('kitchenStory.description')}</p>
+                <button className="cta-button" type="button" onClick={() => navigate('/about')}>
+                  <span>{t('kitchenStory.ctaButton')}</span>
+                  <div className="button-shine" />
+                </button>
+              </ScrollReveal>
+            </div>
+          </div>
+        </section>
+
         <section
           className="animation-grid-section"
           style={{ backgroundImage: 'url(/images/animation-grid-bg.png)' }}
         >
           <div className="landing-section-inner">
             <div className="animation-grid">
-              <ScrollReveal className="animation-grid-cell animation-grid-cell--pos-3" delay={0}>
-                <VideoAnimation
-                  src={VIDEO_SOURCES[3]}
-                  className="animation-grid-cell"
-                />
-              </ScrollReveal>
-              <ScrollReveal className="animation-grid-cell animation-grid-cell--pos-4" delay={80}>
-                <VideoAnimation
-                  src={VIDEO_SOURCES[4]}
-                  className="animation-grid-cell"
-                />
-              </ScrollReveal>
-              <ScrollReveal className="animation-grid-text" delay={160}>
+              <ScrollReveal className="animation-grid-text" delay={0}>
                 <h2 className="section-title">{t('animationGrid.title')}</h2>
                 <p className="section-description">{t('animationGrid.description')}</p>
                 <button className="cta-button" type="button" onClick={() => navigate('/k-tabletop')}>
                   <span>{t('animationGrid.ctaButton')}</span>
                   <div className="button-shine" />
                 </button>
-              </ScrollReveal>
-              <ScrollReveal className="animation-grid-cell animation-grid-cell--large" delay={240}>
-                <VideoAnimation
-                  src={VIDEO_SOURCES[2]}
-                  className="animation-grid-cell animation-grid-cell--large"
+                <img
+                  src={ANIMATION_GRID_IMAGES[4]}
+                  alt={t('animationGrid.image4Alt')}
+                  className="animation-grid-text-image"
                 />
               </ScrollReveal>
-              <ScrollReveal className="animation-grid-cell animation-grid-cell--pos-5" delay={320}>
-                <VideoAnimation
-                  src={VIDEO_SOURCES[5]}
-                  className="animation-grid-cell"
+              <ScrollReveal className="animation-grid-cell animation-grid-cell--large" delay={80}>
+                <img
+                  src={ANIMATION_GRID_IMAGES[1]}
+                  alt={t('animationGrid.image1Alt')}
+                  className="animation-grid-cell-image"
                 />
               </ScrollReveal>
-              <ScrollReveal className="animation-grid-cell animation-grid-cell--pos-6" delay={400}>
-                <VideoAnimation
-                  src={VIDEO_SOURCES[6]}
-                  className="animation-grid-cell"
+              <ScrollReveal className="animation-grid-cell animation-grid-cell--pos-5" delay={160}>
+                <img
+                  src={ANIMATION_GRID_IMAGES[2]}
+                  alt={t('animationGrid.image2Alt')}
+                  className="animation-grid-cell-image"
+                />
+              </ScrollReveal>
+              <ScrollReveal className="animation-grid-cell animation-grid-cell--pos-6" delay={240}>
+                <img
+                  src={ANIMATION_GRID_IMAGES[3]}
+                  alt={t('animationGrid.image3Alt')}
+                  className="animation-grid-cell-image"
                 />
               </ScrollReveal>
             </div>
@@ -442,6 +477,12 @@ const LandingPage = () => {
                   type="button"
                   onClick={() => handleSocialClick('youtube')}
                 >
+                  <img
+                    src="/icons/social-media/youtube-app-white-icon.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="cta-button-icon"
+                  />
                   <span>{t('whatICook.ctaButton')}</span>
                   <div className="button-shine" />
                 </button>

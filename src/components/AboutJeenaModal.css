@@ -353,13 +353,13 @@
 
 /* Action Buttons */
 .action-button {
-  background: #000000;
+  background: var(--color-button-primary);
   color: white;
   border: none;
-  border-radius: 8px;
-  padding: 12px 24px;
+  border-radius: var(--radius-button);
+  padding: var(--button-padding);
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: var(--button-font-weight);
   cursor: pointer;
   transition: all 0.3s ease;
   text-align: center;
@@ -367,7 +367,7 @@
 }
 
 .action-button:hover {
-  background: #333333;
+  background: var(--color-button-primary-hover);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
@@ -496,7 +496,7 @@
   }
   
   .action-button {
-    padding: 10px 16px;
+    padding: var(--button-padding);
     font-size: 0.85rem;
   }
 }
