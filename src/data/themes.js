@@ -278,7 +278,7 @@ export const themes = [
     ]
   },
   {
-    name: "Korean BBQ Restaurant",
+    name: "Weekend Korean BBQ at Home",
     background: "/Themes/korean-bbq-restaurant.jpg",
     video: "/Videos/korean-bbq.mp4",
     dishes: [
