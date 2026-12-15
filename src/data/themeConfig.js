@@ -21,8 +21,9 @@ export const themeConfig = [
     notionThemeName: "Korean BBQ Restaurant",
     description: "Fire up the grill at one of Korea's hottest BBQ spots — loaded with juicy meats, crisp lettuce wraps, sizzling aromas, and endless banchan.",
     koreanDescription: "한국 삼겹살 노포집에서 먹던 추억을 떠올리며 가장 인기 있는 바베큐 메뉴를 즐겨보세요 — 육즙 가득한 고기, 바삭한 상추쌈, 지글지글한 향기, 그리고 끝없는 반찬들로 가득한 한국 삼겹살 식당 추억을 환기시킵니다.",
-    /*background: "/Themes/korean-bbq-restaurant.jpg",*/
-    video: "/Videos/korean-bbq.mp4",
+    background: "/Themes/weekend-bbq-home.png",
+    // video: "/Videos/korean-bbq.mp4",
+    sound: "/Sounds/korean-bbq.mp3",
     dishes: staticThemes.find(t => t.name === "Korean BBQ Restaurant")?.dishes || []
   },
   {
@@ -31,8 +32,9 @@ export const themeConfig = [
     notionThemeName: "Han River",
     description: "Relax by Seoul's Han River at sunset, surrounded by the easygoing vibe of parks, fireworks, and buskers.\nDiscover simple, shareable Korean foods perfect for a riverside picnic.",
     koreanDescription: "일몰 시간 서울의 한강공원에서 휴식을 취하며, 불꽃놀이, 그리고 버스커들의 편안한 분위기에 둘러싸여보세요.\n강변 피크닉에 완벽한 간단하고 나눌 수 있는 한국 음식과 간식으로 선산한 바람과 여유를 느껴보세요.",
-    /*background: "/Themes/han-gang.jpg",*/
-    video: "/Videos/han-gang.mp4",
+    background: "/Themes/Han-river.png",
+    // video: "/Videos/han-gang.mp4",
+    sound: "/Sounds/han-gang.mp3",
     dishes: staticThemes.find(t => t.name === "Han River")?.dishes || []
   },
   {
@@ -41,8 +43,8 @@ export const themeConfig = [
     notionThemeName: "Cafe in Seoul",
     description: "Step into a trendy Seongsu café with minimalist design and creative flair.\nExplore a modern Korean café menu, featuring desserts and drinks from Seoul's coolest neighborhood.",
     koreanDescription: "미니멀한 디자인과 창의적인 감각이 돋보이는 트렌디한 성수 카페에서 홀로 또는 친구들과 즐기는 시간 어떠세요? \n서울의 가장 멋진 카페를 집에서 즐길 수 있도록 지나키친을 통해 탐색하고 만들어 보세요.",
-    /*background: "/Themes/korean-cafe.jpg",*/
-    video: "/Videos/korean-cafe.mp4",
+    background: "/Themes/Korean-cafe.png",
+    // video: "/Videos/korean-cafe.mp4",
     sound: "/Sounds/korean-cafe.mp3",
     dishes: staticThemes.find(t => t.name === "Cafe in Seoul")?.dishes || []
   },
@@ -76,8 +78,9 @@ export const themeConfig = [
     notionThemeName: "Namdaemun Market",
     description: "Dive into the heart of Seoul's liveliest market with trending street eats, bold local flavors, and the buzzing energy of Namdaemun.",
     koreanDescription: "전통시장에서 먹던 분식과 길거리 음식은 어린 저에게 많은 추억이 있는 곳입니다. 언제 들려도 전통시장의 활기찬 에너지는 음식만큼이나 그리워집니다. 남대문 시장에서 가장 인기 있는 길거리 음식을 즐겨보세요.",
-    /*background: "/Themes/namdaemunmarket.png",*/
-    video: "/Videos/namdaemun-market.mp4",
+    background: "/Themes/Traditioanl-market.png",
+    // video: "/Videos/namdaemun-market.mp4",
+    sound: "/Sounds/namdaemun-market.mp3",
     dishes: staticThemes.find(t => t.name === "Namdaemun Market")?.dishes || []
   },
   {
@@ -98,7 +101,7 @@ export const themeConfig = [
     notionThemeName: "Chuseok",
     description: "Chuseok is a major Korean harvest festival celebrated with family gatherings, traditional foods, and ancestral rituals.\nIt's often called the Korean Thanksgiving, honoring gratitude for the year's harvest.",
     koreanDescription: "추석은 가족 모임, 전통 음식, 조상 제례와 함께 축하하는 한국의 주요 수확 축제입니다.\n 모든 여성들의 고생이 많은 명절, 이제는 가족들과 함께 축하하는 날로 다같이 명절의 음식을 만들고 나눔의 의미를 경험해 보세요.",
-    background: "/Videos/chuseok%20food.png",
+    background: "/Themes/Chuseok.png",
     sound: "/Sounds/chuseok.mp3",
     dishes: staticThemes.find(t => t.name === "Chuseok")?.dishes || []
   }
