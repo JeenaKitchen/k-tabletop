@@ -2,23 +2,34 @@
   "hero": {
     "title": "G'day and 안녕!",
     "koreanTitle": "시드니의 작은 부엌에서 시작된 한국 집밥 이야기",
-    "description": "Jeena's Kitchen is about Korean Home Cooking Story from my small kitchen in Sydney where every meal connects family and community.",
-    "ctaButton": "Explore the Recipes"
+    "description": "Jeena's Kitchen offers an interactive way to follow cooking recipes across nine distinct culinary themes. Immerse yourself in authentic audio and video elements designed to make your culinary exploration feel just like a trip to Korea!",
+    "ctaButton": "Explore the Recipes",
+    "youtubeCtaButton": "Watch on YouTube"
   },
   "animationGrid": {
-    "title": "Korean Tabletop Recipe",
+    "title": "Explore Korean Recipes Across 9 Immersive Themes",
     "description": "Explore themed Korean recipes through an interactive tabletop experience. Discover dishes, stories, and cooking notes from Jeena's kitchen.",
-    "ctaButton": "Explore now"
+    "ctaButton": "Explore Korean Tabletop Recipe",
+    "image1Alt": "Korean tabletop Chuseok recipe scene",
+    "image2Alt": "Korean tabletop Chuseok dish preview",
+    "image3Alt": "Korean tabletop Chuseok cooking detail",
+    "image4Alt": "Korean tabletop Chuseok table setting"
   },
   "thingsWeLove": {
     "title": "Things we love",
     "description": "Let's eat a home-cooked meal together, and be grateful for it. Simple, everyday things that matter more than they seem to.",
     "ctaButton": "About us"
   },
+  "kitchenStory": {
+    "title": "Jeena's Kitchen Story",
+    "description": "In 2014, I arrived in Sydney with two suitcases and a longing for home. One pot of doenjang-jjigae became the beginning of Jeena's Kitchen — a space where Korean home cooking connects family, neighbours, and community.",
+    "ctaButton": "Read our story",
+    "imageAlt": "Jeena arriving in Sydney"
+  },
   "whatICook": {
     "title": "What I Cook",
     "description": "A glimpse into my daily cooking — from early morning lunch boxes to cozy weeknight meals shared on Instagram.",
-    "ctaButton": "Learn more",
+    "ctaButton": "Watch on YouTube",
     "badge": "Jeena in Sydney",
     "reels": [
       { "title": "My in-law's reaction on the brakfast I made" },

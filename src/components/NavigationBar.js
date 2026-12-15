@@ -23,7 +23,15 @@ const NavigationBar = () => {
 
   const handleNavigate = (path) => {
     navigate(path);
-    setIsMenuOpen(false); // Close menu after navigation
+    setIsMenuOpen(false);
+  };
+
+  const liftHandlers = {
+    onMouseEnter: (e) => e.currentTarget.classList.add('lifted'),
+    onMouseLeave: (e) => e.currentTarget.classList.remove('lifted'),
+    onTouchStart: (e) => e.currentTarget.classList.add('lifted'),
+    onTouchEnd: (e) => e.currentTarget.classList.remove('lifted'),
+    onTouchCancel: (e) => e.currentTarget.classList.remove('lifted'),
   };
 
   // No need for click outside handler with full-screen menu
@@ -161,36 +169,42 @@ const NavigationBar = () => {
             <button
               className={`mobile-menu-item ${location.pathname === '/' ? 'active' : ''}`}
               onClick={() => handleNavigate('/')}
+              {...liftHandlers}
             >
               {t('navigation.home')}
             </button>
             <button
               className={`mobile-menu-item ${location.pathname === '/about' ? 'active' : ''}`}
               onClick={() => handleNavigate('/about')}
+              {...liftHandlers}
             >
               {t('navigation.about')}
             </button>
             <button
               className={`mobile-menu-item ${isKTabletopPage ? 'active' : ''}`}
               onClick={() => handleNavigate('/k-tabletop')}
+              {...liftHandlers}
             >
               {t('navigation.kTabletop')}
             </button>
             <button
               className={`mobile-menu-item ${location.pathname === '/items' ? 'active' : ''}`}
               onClick={() => handleNavigate('/items')}
+              {...liftHandlers}
             >
               {t('navigation.items')}
             </button>
             <button
               className={`mobile-menu-item ${isBlogActive ? 'active' : ''}`}
               onClick={() => handleNavigate('/blog')}
+              {...liftHandlers}
             >
               {t('navigation.blog')}
             </button>
             <button
               className={`mobile-menu-item ${location.pathname === '/contact' ? 'active' : ''}`}
               onClick={() => handleNavigate('/contact')}
+              {...liftHandlers}
             >
               {t('navigation.contact')}
             </button>

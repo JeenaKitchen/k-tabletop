@@ -16,6 +16,10 @@
   vertical-align: top;
 }
 
+.items-page .items-featured-collection {
+  border-bottom: none;
+}
+
 .items-featured-collection-inner {
   max-width: 1200px;
   margin: 0 auto;
@@ -59,10 +63,11 @@
 .items-featured-meta-pill {
   display: inline-flex;
   align-items: center;
-  padding: 8px 14px;
+  padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.05);
-  font-size: 0.875rem;
+  background: #F9F5ED;
+  border: 1px solid #E5DFD6;
+  font-size: 0.75rem;
   font-weight: 500;
   color: rgba(0, 0, 0, 0.72);
 }
@@ -84,18 +89,18 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 32px;
-  padding: 10px 16px;
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 1);
-  font-size: 0.875rem;
-  font-weight: 500;
+  padding: var(--button-padding);
+  border-radius: var(--radius-button);
+  background: var(--color-button-primary);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
   color: #ffffff;
   text-decoration: none;
   transition: background 0.2s ease;
 }
 
 .items-featured-blog-button:hover {
-  background: rgba(0, 0, 0, 0.85);
+  background: var(--color-button-primary-hover);
   color: #ffffff;
 }
 
@@ -210,9 +215,42 @@ a.items-featured-ingredient:hover .items-featured-ingredient-name {
   margin: 0;
 }
 
-/* Filter Section */
+/* Filter Section — sticky shelf */
 .filter-section {
-  margin-bottom: 40px;
+  position: sticky;
+  top: 60px;
+  z-index: 500;
+  align-self: flex-start;
+  padding: 12px 0;
+  width: 100%;
+  background: unset;
+  border: none;
+  box-sizing: content-box;
+  transition: background 0.2s ease, box-shadow 0.2s ease, padding 0.2s ease;
+}
+
+.filter-section.is-stuck {
+  background: unset;
+  border: none;
+  box-shadow: none;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.filter-section.is-pills-hidden {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.filter-section.is-stuck.is-pills-hidden {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.filter-section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
 .filter-label {
@@ -221,33 +259,65 @@ a.items-featured-ingredient:hover .items-featured-ingredient-name {
   color: rgb(0, 0, 0);
   margin-bottom: 16px;
   letter-spacing: -0.01em;
+  overflow: hidden;
+  transition: opacity 0.2s ease, max-height 0.2s ease, margin 0.2s ease;
+}
+
+.filter-section.is-stuck .filter-label {
+  opacity: 0;
+  max-height: 0;
+  margin: 0;
+  pointer-events: none;
 }
 
 /* Filter Pills Container - 2 rows layout */
 .filter-pills-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   max-width: 100%;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  max-height: 140px;
+  padding: 12px 0;
+  overflow: hidden;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.2s ease, max-height 0.2s ease, padding 0.2s ease, transform 0.2s ease;
+}
+
+.filter-section.is-pills-hidden .filter-pills-container {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-pills-container,
+  .filter-section.is-pills-hidden .filter-pills-container {
+    transition: none;
+  }
 }
 
 
 /* Filter Pill Button */
 .filter-pill {
-  background: rgba(0, 0, 0, 0.05);
-  border: none;
-  border-radius: 20px;
-  padding: 10px 16px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #1d1d1f;
+  background-color: #F9F5ED;
+  border: 1px solid #E5DFD6;
+  border-radius: var(--radius-button-pill);
+  padding: var(--button-padding-y) var(--button-padding-x);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  color: rgba(30, 30, 32, 1);
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: normal;
   text-align: center;
-  min-height: 40px;
+  min-height: 36px;
+  max-width: 11rem;
+  flex: 0 1 auto;
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -256,19 +326,25 @@ a.items-featured-ingredient:hover .items-featured-ingredient-name {
   hyphens: auto;
 }
 
-.filter-pill:hover {
-  background: rgba(0, 0, 0, 0.1);
+.filter-pill:hover:not(.active) {
+  background-color: #F9F5ED;
+  border-color: #E5DFD6;
+  box-shadow: none;
   transform: translateY(-1px);
 }
 
 .filter-pill.active {
-  background: #1d1d1f;
+  background-color: var(--color-button-primary);
+  border-color: var(--color-button-primary);
   color: white;
-  font-weight: 600;
+  font-weight: var(--button-font-weight);
+  box-shadow: none;
 }
 
 .filter-pill.active:hover {
-  background: #000000;
+  background-color: var(--color-button-primary-hover);
+  border-color: var(--color-button-primary-hover);
+  box-shadow: none;
 }
 
 
@@ -400,19 +476,23 @@ a.item-card:visited {
     padding: 40px 20px;
   }
 
+  .filter-section-inner {
+    padding: 0 20px;
+  }
+
   .filter-label {
     font-size: 1rem;
   }
 
   .filter-pills-container {
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     gap: 10px;
   }
 
   .filter-pill {
-    font-size: 13px;
-    padding: 8px 14px;
-    min-height: 36px;
+    max-width: 10rem;
+    font-size: var(--button-font-size);
+    padding: var(--button-padding-y) var(--button-padding-x);
+    min-height: 34px;
   }
 }
 
@@ -448,7 +528,11 @@ a.item-card:visited {
   }
 
   .filter-section {
-    margin-bottom: 32px;
+    padding: 10px 0;
+  }
+
+  .filter-section-inner {
+    padding: 0 16px;
   }
 
   .filter-label {
@@ -457,13 +541,13 @@ a.item-card:visited {
   }
 
   .filter-pills-container {
-    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
     gap: 8px;
   }
 
   .filter-pill {
-    font-size: 12px;
-    padding: 8px 12px;
+    max-width: 9.5rem;
+    font-size: 0.8125rem;
+    padding: 6px var(--button-padding-x);
     min-height: 32px;
   }
 
@@ -495,6 +579,14 @@ a.item-card:visited {
     padding: 30px 24px;
   }
 
+  .filter-section {
+    padding: 8px 0;
+  }
+
+  .filter-section-inner {
+    padding: 0 24px;
+  }
+
   .items-title {
     font-size: 32px;
   }
@@ -508,13 +600,13 @@ a.item-card:visited {
   }
 
   .filter-pills-container {
-    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
     gap: 6px;
   }
 
   .filter-pill {
-    font-size: 11px;
-    padding: 6px 10px;
+    max-width: 9rem;
+    font-size: 0.75rem;
+    padding: 6px var(--button-padding-x);
     min-height: 28px;
   }
 

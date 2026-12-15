@@ -14,6 +14,7 @@ class ThemeService {
     const themes = [];
 
     for (const themeConfigItem of themeConfig) {
+      if (themeConfigItem.hidden) continue;
       try {
         // First try to get markdown dishes
         const markdownDishes = await markdownService.getRecipesForTheme(themeConfigItem.name);

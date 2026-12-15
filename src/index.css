@@ -3,6 +3,19 @@
 :root {
   --font-heading: 'Cabinet Grotesk', sans-serif;
   --font-body: 'Satoshi', sans-serif;
+  --color-button-primary: #1B3A27;
+  --color-button-primary-hover: #152e1f;
+  --color-button-secondary-bg: #ffffff;
+  --color-button-secondary-border: rgba(0, 0, 0, 0.15);
+  --color-button-secondary-hover-bg: rgba(255, 255, 255, 0.92);
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --radius-button-pill: 999px;
+  --button-padding-y: 8px;
+  --button-padding-x: 12px;
+  --button-padding: var(--button-padding-y) var(--button-padding-x);
+  --button-font-size: 0.875rem;
+  --button-font-weight: 500;
 }
 
 body {

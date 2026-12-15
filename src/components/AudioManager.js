@@ -6,10 +6,18 @@ const AudioManager = ({ currentTheme, isMuted, volume, onAudioReady }) => {
   const [currentAudioSrc, setCurrentAudioSrc] = useState('');
 
   useEffect(() => {
-    if (!currentTheme?.sound) return;
-
     const audio = audioRef.current;
     if (!audio) return;
+
+    if (!currentTheme?.sound) {
+      audio.pause();
+      if (currentAudioSrc) {
+        audio.removeAttribute('src');
+        audio.load();
+        setCurrentAudioSrc('');
+      }
+      return;
+    }
 
     // If it's a new audio source, load it
     if (currentAudioSrc !== currentTheme.sound) {
