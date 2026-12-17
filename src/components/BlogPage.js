@@ -23,8 +23,8 @@ const BlogPage = () => {
             <h1 className="blog-page-title">{t('navigation.blog')}</h1>
             <p className="blog-page-description">
               {currentLanguage === 'ko'
-                ? '지나의 즐겨찾기 컬렉션과 레시피 이야기를 만나보세요.'
-                : "Jeena's favourites collections, and kitchen stories."}
+                ? '지나의 직접 다녀오고 고른 여행지별 맛집·쇼핑·선물 가이드. 현지 로컬 푸드부터 센스 있는 기념품까지 한곳에서 확인하세요.'
+                : "Explore food, gift, and shopping guides from our travels. Jeena’s Kitchen shares must-try dishes, local finds, and souvenir ideas from every destination we visit."}
             </p>
           </header>
 
