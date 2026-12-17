@@ -1,20 +1,24 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from '../hooks/useTranslation';
 import BlogPartnershipSection from './BlogPartnershipSection';
 import './BlogPage.css';
 
-// Hero background images live in public/hero-image/.
-// To change the picture: replace the file (keep the same name) or edit the path below.
-// File names are case-sensitive.
+// Hero images live in public/hero-image/ (file names are case-sensitive).
+// To change a picture: replace the file (keep the same name) or edit the path here.
 const HERO_LANDSCAPE = '/hero-image/Blog-hero-fidge.jpg';
 
-// Phone version (portrait, about 4:5), used on screens up to 700px wide.
+// Phone version (portrait), used on screens up to 700px wide.
 // Set this to null to use the landscape image on every screen.
 const HERO_PORTRAIT = '/hero-image/mobile/Blog-hero-fidge-mobile.jpg';
 
+// The "Blog" heading is a picture (transparent PNG/WebP).
+// If the file is missing, the page shows the plain text heading instead.
+const TITLE_IMAGE = '/hero-image/Blog-title.png';
+
 const BlogPage = () => {
   const { t, currentLanguage } = useTranslation('common');
+  const [titleImageFailed, setTitleImageFailed] = useState(false);
 
   return (
     <>
@@ -23,7 +27,7 @@ const BlogPage = () => {
         <meta name="description" content="Blog - Jeena's Kitchen" />
       </Helmet>
       <div className="blog-page">
-        <section className={`blog-hero${HERO_PORTRAIT ? ' blog-hero--has-portrait' : ''}`}>
+        <section className="blog-hero">
           <picture className="blog-hero-media">
             {HERO_PORTRAIT && <source media="(max-width: 700px)" srcSet={HERO_PORTRAIT} />}
             <img
@@ -37,7 +41,18 @@ const BlogPage = () => {
 
           <div className="blog-hero-inner">
             <header className="blog-page-header">
-              <h1 className="blog-page-title">{t('navigation.blog')}</h1>
+              <h1 className="blog-page-title">
+                {titleImageFailed ? (
+                  t('navigation.blog')
+                ) : (
+                  <img
+                    className="blog-page-title-image"
+                    src={TITLE_IMAGE}
+                    alt="Blog"
+                    onError={() => setTitleImageFailed(true)}
+                  />
+                )}
+              </h1>
               <p className="blog-page-description">
                 {currentLanguage === 'ko'
                   ? '지나의 즐겨찾기 컬렉션과 레시피 이야기를 만나보세요.'

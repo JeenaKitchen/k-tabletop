@@ -8,54 +8,40 @@
 .blog-hero {
   /* Tweak these if the pictures change */
   --blog-nav-height: 60px; /* height of the fixed nav; the top of the picture sits behind it */
-  --blog-hero-text: #ffffff;
-  --blog-hero-scrim: rgba(0, 0, 0, 0.38); /* darkens the left side so the text stays readable */
+  --blog-hero-text: #15422b; /* brand green */
   --blog-hero-focus: 50% 50%; /* which part of the picture stays visible when it is cropped */
-  /* Width / height of the image files */
-  --blog-hero-ratio: 2880 / 1752;
-  --blog-hero-ratio-mobile: 1144 / 1752;
+  --blog-hero-ratio: 2880 / 1752; /* only used while the image is loading; the real image size takes over */
 
   position: relative;
   width: 100%;
-  aspect-ratio: var(--blog-hero-ratio);
-  min-height: calc(var(--blog-nav-height) + 300px);
-  max-height: 100vh;
-  max-height: 100svh;
   overflow: hidden;
-  background: #2b2b2a; /* shown until the image loads */
+  background: #efe7da; /* shown until the image loads */
 }
 
+/* The picture decides the hero height, so any new image size just works */
 .blog-hero-media {
-  position: absolute;
-  inset: 0;
   display: block;
 }
 
 .blog-hero-image {
-  width: 100%;
-  height: 100%;
   display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto var(--blog-hero-ratio);
+  min-height: calc(var(--blog-nav-height) + 300px);
+  max-height: 100vh;
+  max-height: 100svh;
   object-fit: cover;
   object-position: var(--blog-hero-focus);
 }
 
-.blog-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(90deg, var(--blog-hero-scrim) 0%, rgba(0, 0, 0, 0) 65%);
-}
-
+/* Text block: placed in percentages so it keeps its spot relative to the picture */
 .blog-hero-inner {
-  position: relative;
+  position: absolute;
   z-index: 2;
-  max-width: 1200px;
-  margin: 0 auto;
-  /* Same place as before: 60px below the nav bar */
-  padding: calc(var(--blog-nav-height) + 60px) 24px 60px;
-  box-sizing: border-box;
+  top: 18%;
+  left: 6%;
+  width: clamp(240px, 28.5%, 440px);
 }
 
 .blog-page-header {
@@ -63,7 +49,7 @@
 }
 
 .blog-page-title {
-  margin: 0 0 16px;
+  margin: 0 0 clamp(12px, 2.5vw, 28px);
   font-family: var(--font-heading);
   font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 700;
@@ -72,24 +58,49 @@
   color: var(--blog-hero-text);
 }
 
-.blog-page-description {
-  margin: 0;
-  max-width: 36rem;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--blog-hero-text);
-  opacity: 0.9;
+.blog-page-title-image {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-@media (max-width: 768px) {
-  .blog-hero-inner {
-    padding: calc(var(--blog-nav-height) + 40px) 16px 40px;
+/* Frosted-glass card */
+.blog-page-description {
+  margin: 0;
+  padding: clamp(14px, 1.9vw, 22px) clamp(16px, 2vw, 24px);
+  font-size: clamp(0.8125rem, 1.3vw, 1rem);
+  line-height: 1.65;
+  color: var(--blog-hero-text);
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    0 8px 24px rgba(40, 30, 10, 0.12);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .blog-page-description {
+    background: rgba(255, 255, 255, 0.88);
   }
 }
 
-/* Once a portrait image is set in BlogPage.js, phones get a taller hero */
+/* Phones use the portrait picture, so the text block spans the width */
 @media (max-width: 700px) {
-  .blog-hero--has-portrait {
-    aspect-ratio: var(--blog-hero-ratio-mobile);
+  .blog-hero-inner {
+    top: calc(var(--blog-nav-height) + 20px);
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+
+  .blog-page-title-image {
+    width: min(70%, 280px);
+  }
+
+  .blog-page-description {
+    font-size: 0.9375rem;
   }
 }
