@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from '../hooks/useTranslation';
 import BlogPartnershipSection from './BlogPartnershipSection';
+import BlogMagnets from './BlogMagnets';
 import './BlogPage.css';
 
 // Hero images live in public/hero-image/ (file names are case-sensitive).
@@ -14,7 +15,7 @@ const HERO_PORTRAIT = '/hero-image/mobile/Blog-hero-fidge-mobile.jpg';
 
 // The "Blog" heading is a picture (transparent PNG/WebP).
 // If the file is missing, the page shows the plain text heading instead.
-const TITLE_IMAGE = '/hero-image/Blog-title.png';
+const TITLE_IMAGE = '/hero-image/image-text-blog.png';
 
 const BlogPage = () => {
   const { t, currentLanguage } = useTranslation('common');
@@ -39,6 +40,8 @@ const BlogPage = () => {
             />
           </picture>
 
+          <BlogMagnets />
+
           <div className="blog-hero-inner">
             <header className="blog-page-header">
               <h1 className="blog-page-title">
@@ -55,8 +58,8 @@ const BlogPage = () => {
               </h1>
               <p className="blog-page-description">
                 {currentLanguage === 'ko'
-                  ? '지나의 즐겨찾기 컬렉션과 레시피 이야기를 만나보세요.'
-                  : "Jeena's favourites collections, and kitchen stories."}
+                  ? '여행 다이어리에 오신 걸 환영해요! 숨은 맛집부터 마음이 담긴 기념품까지, 지나키친이 우리가 다녀온 모든 여행지의 푸드, 쇼핑, 선물 가이드를 엄선해서 소개해요.'
+                  : 'Welcome to our travel diary! From hidden food gems to thoughtful souvenirs, Jeena’s Kitchen brings you handpicked food, shopping, and gift guides from every destination we visit.'}
               </p>
             </header>
           </div>

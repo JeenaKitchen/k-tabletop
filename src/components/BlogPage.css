@@ -9,7 +9,6 @@
   /* Tweak these if the pictures change */
   --blog-nav-height: 60px; /* height of the fixed nav; the top of the picture sits behind it */
   --blog-hero-text: #15422b; /* brand green */
-  --blog-hero-focus: 50% 50%; /* which part of the picture stays visible when it is cropped */
   --blog-hero-ratio: 2880 / 1752; /* only used while the image is loading; the real image size takes over */
 
   position: relative;
@@ -18,7 +17,8 @@
   background: #efe7da; /* shown until the image loads */
 }
 
-/* The picture decides the hero height, so any new image size just works */
+/* The picture is the stage for the magnets: no height limit and no cropping, so
+   magnets always stay on the same spot of the fridge door */
 .blog-hero-media {
   display: block;
 }
@@ -28,11 +28,6 @@
   width: 100%;
   height: auto;
   aspect-ratio: auto var(--blog-hero-ratio);
-  min-height: calc(var(--blog-nav-height) + 300px);
-  max-height: 100vh;
-  max-height: 100svh;
-  object-fit: cover;
-  object-position: var(--blog-hero-focus);
 }
 
 /* Text block: placed in percentages so it keeps its spot relative to the picture */
@@ -102,5 +97,12 @@
 
   .blog-page-description {
     font-size: 0.9375rem;
+  }
+}
+
+/* The magnets are set up for the landscape picture only; phones get them in a later step */
+@media (max-width: 700px) {
+  .blog-magnets {
+    display: none;
   }
 }
