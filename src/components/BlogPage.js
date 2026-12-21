@@ -29,19 +29,7 @@ const BlogPage = () => {
       </Helmet>
       <div className="blog-page">
         <section className="blog-hero">
-          <picture className="blog-hero-media">
-            {HERO_PORTRAIT && <source media="(max-width: 700px)" srcSet={HERO_PORTRAIT} />}
-            <img
-              className="blog-hero-image"
-              src={HERO_LANDSCAPE}
-              alt=""
-              fetchpriority="high"
-              decoding="async"
-            />
-          </picture>
-
-          <BlogMagnets />
-
+          {/* Desktop: sits on top of the picture. Phone: sits above the picture. */}
           <div className="blog-hero-inner">
             <header className="blog-page-header">
               <h1 className="blog-page-title">
@@ -62,6 +50,21 @@ const BlogPage = () => {
                   : 'Welcome to our travel diary! From hidden food gems to thoughtful souvenirs, Jeena’s Kitchen brings you handpicked food, shopping, and gift guides from every destination we visit.'}
               </p>
             </header>
+          </div>
+
+          {/* The stage is the picture itself; the magnets are placed on top of it */}
+          <div className="blog-hero-stage">
+            <picture className="blog-hero-media">
+              {HERO_PORTRAIT && <source media="(max-width: 700px)" srcSet={HERO_PORTRAIT} />}
+              <img
+                className="blog-hero-image"
+                src={HERO_LANDSCAPE}
+                alt=""
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
+            <BlogMagnets />
           </div>
         </section>
 

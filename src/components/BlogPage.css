@@ -19,6 +19,10 @@
 
 /* The picture is the stage for the magnets: no height limit and no cropping, so
    magnets always stay on the same spot of the fridge door */
+.blog-hero-stage {
+  position: relative;
+}
+
 .blog-hero-media {
   display: block;
 }
@@ -53,9 +57,10 @@
   color: var(--blog-hero-text);
 }
 
+/* The "Blog" picture is half the width of the text block */
 .blog-page-title-image {
   display: block;
-  width: 100%;
+  width: 50%;
   height: auto;
 }
 
@@ -82,27 +87,29 @@
   }
 }
 
-/* Phones use the portrait picture, so the text block spans the width */
+/* ---------- Phones: text above the picture, the whole portrait picture is free for the magnets ---------- */
 @media (max-width: 700px) {
+  .blog-hero {
+    background: #e6d5c3; /* matches the top edge of the portrait picture */
+  }
+
   .blog-hero-inner {
-    top: calc(var(--blog-nav-height) + 20px);
-    left: 16px;
-    right: 16px;
+    position: static;
     width: auto;
+    padding: calc(var(--blog-nav-height) + 16px) 16px 14px;
   }
 
   .blog-page-title-image {
-    width: min(70%, 280px);
+    width: min(35%, 140px);
   }
 
   .blog-page-description {
     font-size: 0.9375rem;
   }
-}
 
-/* The magnets are set up for the landscape picture only; phones get them in a later step */
-@media (max-width: 700px) {
-  .blog-magnets {
-    display: none;
+  /* Soft edge where the picture meets the text area */
+  .blog-hero-stage {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 9%);
   }
 }

@@ -1,19 +1,36 @@
 // Magnets on the blog hero fridge.
 //
-// All positions and sizes are percentages of the hero picture, so the magnets stay on the same
-// spot of the fridge door at every screen size.
+// Positions and sizes are percentages of the hero picture, so the magnets stay on the same spot of
+// the fridge door at every screen size. Sizes are the VISIBLE magnet (transparent edges of the
+// PNG are detected automatically).
 //   x, y   : top-left corner, as % of the picture width / height
-//   width  : magnet width, as % of the picture width (keep it at 11 or less)
-//   aspect : width / height of the PNG (only used until the real image has loaded)
+//   width  : magnet width, as % of the picture width
+//   aspect : visible width / height (only used until the real image has loaded)
+//
+// "desktop" is used with the landscape picture, "mobile" with the portrait picture (screens up to
+// 700px wide, the same breakpoint as the <picture> in BlogPage.js).
 
 // Pictures live in public/hero-image/magnets/ (file names are case-sensitive).
 export const MAGNET_FOLDER = '/hero-image/magnets/';
 
-// Where magnets may be dragged: the flat part of the fridge door (% of the picture).
-export const MAGNET_ZONE = { left: 54, top: 10, right: 98, bottom: 82 };
+export const MOBILE_QUERY = '(max-width: 700px)';
 
-// Minimum space kept between two magnets (% of the picture width).
-export const MAGNET_GAP = 0.6;
+export const MAGNET_LAYOUTS = {
+  desktop: {
+    // Where magnets may be dragged: the flat part of the fridge door (% of the picture).
+    // In the current picture the top edge of the fridge is at about 21.5% and the handle ends at 51.5%.
+    // If the landscape picture changes, adjust these four numbers (use ?magnets=debug to see them).
+    zone: { left: 54, top: 25, right: 98, bottom: 94 },
+    gap: 0.6, // minimum space between magnets (% of the picture width)
+    navClearance: 64, // px at the top of the picture hidden behind the nav bar
+  },
+  mobile: {
+    // Door area to the right of the handle, between the top of the fridge and the freezer line
+    zone: { left: 29, top: 22, right: 97, bottom: 67 },
+    gap: 1.2,
+    navClearance: 8,
+  },
+};
 
 export const blogMagnets = [
   {
@@ -21,50 +38,45 @@ export const blogMagnets = [
     file: 'HK-magnet.png',
     label: { en: 'Hong Kong', ko: '홍콩' },
     postSlug: null, // set to a blog post slug when the post exists
-    x: 69,
-    y: 15,
-    width: 10,
-    aspect: 0.85,
+    aspect: 0.83,
+    desktop: { x: 70, y: 27, width: 10 },
+    mobile: { x: 33, y: 23, width: 15 },
   },
   {
     id: 'san-francisco',
     file: 'SF-magnet.png',
     label: { en: 'San Francisco', ko: '샌프란시스코' },
     postSlug: null,
-    x: 82,
-    y: 25,
-    width: 8.5,
-    aspect: 0.77,
+    aspect: 0.78,
+    desktop: { x: 85, y: 28, width: 8.5 },
+    mobile: { x: 65, y: 24, width: 14.5 },
   },
   {
     id: 'seattle',
     file: 'Seattle-magnet.png',
     label: { en: 'Seattle', ko: '시애틀' },
     postSlug: null,
-    x: 60,
-    y: 36,
-    width: 10.6,
-    aspect: 0.9,
+    aspect: 0.81,
+    desktop: { x: 55, y: 36, width: 10.6 },
+    mobile: { x: 34, y: 38, width: 15 },
   },
   {
     id: 'macau',
     file: 'Macau-magnet.png',
     label: { en: 'Macau', ko: '마카오' },
     postSlug: null,
-    x: 72,
-    y: 45,
-    width: 10.6,
     aspect: 1,
+    desktop: { x: 71, y: 52, width: 10.6 },
+    mobile: { x: 62, y: 39, width: 15 },
   },
   {
     id: 'shenzhen',
     file: 'Shenzhen-magnet.png',
     label: { en: 'Shenzhen', ko: '선전' },
     postSlug: null,
-    x: 60,
-    y: 63,
-    width: 10.5,
-    aspect: 1.02,
+    aspect: 1,
+    desktop: { x: 56, y: 68, width: 10.5 },
+    mobile: { x: 33, y: 53, width: 15 },
   },
   {
     // Decoration: can be moved, but has no link and no speech bubble
@@ -72,9 +84,8 @@ export const blogMagnets = [
     file: 'jk-ml-magnet.png',
     label: { en: "Jeena's Kitchen", ko: '지나키친' },
     decoration: true,
-    x: 81,
-    y: 64.5,
-    width: 10,
-    aspect: 1.12,
+    aspect: 0.85,
+    desktop: { x: 86, y: 62, width: 10 },
+    mobile: { x: 64, y: 52, width: 15 },
   },
 ];

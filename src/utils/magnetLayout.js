@@ -67,3 +67,29 @@ export const findOverlaps = (items, gap = 0) => {
   }
   return pairs;
 };
+
+// Finds the visible part of an image from its alpha channel (RGBA bytes).
+// Returns the transparent margins as fractions of the image size, or null when nothing is visible.
+export const boundsFromAlpha = (data, width, height, threshold = 24) => {
+  let minX = width;
+  let minY = height;
+  let maxX = -1;
+  let maxY = -1;
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      if (data[(y * width + x) * 4 + 3] > threshold) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < 0) return null;
+  return {
+    l: minX / width,
+    t: minY / height,
+    r: 1 - (maxX + 1) / width,
+    b: 1 - (maxY + 1) / height,
+  };
+};

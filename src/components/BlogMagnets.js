@@ -3,18 +3,62 @@ import { useNavigate } from 'react-router-dom';
 import './BlogMagnets.css';
 import { useTranslation } from '../hooks/useTranslation';
 import { getBlogPosts } from '../data/favouritesCollectionData';
-import { blogMagnets, MAGNET_FOLDER, MAGNET_GAP, MAGNET_ZONE } from '../data/blogMagnets';
-import { clamp, clampToZone, findOverlaps, moveWithCollisions } from '../utils/magnetLayout';
+import { blogMagnets, MAGNET_FOLDER, MAGNET_LAYOUTS, MOBILE_QUERY } from '../data/blogMagnets';
+import { boundsFromAlpha, clamp, clampToZone, findOverlaps, moveWithCollisions } from '../utils/magnetLayout';
 
 const DRAG_THRESHOLD = 5; // px of movement before a press turns into a drag
-const NAV_CLEARANCE = 64; // the bubble flips below a magnet when it would run under the nav bar
 const BUBBLE_GAP = 14;
 
 const COMING_SOON = { en: 'Coming soon', ko: '곧 만나요' };
+const TAP_AGAIN = { en: 'Tap again to read', ko: '한 번 더 누르면 열려요' };
 const GROUP_LABEL = { en: 'Travel souvenir magnets', ko: '여행 기념 자석' };
 
-const getInitialPositions = () =>
-  Object.fromEntries(blogMagnets.map((magnet) => [magnet.id, { x: magnet.x, y: magnet.y }]));
+const getInitialPositions = (layoutKey) =>
+  Object.fromEntries(blogMagnets.map((magnet) => [magnet.id, { x: magnet[layoutKey].x, y: magnet[layoutKey].y }]));
+
+// true while the phone layout (portrait picture) is in use
+const useIsMobile = () => {
+  const getMatches = () =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia(MOBILE_QUERY).matches
+      : false;
+  const [isMobile, setIsMobile] = useState(getMatches);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    const query = window.matchMedia(MOBILE_QUERY);
+    const onChange = (event) => setIsMobile(event.matches);
+    setIsMobile(query.matches);
+    if (query.addEventListener) {
+      query.addEventListener('change', onChange);
+      return () => query.removeEventListener('change', onChange);
+    }
+    query.addListener(onChange);
+    return () => query.removeListener(onChange);
+  }, []);
+
+  return isMobile;
+};
+
+// Looks at the PNG's transparency to find how much of the file is empty margin
+const measureTrim = (image) => {
+  try {
+    const scale = 160 / Math.max(image.naturalWidth, image.naturalHeight);
+    const width = Math.max(1, Math.round(image.naturalWidth * scale));
+    const height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext('2d');
+    if (!context) return null;
+    context.drawImage(image, 0, 0, width, height);
+    return boundsFromAlpha(context.getImageData(0, 0, width, height).data, width, height);
+  } catch (error) {
+    return null;
+  }
+};
+
+const ZERO_TRIM = { l: 0, t: 0, r: 0, b: 0 };
 
 const BlogMagnets = () => {
   const { currentLanguage } = useTranslation('common');
@@ -27,19 +71,36 @@ const BlogMagnets = () => {
     []
   );
 
+  const isMobile = useIsMobile();
+  const layoutKey = isMobile ? 'mobile' : 'desktop';
+  const layout = MAGNET_LAYOUTS[layoutKey];
+
   const stageRef = useRef(null);
   const bubbleRef = useRef(null);
   const dragRef = useRef(null);
   const movedRef = useRef(false);
+  const pointerTypeRef = useRef('mouse');
+  const previousLayoutRef = useRef(layoutKey);
 
   const [stage, setStage] = useState({ w: 0, h: 0 });
-  const [positions, setPositions] = useState(getInitialPositions); // % of the picture
-  const [aspects, setAspects] = useState({}); // real image ratios, filled in on load
+  const [positions, setPositions] = useState(() => getInitialPositions(layoutKey)); // % of the picture
+  const [shapes, setShapes] = useState({}); // visible aspect + transparent margins, measured on load
   const [order, setOrder] = useState(() => blogMagnets.map((magnet) => magnet.id)); // last = on top
   const [draggingId, setDraggingId] = useState(null);
   const [hoverId, setHoverId] = useState(null);
   const [focusId, setFocusId] = useState(null);
+  const [touchId, setTouchId] = useState(null); // magnet whose bubble was opened by a first tap
   const [bubble, setBubble] = useState({ id: null, w: 0, h: 0 });
+
+  // Switching between the landscape and portrait picture starts that layout from its own positions
+  useEffect(() => {
+    if (previousLayoutRef.current === layoutKey) return;
+    previousLayoutRef.current = layoutKey;
+    setPositions(getInitialPositions(layoutKey));
+    setHoverId(null);
+    setFocusId(null);
+    setTouchId(null);
+  }, [layoutKey]);
 
   /* ---------- size of the picture (the "stage") ---------- */
   useEffect(() => {
@@ -64,52 +125,63 @@ const BlogMagnets = () => {
   /* ---------- geometry (everything below works in pixels of the stage) ---------- */
   const zonePx = useMemo(
     () => ({
-      x: (MAGNET_ZONE.left / 100) * stage.w,
-      y: (MAGNET_ZONE.top / 100) * stage.h,
-      w: ((MAGNET_ZONE.right - MAGNET_ZONE.left) / 100) * stage.w,
-      h: ((MAGNET_ZONE.bottom - MAGNET_ZONE.top) / 100) * stage.h,
+      x: (layout.zone.left / 100) * stage.w,
+      y: (layout.zone.top / 100) * stage.h,
+      w: ((layout.zone.right - layout.zone.left) / 100) * stage.w,
+      h: ((layout.zone.bottom - layout.zone.top) / 100) * stage.h,
     }),
-    [stage]
+    [layout, stage]
   );
-  const gapPx = (MAGNET_GAP / 100) * stage.w;
+  const gapPx = (layout.gap / 100) * stage.w;
 
   const rectFor = useCallback(
     (magnet, position) => {
-      const w = (magnet.width / 100) * stage.w;
-      const aspect = aspects[magnet.id] || magnet.aspect;
+      const w = (magnet[layoutKey].width / 100) * stage.w;
+      const aspect = (shapes[magnet.id] && shapes[magnet.id].aspect) || magnet.aspect;
       return { x: (position.x / 100) * stage.w, y: (position.y / 100) * stage.h, w, h: w / aspect };
     },
-    [stage, aspects]
+    [layoutKey, stage, shapes]
   );
 
-  // Keep every magnet inside the zone when the size or the real image ratios change
+  // Keep every magnet inside the zone when the size or the real image shapes change
   useEffect(() => {
     if (!stage.w || !stage.h) return;
     setPositions((prev) => {
       let changed = false;
       const next = {};
       blogMagnets.forEach((magnet) => {
-        const clamped = clampToZone(rectFor(magnet, prev[magnet.id]), zonePx);
+        const current = prev[magnet.id] || { x: magnet[layoutKey].x, y: magnet[layoutKey].y };
+        const clamped = clampToZone(rectFor(magnet, current), zonePx);
         const x = (clamped.x / stage.w) * 100;
         const y = (clamped.y / stage.h) * 100;
-        if (Math.abs(x - prev[magnet.id].x) > 0.001 || Math.abs(y - prev[magnet.id].y) > 0.001) changed = true;
+        if (Math.abs(x - current.x) > 0.001 || Math.abs(y - current.y) > 0.001) changed = true;
         next[magnet.id] = { x, y };
       });
       return changed ? next : prev;
     });
-  }, [stage, zonePx, rectFor]);
+  }, [layoutKey, stage, zonePx, rectFor]);
 
   // Development only: warn when the starting layout has magnets on top of each other
   useEffect(() => {
     if (process.env.NODE_ENV === 'production' || !stage.w) return;
-    const start = getInitialPositions();
+    const start = getInitialPositions(layoutKey);
     const rects = blogMagnets.map((magnet) => ({ id: magnet.id, ...rectFor(magnet, start[magnet.id]) }));
     const pairs = findOverlaps(rects, gapPx);
     if (pairs.length) {
       // eslint-disable-next-line no-console
-      console.warn('[magnets] These magnets start on top of each other:', pairs);
+      console.warn(`[magnets] (${layoutKey}) These magnets start on top of each other:`, pairs);
     }
-  }, [stage, rectFor, gapPx]);
+  }, [layoutKey, stage, rectFor, gapPx]);
+
+  /* ---------- touch: a tap outside the magnets closes the open bubble ---------- */
+  useEffect(() => {
+    if (!touchId) return undefined;
+    const onPointerDown = (event) => {
+      if (!event.target.closest || !event.target.closest('[data-magnet]')) setTouchId(null);
+    };
+    document.addEventListener('pointerdown', onPointerDown, true);
+    return () => document.removeEventListener('pointerdown', onPointerDown, true);
+  }, [touchId]);
 
   /* ---------- dragging ---------- */
   const pointerInStage = (event) => {
@@ -119,6 +191,7 @@ const BlogMagnets = () => {
 
   const handlePointerDown = (event, magnet) => {
     if (event.button !== undefined && event.button !== 0) return;
+    pointerTypeRef.current = event.pointerType || 'mouse';
     const pointer = pointerInStage(event);
     const rect = rectFor(magnet, positions[magnet.id]);
     dragRef.current = {
@@ -150,6 +223,7 @@ const BlogMagnets = () => {
       drag.moved = true;
       movedRef.current = true;
       setDraggingId(magnet.id);
+      setTouchId(null);
     }
 
     const pointer = pointerInStage(event);
@@ -185,16 +259,27 @@ const BlogMagnets = () => {
           Object.entries(positions).map(([id, p]) => [id, { x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10 }])
         );
         // eslint-disable-next-line no-console
-        console.log('[magnets] positions', JSON.stringify(rounded));
+        console.log(`[magnets] ${layoutKey} positions`, JSON.stringify(rounded));
       }
     }
   };
 
-  const handleClick = (event, url) => {
+  const handleClick = (event, magnet, url) => {
     if (movedRef.current) {
       event.preventDefault();
       return;
     }
+
+    // Touch: the first tap opens the speech bubble, the second tap opens the post.
+    // (event.detail is 0 for clicks made by screen readers and the keyboard, which open directly.)
+    if (pointerTypeRef.current === 'touch' && event.detail > 0) {
+      if (touchId !== magnet.id) {
+        event.preventDefault();
+        setTouchId(magnet.id);
+        return;
+      }
+    }
+
     if (!url) return;
     // let the browser handle ctrl/cmd/shift-click (open in a new tab or window)
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
@@ -203,11 +288,15 @@ const BlogMagnets = () => {
   };
 
   /* ---------- speech bubble ---------- */
-  const activeId = draggingId ? null : hoverId || focusId;
+  const activeId = draggingId ? null : hoverId || focusId || touchId;
   const activeMagnet = blogMagnets.find((magnet) => magnet.id === activeId) || null;
   const activePost = activeMagnet && activeMagnet.postSlug ? posts.find((post) => post.slug === activeMagnet.postSlug) : null;
   const bubbleTitle = activeMagnet ? (activePost ? activePost.title : activeMagnet.label[lang]) : '';
-  const bubbleNote = activeMagnet && !activePost ? COMING_SOON[lang] : '';
+  let bubbleNote = '';
+  if (activeMagnet) {
+    if (!activePost) bubbleNote = COMING_SOON[lang];
+    else if (activeId === touchId && !hoverId && !focusId) bubbleNote = TAP_AGAIN[lang];
+  }
 
   useLayoutEffect(() => {
     if (!activeId || !bubbleRef.current) return;
@@ -228,7 +317,7 @@ const BlogMagnets = () => {
     const height = bubbleReady ? bubble.h : 0;
     const centerX = rect.x + rect.w / 2;
     const left = clamp(centerX - width / 2, 8, Math.max(8, stage.w - width - 8));
-    bubbleBelow = rect.y - height - BUBBLE_GAP < NAV_CLEARANCE;
+    bubbleBelow = rect.y - height - BUBBLE_GAP < layout.navClearance;
     const top = bubbleBelow ? rect.y + rect.h + BUBBLE_GAP : rect.y - height - BUBBLE_GAP;
     bubbleStyle = { left, top, '--tail-x': `${clamp(centerX - left, 18, Math.max(18, width - 18))}px` };
   }
@@ -239,6 +328,22 @@ const BlogMagnets = () => {
     } catch (error) {
       return true;
     }
+  };
+
+  const handleImageLoad = (event, magnet) => {
+    const image = event.currentTarget;
+    if (!image.naturalWidth || !image.naturalHeight) return;
+    const trim = measureTrim(image) || ZERO_TRIM;
+    const aspect =
+      ((1 - trim.l - trim.r) * image.naturalWidth) / ((1 - trim.t - trim.b) * image.naturalHeight);
+    setShapes((prev) => {
+      const old = prev[magnet.id];
+      const same =
+        old &&
+        Math.abs(old.aspect - aspect) < 0.001 &&
+        ['l', 't', 'r', 'b'].every((side) => Math.abs(old.trim[side] - trim[side]) < 0.001);
+      return same ? prev : { ...prev, [magnet.id]: { aspect, trim } };
+    });
   };
 
   /* ---------- render ---------- */
@@ -253,20 +358,24 @@ const BlogMagnets = () => {
         <div
           className="blog-magnets__zone"
           style={{
-            left: `${MAGNET_ZONE.left}%`,
-            top: `${MAGNET_ZONE.top}%`,
-            width: `${MAGNET_ZONE.right - MAGNET_ZONE.left}%`,
-            height: `${MAGNET_ZONE.bottom - MAGNET_ZONE.top}%`,
+            left: `${layout.zone.left}%`,
+            top: `${layout.zone.top}%`,
+            width: `${layout.zone.right - layout.zone.left}%`,
+            height: `${layout.zone.bottom - layout.zone.top}%`,
           }}
         />
       )}
 
       {blogMagnets.map((magnet) => {
-        const position = positions[magnet.id];
+        const position = positions[magnet.id] || { x: magnet[layoutKey].x, y: magnet[layoutKey].y };
         const post = magnet.postSlug ? posts.find((item) => item.slug === magnet.postSlug) : null;
         const url = post ? `${blogBase}/${post.slug}` : null;
         const label = magnet.label[lang];
-        const aspect = aspects[magnet.id] || magnet.aspect;
+        const shape = shapes[magnet.id];
+        const aspect = (shape && shape.aspect) || magnet.aspect;
+        const trim = (shape && shape.trim) || ZERO_TRIM;
+        const visibleW = 1 - trim.l - trim.r;
+        const visibleH = 1 - trim.t - trim.b;
         const isDragging = draggingId === magnet.id;
 
         const common = {
@@ -274,7 +383,7 @@ const BlogMagnets = () => {
           style: {
             left: `${position.x}%`,
             top: `${position.y}%`,
-            width: `${magnet.width}%`,
+            width: `${magnet[layoutKey].width}%`,
             aspectRatio: String(aspect),
             zIndex: order.indexOf(magnet.id) + 1,
           },
@@ -286,21 +395,19 @@ const BlogMagnets = () => {
           onDragStart: (event) => event.preventDefault(),
         };
 
+        // The magnet box is the visible part; the picture is shifted so the empty margins hang outside it
         const image = (
           <img
             src={`${MAGNET_FOLDER}${magnet.file}`}
             alt={magnet.decoration ? '' : post ? post.title : label}
             draggable={false}
-            onLoad={(event) => {
-              const { naturalWidth, naturalHeight } = event.currentTarget;
-              if (naturalWidth && naturalHeight) {
-                setAspects((prev) =>
-                  Math.abs((prev[magnet.id] || 0) - naturalWidth / naturalHeight) < 0.001
-                    ? prev
-                    : { ...prev, [magnet.id]: naturalWidth / naturalHeight }
-                );
-              }
+            style={{
+              width: `${100 / visibleW}%`,
+              height: `${100 / visibleH}%`,
+              left: `${-(trim.l / visibleW) * 100}%`,
+              top: `${-(trim.t / visibleH) * 100}%`,
             }}
+            onLoad={(event) => handleImageLoad(event, magnet)}
           />
         );
 
@@ -325,7 +432,7 @@ const BlogMagnets = () => {
 
         if (url) {
           return (
-            <a key={magnet.id} href={url} {...common} {...hoverProps} onClick={(event) => handleClick(event, url)}>
+            <a key={magnet.id} href={url} {...common} {...hoverProps} onClick={(event) => handleClick(event, magnet, url)}>
               {image}
             </a>
           );
@@ -338,7 +445,7 @@ const BlogMagnets = () => {
             {...common}
             {...hoverProps}
             aria-label={`${label}, ${COMING_SOON[lang]}`}
-            onClick={(event) => handleClick(event, null)}
+            onClick={(event) => handleClick(event, magnet, null)}
           >
             {image}
           </button>
