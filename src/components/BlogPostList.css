@@ -9,6 +9,12 @@
   --posts-gap-x: 48px; /* space between thumbnails: sideways */
   --posts-gap-y: 64px; /* and up/down (was 24px / 32px) */
   --posts-columns: 4;
+  /* Container around the country filter */
+  --filter-box-bg: rgba(199, 225, 212, 0.5); /* #C7E1D4 at 50% */
+  --filter-box-pad: 3px; /* space between the container edge and the texts: top, bottom, left, right */
+  --filter-box-radius: 12px;
+  --filter-btn-pad-x: 14px; /* sideways space inside each country button */
+  --filter-row-gap: 20px;
 
   background: #ffffff;
   padding: 72px 0 96px;
@@ -40,11 +46,25 @@
 .blog-posts__filter-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 20px;
+  gap: 4px var(--filter-row-gap);
 }
 
 .blog-posts__filter-row + .blog-posts__filter-row {
-  margin-top: 4px;
+  margin-top: 8px;
+}
+
+/* The container that holds the countries (All, United States, Korea, China) */
+.blog-posts__filter-row--countries {
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--filter-box-pad);
+  gap: 0;
+  background: var(--filter-box-bg);
+  border-radius: var(--filter-box-radius);
+}
+
+.blog-posts__filter-row--countries .blog-posts__filter {
+  padding: 8px var(--filter-btn-pad-x);
 }
 
 .blog-posts__filter {
@@ -100,7 +120,8 @@
 
 /* The empty slot at the start of the city row (as wide as the top "All") */
 .blog-posts__filter-indent {
-  padding: 8px 0;
+  /* wide enough that the first city starts right under "United States" (the box padding and the button padding are counted) */
+  padding: 8px calc(var(--filter-box-pad) + 3 * var(--filter-btn-pad-x) - var(--filter-row-gap)) 8px 0;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.4;

@@ -103,7 +103,7 @@ const BlogPostList = () => {
         </h2>
 
         <div className="blog-posts__filters">
-          <div className="blog-posts__filter-row" role="group" aria-label={TEXT.country[lang]}>
+          <div className="blog-posts__filter-row blog-posts__filter-row--countries" role="group" aria-label={TEXT.country[lang]}>
             <FilterButton state={region ? 'off' : 'on'} onClick={() => select(null, null)}>
               {TEXT.all[lang]}
             </FilterButton>

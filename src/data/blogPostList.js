@@ -12,12 +12,12 @@
 export const blogPostList = [
   {
     id: "post-01",
-    image: "hk-au-daily.jpg",
+    image: "hk-Australia Daily Company.jpg",
     country: "china",
     city: "hong-kong",
     title: {
-      en: "Au Daily",
-      ko: "Au Daily",
+      en: "Australia Daily Company",
+      ko: "Australia Daily Company",
     },
     body: {
       en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
@@ -27,7 +27,7 @@ export const blogPostList = [
   },
   {
     id: "post-02",
-    image: "hk-cheung-hing-tea-hong.jpg",
+    image: "hk-Cheung Hing Tea Hong.jpg",
     country: "china",
     city: "hong-kong",
     title: {
@@ -42,7 +42,7 @@ export const blogPostList = [
   },
   {
     id: "post-03",
-    image: "hk-samsen.jpg",
+    image: "hk-Samsen.jpg",
     country: "china",
     city: "hong-kong",
     title: {
@@ -57,12 +57,12 @@ export const blogPostList = [
   },
   {
     id: "post-04",
-    image: "hk-taiwan.jpg",
+    image: "hk-Shi Shang House.jpg",
     country: "china",
     city: "hong-kong",
     title: {
-      en: "Taiwan",
-      ko: "Taiwan",
+      en: "Shi Shang House",
+      ko: "Shi Shang House",
     },
     body: {
       en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
@@ -72,12 +72,12 @@ export const blogPostList = [
   },
   {
     id: "post-05",
-    image: "hk-the-astor-breakfast.jpeg",
+    image: "hk-The Astor.jpeg",
     country: "china",
     city: "hong-kong",
     title: {
-      en: "The Astor Breakfast",
-      ko: "The Astor Breakfast",
+      en: "The Astor",
+      ko: "The Astor",
     },
     body: {
       en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
@@ -87,7 +87,7 @@ export const blogPostList = [
   },
   {
     id: "post-06",
-    image: "hk-waso.jpg",
+    image: "hk-Waso.jpg",
     country: "china",
     city: "hong-kong",
     title: {
@@ -102,22 +102,7 @@ export const blogPostList = [
   },
   {
     id: "post-07",
-    image: "macau-bbq.jpg",
-    country: "china",
-    city: "macau",
-    title: {
-      en: "Bbq",
-      ko: "Bbq",
-    },
-    body: {
-      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
-      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
-    },
-    slug: null,
-  },
-  {
-    id: "post-08",
-    image: "macau-egg-tart.jpg",
+    image: "macau-Egg Tart.jpg",
     country: "china",
     city: "macau",
     title: {
@@ -131,13 +116,28 @@ export const blogPostList = [
     slug: null,
   },
   {
-    id: "post-09",
-    image: "macau-manrihong.jpg",
+    id: "post-08",
+    image: "macau-Leng Kei.jpg",
     country: "china",
     city: "macau",
     title: {
-      en: "Manrihong",
-      ko: "Manrihong",
+      en: "Leng Kei",
+      ko: "Leng Kei",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-09",
+    image: "macau-Man Lay Hong Kei.jpg",
+    country: "china",
+    city: "macau",
+    title: {
+      en: "Man Lay Hong Kei",
+      ko: "Man Lay Hong Kei",
     },
     body: {
       en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
@@ -147,12 +147,12 @@ export const blogPostList = [
   },
   {
     id: "post-10",
-    image: "macau-portugese.jpeg",
+    image: "macau-Portucau.jpeg",
     country: "china",
     city: "macau",
     title: {
-      en: "Portugese",
-      ko: "Portugese",
+      en: "Portucau",
+      ko: "Portucau",
     },
     body: {
       en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
@@ -166,8 +166,8 @@ export const blogPostList = [
     country: "usa",
     city: "seattle",
     title: {
-      en: "Friend Of Carmela",
-      ko: "Friend Of Carmela",
+      en: "Friend of Carmela",
+      ko: "Friend of Carmela",
     },
     body: {
       en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
@@ -181,8 +181,8 @@ export const blogPostList = [
     country: "usa",
     city: "seattle",
     title: {
-      en: "La Llorona Taqueria Mexicana",
-      ko: "La Llorona Taqueria Mexicana",
+      en: "La llorona Taqueria Mexicana",
+      ko: "La llorona Taqueria Mexicana",
     },
     body: {
       en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
@@ -192,7 +192,7 @@ export const blogPostList = [
   },
   {
     id: "post-13",
-    image: "seattle-nana-greantea.jpeg",
+    image: "seattle-Nana Greantea.jpeg",
     country: "usa",
     city: "seattle",
     title: {
@@ -207,7 +207,7 @@ export const blogPostList = [
   },
   {
     id: "post-14",
-    image: "seattle-pike-place clam-chowder.jpeg",
+    image: "seattle-Pike Place Clam Chowder.jpg",
     country: "usa",
     city: "seattle",
     title: {
@@ -222,12 +222,12 @@ export const blogPostList = [
   },
   {
     id: "post-15",
-    image: "sf-great-eastern.jpeg",
+    image: "sf-Great Eastern Restaurant.jpeg",
     country: "usa",
     city: "san-francisco",
     title: {
-      en: "Great Eastern",
-      ko: "Great Eastern",
+      en: "Great Eastern Restaurant",
+      ko: "Great Eastern Restaurant",
     },
     body: {
       en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
@@ -252,7 +252,7 @@ export const blogPostList = [
   },
   {
     id: "post-17",
-    image: "sh-diandude.jpeg",
+    image: "sh-Diandude.jpeg",
     country: "china",
     city: "shenzhen",
     title: {
@@ -267,7 +267,7 @@ export const blogPostList = [
   },
   {
     id: "post-18",
-    image: "sh-huma.jpeg",
+    image: "sh-Huma.jpeg",
     country: "china",
     city: "shenzhen",
     title: {
@@ -282,7 +282,7 @@ export const blogPostList = [
   },
   {
     id: "post-19",
-    image: "sh-robot-food-delivery.jpeg",
+    image: "sh-Robot Food Delivery.jpeg",
     country: "china",
     city: "shenzhen",
     title: {
@@ -297,7 +297,7 @@ export const blogPostList = [
   },
   {
     id: "post-20",
-    image: "sh-yuan-gu-yun-jing.jpeg",
+    image: "sh-Yuan Gu Yun Jing.jpeg",
     country: "china",
     city: "shenzhen",
     title: {
