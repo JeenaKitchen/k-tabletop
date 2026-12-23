@@ -254,7 +254,7 @@ export const blogPostList = [
     id: "post-17",
     image: "sh-diandude.jpeg",
     country: "china",
-    city: "shanghai",
+    city: "shenzhen",
     title: {
       en: "Diandude",
       ko: "Diandude",
@@ -269,7 +269,7 @@ export const blogPostList = [
     id: "post-18",
     image: "sh-huma.jpeg",
     country: "china",
-    city: "shanghai",
+    city: "shenzhen",
     title: {
       en: "Huma",
       ko: "Huma",
@@ -284,7 +284,7 @@ export const blogPostList = [
     id: "post-19",
     image: "sh-robot-food-delivery.jpeg",
     country: "china",
-    city: "shanghai",
+    city: "shenzhen",
     title: {
       en: "Robot Food Delivery",
       ko: "Robot Food Delivery",
@@ -299,7 +299,7 @@ export const blogPostList = [
     id: "post-20",
     image: "sh-yuan-gu-yun-jing.jpeg",
     country: "china",
-    city: "shanghai",
+    city: "shenzhen",
     title: {
       en: "Yuan Gu Yun Jing",
       ko: "Yuan Gu Yun Jing",

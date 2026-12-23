@@ -6,8 +6,8 @@
   --posts-muted: #5d5d56;
   --posts-thumb-ratio: 4 / 5; /* thumbnail shape. On a 1440x900 screen: 4 / 5 = 1.6 rows, 1 / 1 = 1.8, 4 / 3 = 2.2, 3 / 2 = 2.4 rows */
   --posts-thumb-focus: 50% 40%; /* which part of the picture stays visible when it is cropped */
-  --posts-gap-x: 24px;
-  --posts-gap-y: 32px;
+  --posts-gap-x: 48px; /* space between thumbnails: sideways */
+  --posts-gap-y: 64px; /* and up/down (was 24px / 32px) */
   --posts-columns: 4;
 
   background: #ffffff;
@@ -48,6 +48,9 @@
 }
 
 .blog-posts__filter {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
   margin: 0;
   padding: 8px 0; /* keeps the tap area tall enough */
   border: 0;
@@ -70,10 +73,39 @@
   color: var(--posts-green);
 }
 
+/* Selected: bold, green, underlined (only the deepest selected level is underlined) */
 .blog-posts__filter.is-active {
   font-weight: 700;
   color: var(--posts-green);
   text-decoration-color: var(--posts-green);
+}
+
+/* A city below it is selected: bold and green, no underline */
+.blog-posts__filter.is-parent {
+  font-weight: 700;
+  color: var(--posts-green);
+}
+
+/* An invisible bold copy of the label keeps the width the same whether it is bold or not */
+.blog-posts__filter::after {
+  content: attr(data-label);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 700;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* The empty slot at the start of the city row (as wide as the top "All") */
+.blog-posts__filter-indent {
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  visibility: hidden;
+  user-select: none;
 }
 
 .blog-posts__filter:focus-visible,
@@ -127,12 +159,12 @@ a.blog-post-card__link:hover .blog-post-card__thumb img {
   padding-top: 14px;
 }
 
-/* Sub text: Satoshi 24px, bold (Satoshi has no 600), one line, then "…" */
+/* Sub text: Satoshi 16px, bold, one line, then "…" */
 .blog-post-card__title {
   margin: 0 0 6px;
   overflow: hidden;
   font-family: var(--font-body);
-  font-size: clamp(18px, 1.9vw, 24px);
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.25;
   color: var(--posts-green);
@@ -140,13 +172,13 @@ a.blog-post-card__link:hover .blog-post-card__thumb img {
   text-overflow: ellipsis;
 }
 
-/* Body text: Satoshi 16px, medium, two lines, then "…" */
+/* Body text: Satoshi 14px, medium, two lines, then "…" */
 .blog-post-card__body {
   display: -webkit-box;
   margin: 0;
   overflow: hidden;
   font-family: var(--font-body);
-  font-size: clamp(14px, 1.25vw, 16px);
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.45;
   color: var(--posts-muted);
@@ -178,16 +210,8 @@ a.blog-post-card__link:hover .blog-post-card__thumb img {
 @media (max-width: 1024px) {
   .blog-posts {
     --posts-columns: 3;
-    --posts-gap-x: 20px;
+    --posts-gap-x: 40px;
     padding: 56px 0 72px;
-  }
-
-  .blog-post-card__title {
-    font-size: 20px;
-  }
-
-  .blog-post-card__body {
-    font-size: 15px;
   }
 }
 
@@ -195,8 +219,8 @@ a.blog-post-card__link:hover .blog-post-card__thumb img {
 @media (max-width: 700px) {
   .blog-posts {
     --posts-columns: 2;
-    --posts-gap-x: 12px;
-    --posts-gap-y: 24px;
+    --posts-gap-x: 24px;
+    --posts-gap-y: 48px;
     padding: 40px 0 56px;
   }
 
@@ -206,14 +230,6 @@ a.blog-post-card__link:hover .blog-post-card__thumb img {
 
   .blog-post-card__text {
     padding-top: 10px;
-  }
-
-  .blog-post-card__title {
-    font-size: 17px;
-  }
-
-  .blog-post-card__body {
-    font-size: 13px;
   }
 }
 

@@ -21,11 +21,13 @@ const TEXT = {
 const resultsText = (count, lang) =>
   lang === 'ko' ? `${count}개의 글` : `${count} ${count === 1 ? 'guide' : 'guides'}`;
 
-const FilterButton = ({ active, onClick, children }) => (
+// state: 'off', 'on' (selected: bold, green, underlined) or 'parent' (a city below it is selected: bold, green)
+const FilterButton = ({ state = 'off', onClick, children }) => (
   <button
     type="button"
-    className={`blog-posts__filter${active ? ' is-active' : ''}`}
-    aria-pressed={active}
+    className={`blog-posts__filter${state === 'on' ? ' is-active' : ''}${state === 'parent' ? ' is-parent' : ''}`}
+    data-label={children}
+    aria-pressed={state === 'parent' ? 'mixed' : state === 'on'}
     onClick={onClick}
   >
     {children}
@@ -102,36 +104,48 @@ const BlogPostList = () => {
 
         <div className="blog-posts__filters">
           <div className="blog-posts__filter-row" role="group" aria-label={TEXT.country[lang]}>
-            <FilterButton active={!region} onClick={() => select(null, null)}>
+            <FilterButton state={region ? 'off' : 'on'} onClick={() => select(null, null)}>
               {TEXT.all[lang]}
             </FilterButton>
-            {blogRegions.map((item) => (
-              <FilterButton
-                key={item.id}
-                active={Boolean(region) && region.id === item.id && !city}
-                onClick={() => select(item.id, null)}
-              >
-                {item.name[lang]}
-              </FilterButton>
-            ))}
-          </div>
-
-          {region && (
-            <div className="blog-posts__filter-row" role="group" aria-label={TEXT.city[lang]}>
-              <FilterButton active={!city} onClick={() => select(region.id, null)}>
-                {TEXT.all[lang]}
-              </FilterButton>
-              {region.cities.map((item) => (
+            {blogRegions.map((item) => {
+              const selected = Boolean(region) && region.id === item.id;
+              return (
                 <FilterButton
                   key={item.id}
-                  active={Boolean(city) && city.id === item.id}
-                  onClick={() => select(region.id, item.id)}
+                  state={selected ? (city ? 'parent' : 'on') : 'off'}
+                  onClick={() => select(item.id, null)}
                 >
                   {item.name[lang]}
                 </FilterButton>
-              ))}
-            </div>
-          )}
+              );
+            })}
+          </div>
+
+          {/* Cities: no "All" here, an empty slot (like an index) sits under the top "All" instead.
+              The row is always there so the page does not jump when a country is chosen. */}
+          <div
+            className="blog-posts__filter-row"
+            role={region ? 'group' : undefined}
+            aria-label={region ? TEXT.city[lang] : undefined}
+            aria-hidden={region ? undefined : true}
+          >
+            <span className="blog-posts__filter-indent" aria-hidden="true">
+              {TEXT.all[lang]}
+            </span>
+            {region &&
+              region.cities.map((item) => {
+                const selected = Boolean(city) && city.id === item.id;
+                return (
+                  <FilterButton
+                    key={item.id}
+                    state={selected ? 'on' : 'off'}
+                    onClick={() => select(region.id, selected ? null : item.id)} // tap again to unselect
+                  >
+                    {item.name[lang]}
+                  </FilterButton>
+                );
+              })}
+          </div>
         </div>
 
         <p className="blog-posts__sr" aria-live="polite">
