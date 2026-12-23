@@ -21,8 +21,6 @@ A second paragraph. Keep each paragraph short, so it is easy to read on a phone.
 - Milk tea
 - Something you did not plan to buy
 
-### Pictures
-
 Three portrait pictures in a row (up to 3 columns). A landscape picture gets a row of its own.
 
 ![A dummy picture](/images/blog/thumbnail-images/macau-Leng Kei.jpg)
