@@ -5,6 +5,8 @@
   --guide-green: #15422b; /* brand green */
   --guide-text: rgba(0, 0, 0, 0.72); /* #000000B8, same as the blog hero text */
   --guide-muted: #5d5d56;
+  --guide-link: #148442; /* the Website and Instagram links */
+  --guide-line: #e6e6e1; /* thin light grey line under the intro text */
   --guide-box: #f9f5ed; /* tip box */
   --guide-photo-width: 440px; /* width of the big picture on the left (4:5) */
   --guide-content-width: 1080px; /* breadcrumb, hero and body all use this width (picture + gap + 576px of text) */
@@ -99,7 +101,9 @@
 }
 
 .blog-guide__lead {
-  margin: 0 0 32px;
+  margin: 0 0 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--guide-line);
   font-size: 18px;
   line-height: 1.6;
   color: var(--guide-text);
@@ -108,7 +112,7 @@
 /* ---------- Information (no box): a label column and a value column ---------- */
 .blog-guide__label {
   display: inline-block;
-  margin: 0 0 20px;
+  margin: 0 0 14px;
   padding: 5px 12px;
   border-radius: 999px;
   background: rgba(21, 66, 43, 0.1);
@@ -117,6 +121,10 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--guide-green);
+}
+
+.blog-guide__label.is-pending {
+  visibility: hidden; /* keeps the room while the text file loads, so the title does not jump */
 }
 
 .blog-guide__facts {
@@ -177,52 +185,53 @@
   min-width: 0;
 }
 
+.blog-guide__address .blog-guide__icon-button {
+  margin: -6px 0; /* the icon is taller than a line of text: lines up with the first line of the address */
+}
+
 .blog-guide__icon-button {
   flex-shrink: 0;
   display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  margin-top: -4px; /* centres the icon on the first line of the address */
+  width: 36px;
+  height: 36px;
   padding: 0;
-  border: 1px solid rgba(21, 66, 43, 0.35);
+  border: 0; /* no outline */
   border-radius: 8px;
-  background: #ffffff;
+  background: transparent;
   color: var(--guide-green);
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease;
   -webkit-tap-highlight-color: transparent;
+}
+
+.blog-guide__icon-button svg {
+  width: 20px;
+  height: 20px;
 }
 
 .blog-guide__icon-button:hover {
-  background: rgba(21, 66, 43, 0.06);
-  border-color: var(--guide-green);
+  background: rgba(21, 66, 43, 0.08);
 }
 
-.blog-guide__button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border: 1px solid rgba(21, 66, 43, 0.35);
-  border-radius: var(--radius-button, 12px);
-  background: #ffffff;
-  font-family: inherit;
-  font-size: 14px;
+/* Website and Instagram: the words are the links, on one line, no underline */
+.blog-guide__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 20px;
+}
+
+.blog-guide__links a {
+  font-size: 16px;
   font-weight: 500;
-  color: var(--guide-green);
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-  -webkit-tap-highlight-color: transparent;
+  color: var(--guide-link);
+  text-decoration: none;
+  transition: color 0.15s ease;
 }
 
-.blog-guide__button:hover {
-  background: rgba(21, 66, 43, 0.06);
-  border-color: var(--guide-green);
-}
-
-.blog-guide__button {
-  flex-shrink: 0;
+.blog-guide__links a:hover {
+  color: #0d6130;
 }
 
 /* A message at the bottom of the screen, e.g. "Link copied" */
@@ -250,7 +259,6 @@
 }
 
 .blog-guide a:focus-visible,
-.blog-guide__button:focus-visible,
 .blog-guide__icon-button:focus-visible {
   outline: 3px solid var(--guide-green);
   outline-offset: 3px;
@@ -322,6 +330,20 @@
   font-size: 16px;
   line-height: 1.7;
   box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.guide-tip > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.guide-tip__icon {
+  flex-shrink: 0;
+  margin-top: 3px; /* lines the bulb up with the first line of the tip */
+  color: var(--guide-green);
 }
 
 .guide-divider {
