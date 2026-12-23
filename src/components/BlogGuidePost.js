@@ -49,6 +49,13 @@ const fetchText = async (url) => {
   }
 };
 
+const CopyIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <rect x="9" y="9" width="11" height="11" rx="2" />
+    <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+  </svg>
+);
+
 const ShareIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <path d="M12 3v12" />
@@ -63,7 +70,7 @@ const BlogGuidePost = ({ post }) => {
   const blogBase = lang === 'ko' ? '/kr/blog' : '/blog';
 
   const [doc, setDoc] = useState({ status: 'loading', meta: {}, blocks: [] });
-  const [notice, setNotice] = useState('');
+  const [toast, setToast] = useState({ text: '', visible: false });
   const noticeTimer = useRef(null);
 
   // Read the text file for the current language (English is the fallback)
@@ -109,10 +116,11 @@ const BlogGuidePost = ({ post }) => {
     [post.city, post.id]
   );
 
+  // A small message at the bottom of the screen ("Link copied")
   const flash = (message) => {
-    setNotice(message);
+    setToast({ text: message, visible: true });
     clearTimeout(noticeTimer.current);
-    noticeTimer.current = setTimeout(() => setNotice(''), 2500);
+    noticeTimer.current = setTimeout(() => setToast((prev) => ({ ...prev, visible: false })), 2500);
   };
 
   const copyText = async (text, message) => {
@@ -165,102 +173,106 @@ const BlogGuidePost = ({ post }) => {
 
       <article className="blog-guide">
         <div className="blog-guide__inner">
-          <nav className="blog-guide__crumbs" aria-label="Breadcrumb">
-            <Link to={`${blogBase}#blog-posts`}>{TEXT.blog[lang]}</Link>
-            {region && (
-              <>
-                <span aria-hidden="true">›</span>
-                <Link to={`${blogBase}?country=${region.id}#blog-posts`}>{region.name[lang]}</Link>
-              </>
-            )}
-            {region && city && (
-              <>
-                <span aria-hidden="true">›</span>
-                <Link to={`${blogBase}?country=${region.id}&city=${city.id}#blog-posts`}>{city.name[lang]}</Link>
-              </>
-            )}
-          </nav>
+          <div className="blog-guide__column">
+            <nav className="blog-guide__crumbs" aria-label="Breadcrumb">
+              <Link to={`${blogBase}#blog-posts`}>{TEXT.blog[lang]}</Link>
+              {region && (
+                <>
+                  <span aria-hidden="true">›</span>
+                  <Link to={`${blogBase}?country=${region.id}#blog-posts`}>{region.name[lang]}</Link>
+                </>
+              )}
+              {region && city && (
+                <>
+                  <span aria-hidden="true">›</span>
+                  <Link to={`${blogBase}?country=${region.id}&city=${city.id}#blog-posts`}>{city.name[lang]}</Link>
+                </>
+              )}
+            </nav>
 
-          <header className="blog-guide__hero">
-            <div className="blog-guide__photo">
-              <img src={image} alt={title} />
-            </div>
+            <header className="blog-guide__hero">
+              <div className="blog-guide__photo">
+                <img src={image} alt={title} />
+              </div>
 
-            <div className="blog-guide__summary">
-              <h1 className="blog-guide__title">{title}</h1>
-              <p className="blog-guide__lead">{summary}</p>
-
-              <section className="blog-guide__box" aria-label={TEXT.infoLabel[lang]}>
-                {typeLabel && <span className="blog-guide__label">{typeLabel}</span>}
-
-                <dl className="blog-guide__facts">
-                  {meta.address && (
-                    <div>
-                      <dt>{TEXT.address[lang]}</dt>
-                      <dd>
-                        {meta.address}
-                        {mapUrl && (
-                          <a className="blog-guide__map" href={mapUrl} target="_blank" rel="noopener noreferrer">
-                            {TEXT.openMap[lang]} ↗
-                          </a>
-                        )}
-                      </dd>
-                    </div>
-                  )}
-                  {meta.price && (
-                    <div>
-                      <dt>{TEXT.price[lang]}</dt>
-                      <dd>{meta.price}</dd>
-                    </div>
-                  )}
-                  {meta.website && (
-                    <div>
-                      <dt>{TEXT.website[lang]}</dt>
-                      <dd>
-                        <a href={meta.website} target="_blank" rel="noopener noreferrer">
-                          {meta.website.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '')}
-                        </a>
-                      </dd>
-                    </div>
-                  )}
-                  {meta.instagram && (
-                    <div>
-                      <dt>{TEXT.instagram[lang]}</dt>
-                      <dd>
-                        <a href={meta.instagram} target="_blank" rel="noopener noreferrer">
-                          {meta.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '@').replace(/\/$/, '')}
-                        </a>
-                      </dd>
-                    </div>
-                  )}
-                </dl>
-
-                <div className="blog-guide__actions">
+              <div className="blog-guide__summary">
+                <div className="blog-guide__title-row">
+                  <h1 className="blog-guide__title">{title}</h1>
                   <button type="button" className="blog-guide__button" onClick={handleShare}>
                     <ShareIcon />
                     {TEXT.share[lang]}
                   </button>
-                  {meta.address && isChina && (
-                    <button
-                      type="button"
-                      className="blog-guide__button"
-                      onClick={() => copyText(meta.address, TEXT.addressCopied[lang])}
-                    >
-                      {TEXT.copyAddress[lang]}
-                    </button>
-                  )}
                 </div>
-                <p className="blog-guide__notice" role="status" aria-live="polite">
-                  {notice}
-                </p>
-              </section>
-            </div>
-          </header>
+                <p className="blog-guide__lead">{summary}</p>
 
-          <div className="blog-guide__body">
-            {doc.status === 'loading' && <p className="guide-p guide-muted">{TEXT.loading[lang]}</p>}
-            {doc.status === 'missing' && <p className="guide-p guide-muted">{TEXT.soon[lang]}</p>}
-            {doc.status === 'ready' && <BlogMarkdown blocks={doc.blocks} />}
+                <section className="blog-guide__box" aria-label={TEXT.infoLabel[lang]}>
+                  {typeLabel && <span className="blog-guide__label">{typeLabel}</span>}
+
+                  <dl className="blog-guide__facts">
+                    {meta.address && (
+                      <div className="blog-guide__fact">
+                        <dt>{TEXT.address[lang]}</dt>
+                        <dd>
+                          <div className="blog-guide__address">
+                            <span>
+                              {meta.address}
+                              {mapUrl && (
+                                <a className="blog-guide__map" href={mapUrl} target="_blank" rel="noopener noreferrer">
+                                  {TEXT.openMap[lang]} ↗
+                                </a>
+                              )}
+                            </span>
+                            {isChina && (
+                              <button
+                                type="button"
+                                className="blog-guide__icon-button"
+                                aria-label={TEXT.copyAddress[lang]}
+                                title={TEXT.copyAddress[lang]}
+                                onClick={() => copyText(meta.address, TEXT.addressCopied[lang])}
+                              >
+                                <CopyIcon />
+                              </button>
+                            )}
+                          </div>
+                        </dd>
+                      </div>
+                    )}
+                    {meta.price && (
+                      <div className="blog-guide__fact">
+                        <dt>{TEXT.price[lang]}</dt>
+                        <dd>{meta.price}</dd>
+                      </div>
+                    )}
+                    {meta.website && (
+                      <div className="blog-guide__fact">
+                        <dt>{TEXT.website[lang]}</dt>
+                        <dd>
+                          <a href={meta.website} target="_blank" rel="noopener noreferrer">
+                            {meta.website.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '')}
+                          </a>
+                        </dd>
+                      </div>
+                    )}
+                    {meta.instagram && (
+                      <div className="blog-guide__fact">
+                        <dt>{TEXT.instagram[lang]}</dt>
+                        <dd>
+                          <a href={meta.instagram} target="_blank" rel="noopener noreferrer">
+                            {meta.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '@').replace(/\/$/, '')}
+                          </a>
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                </section>
+              </div>
+            </header>
+
+            <div className="blog-guide__body">
+              {doc.status === 'loading' && <p className="guide-p guide-muted">{TEXT.loading[lang]}</p>}
+              {doc.status === 'missing' && <p className="guide-p guide-muted">{TEXT.soon[lang]}</p>}
+              {doc.status === 'ready' && <BlogMarkdown blocks={doc.blocks} />}
+            </div>
           </div>
         </div>
 
@@ -279,6 +291,10 @@ const BlogGuidePost = ({ post }) => {
           </section>
         )}
       </article>
+
+      <div className={`blog-guide__toast${toast.visible ? ' is-visible' : ''}`} role="status" aria-live="polite">
+        {toast.text}
+      </div>
 
       <BlogPartnershipSection />
     </>
