@@ -153,14 +153,14 @@ export const parseBlocks = (body) => {
 
 // Pictures next to each other become rows:
 //  - a landscape picture gets a row of its own (1 column)
-//  - portrait pictures share a row of up to 3 columns (4 pictures are shown 2 + 2)
+//  - portrait pictures share a row of up to 2 pictures (3 pictures are shown 2 + 1, 4 pictures 2 + 2)
 export const groupImageRuns = (items, orientationOf) => {
   const groups = [];
   let run = [];
   const flush = () => {
     if (!run.length) return;
     const count = run.length;
-    const columns = count === 4 ? 2 : Math.min(count, 3);
+    const columns = Math.min(count, 2);
     groups.push({ type: 'portrait', columns, items: run });
     run = [];
   };
