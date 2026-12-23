@@ -48,7 +48,7 @@ export const blogMagnets = [
     label: { en: 'San Francisco', ko: '샌프란시스코' },
     postSlug: null,
     aspect: 0.78,
-    desktop: { x: 85, y: 28, width: 8.5 },
+    desktop: { x: 85, y: 28, width: 10 },
     mobile: { x: 65, y: 24, width: 14.5 },
   },
   {
@@ -75,7 +75,7 @@ export const blogMagnets = [
     label: { en: 'Shenzhen', ko: '선전' },
     postSlug: null,
     aspect: 1,
-    desktop: { x: 56, y: 68, width: 10.5 },
+    desktop: { x: 56, y: 64, width: 10.5 },
     mobile: { x: 33, y: 53, width: 15 },
   },
   {
