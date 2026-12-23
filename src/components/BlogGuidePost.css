@@ -5,10 +5,15 @@
   --guide-green: #15422b; /* brand green */
   --guide-text: rgba(0, 0, 0, 0.72); /* #000000B8, same as the blog hero text */
   --guide-muted: #5d5d56;
-  --guide-box: #f9f5ed; /* info box */
+  --guide-box: #f9f5ed; /* tip box */
   --guide-photo-width: 440px; /* width of the big picture on the left (4:5) */
-  --guide-text-width: 720px; /* width of the reading column */
-  --guide-media-width: 960px; /* width of the pictures inside the post */
+  --guide-content-width: 1080px; /* breadcrumb, hero and body all use this width (picture + gap + 576px of text) */
+  --guide-text-width: 100%; /* longest line of text in the body; set 720px for shorter lines */
+  --guide-media-width: var(--guide-text-width); /* width of the pictures: the same as the text */
+  --guide-portrait-width: 360px; /* width of one portrait picture (2 in a row at most); the big picture at the top is 440px */
+  --guide-portrait-gap: 24px; /* space between two portrait pictures */
+  --guide-portrait-align: flex-start; /* flex-start = pictures on the left; space-between = one at each edge of the text */
+  --guide-facts-label: 120px; /* first column of the information list */
 
   background: #ffffff;
   padding-top: 100px; /* the fixed navigation bar + some air */
@@ -21,6 +26,12 @@
   margin: 0 auto;
   padding: 0 24px 72px;
   box-sizing: border-box;
+}
+
+/* One centred column: the breadcrumb, the picture, the information and the body line up on the same edges */
+.blog-guide__column {
+  max-width: var(--guide-content-width);
+  margin: 0 auto;
 }
 
 /* ---------- Breadcrumb ---------- */
@@ -68,8 +79,17 @@
   object-fit: cover;
 }
 
-.blog-guide__title {
+.blog-guide__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
   margin: 0 0 16px;
+}
+
+.blog-guide__title {
+  margin: 0;
   font-family: var(--font-heading);
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 700;
@@ -79,24 +99,16 @@
 }
 
 .blog-guide__lead {
-  margin: 0 0 28px;
-  max-width: 36rem;
+  margin: 0 0 32px;
   font-size: 18px;
   line-height: 1.6;
   color: var(--guide-text);
 }
 
-/* ---------- Information box ---------- */
-.blog-guide__box {
-  max-width: 36rem;
-  padding: 24px 28px;
-  border-radius: 20px;
-  background: var(--guide-box);
-}
-
+/* ---------- Information (no box): a label column and a value column ---------- */
 .blog-guide__label {
   display: inline-block;
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   padding: 5px 12px;
   border-radius: 999px;
   background: rgba(21, 66, 43, 0.1);
@@ -109,12 +121,19 @@
 
 .blog-guide__facts {
   display: grid;
-  gap: 16px;
+  gap: 14px;
   margin: 0;
 }
 
+.blog-guide__fact {
+  display: grid;
+  grid-template-columns: var(--guide-facts-label) minmax(0, 1fr);
+  gap: 0 24px;
+  align-items: baseline;
+}
+
 .blog-guide__facts dt {
-  margin: 0 0 2px;
+  margin: 0;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -146,11 +165,38 @@
   font-size: 14px;
 }
 
-.blog-guide__actions {
+/* The address and its copy icon sit on the same row */
+.blog-guide__address {
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-start;
   gap: 10px;
-  margin-top: 22px;
+}
+
+.blog-guide__address > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.blog-guide__icon-button {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: -4px; /* centres the icon on the first line of the address */
+  padding: 0;
+  border: 1px solid rgba(21, 66, 43, 0.35);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--guide-green);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blog-guide__icon-button:hover {
+  background: rgba(21, 66, 43, 0.06);
+  border-color: var(--guide-green);
 }
 
 .blog-guide__button {
@@ -175,15 +221,37 @@
   border-color: var(--guide-green);
 }
 
-.blog-guide__notice {
-  min-height: 20px; /* keeps the box the same height when the message appears */
-  margin: 10px 0 0;
-  font-size: 13px;
-  color: var(--guide-green);
+.blog-guide__button {
+  flex-shrink: 0;
+}
+
+/* A message at the bottom of the screen, e.g. "Link copied" */
+.blog-guide__toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 1200;
+  max-width: calc(100vw - 32px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--guide-green, #15422b);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.blog-guide__toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .blog-guide a:focus-visible,
-.blog-guide__button:focus-visible {
+.blog-guide__button:focus-visible,
+.blog-guide__icon-button:focus-visible {
   outline: 3px solid var(--guide-green);
   outline-offset: 3px;
   border-radius: 6px;
@@ -205,7 +273,7 @@
 .guide-tip,
 .guide-divider {
   max-width: var(--guide-text-width);
-  margin-left: auto;
+  margin-left: 0;
   margin-right: auto;
 }
 
@@ -244,16 +312,11 @@
   line-height: 1.8;
 }
 
-.guide-list li + li {
-  margin-top: 6px;
-}
-
 /* A quote in the text file ("> ...") becomes a tip box */
 .guide-tip {
   margin-top: 28px;
   margin-bottom: 28px;
   padding: 16px 20px;
-  border-left: 4px solid var(--guide-green);
   border-radius: 12px;
   background: var(--guide-box);
   font-size: 16px;
@@ -270,26 +333,20 @@
 
 .guide-images {
   max-width: var(--guide-media-width);
-  margin: 32px auto;
+  margin: 32px 0;
 }
 
+/* Portrait pictures: 2 in a row at most, smaller than the text width, starting at the left edge of the text */
 .guide-images--portrait {
-  display: grid;
-  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
-  gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: var(--guide-portrait-align);
+  gap: 24px var(--guide-portrait-gap);
 }
 
-.guide-images--cols-1 {
-  --cols: 1;
-  max-width: 420px;
-}
-
-.guide-images--cols-2 {
-  --cols: 2;
-}
-
-.guide-images--cols-3 {
-  --cols: 3;
+.guide-images--portrait .guide-figure {
+  flex: 0 1 var(--guide-portrait-width);
+  min-width: 0;
 }
 
 .guide-figure {
@@ -363,17 +420,13 @@
     margin-top: 48px;
   }
 
-  .guide-images--cols-3 {
-    --cols: 2;
-  }
-
   .guide-p,
   .guide-list {
     font-size: 16px;
   }
 
-  .blog-guide__box {
-    padding: 20px;
+  .blog-guide {
+    --guide-facts-label: 92px;
   }
 }
 
