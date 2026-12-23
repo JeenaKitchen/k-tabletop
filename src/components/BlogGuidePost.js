@@ -1,0 +1,288 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import './BlogGuidePost.css';
+import { useTranslation } from '../hooks/useTranslation';
+import { blogRegions } from '../data/blogRegions';
+import { blogPostList } from '../data/blogPostList';
+import { PostCard } from './BlogPostList';
+import BlogMarkdown from './BlogMarkdown';
+import BlogPartnershipSection from './BlogPartnershipSection';
+import { looksLikeHtml, parseBlocks, parseFrontmatter } from '../utils/blogMarkdown';
+
+// Pictures: public/images/blog/thumbnail-images/ (the card and the big picture on the left)
+const THUMB_FOLDER = '/images/blog/thumbnail-images/';
+// Text: public/blog-posts/<city>/<post>.en.md and .ko.md
+
+const TYPE_LABEL = {
+  food: { en: 'Food Guide', ko: '맛집 가이드' },
+  gift: { en: 'Gift Guide', ko: '선물 가이드' },
+  shopping: { en: 'Shopping Guide', ko: '쇼핑 가이드' },
+  hotel: { en: 'Hotel Guide', ko: '호텔 가이드' },
+};
+
+const TEXT = {
+  blog: { en: 'Blog', ko: '블로그' },
+  address: { en: 'Address', ko: '주소' },
+  price: { en: 'Price', ko: '가격대' },
+  website: { en: 'Website', ko: '웹사이트' },
+  instagram: { en: 'Instagram', ko: '인스타그램' },
+  openMap: { en: 'Open in Google Maps', ko: 'Google 지도에서 열기' },
+  copyAddress: { en: 'Copy address', ko: '주소 복사' },
+  share: { en: 'Share', ko: '공유하기' },
+  linkCopied: { en: 'Link copied', ko: '링크가 복사됐어요' },
+  addressCopied: { en: 'Address copied', ko: '주소가 복사됐어요' },
+  loading: { en: 'Loading…', ko: '불러오는 중…' },
+  soon: { en: 'More details coming soon.', ko: '자세한 이야기는 곧 올라와요.' },
+  more: { en: 'More in', ko: '더 보기:' },
+  infoLabel: { en: 'Details', ko: '정보' },
+};
+
+const fetchText = async (url) => {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return null;
+    const text = await response.text();
+    return looksLikeHtml(text) ? null : text;
+  } catch (error) {
+    return null;
+  }
+};
+
+const ShareIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <path d="M12 3v12" />
+    <path d="m7 8 5-5 5 5" />
+    <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+  </svg>
+);
+
+const BlogGuidePost = ({ post }) => {
+  const { currentLanguage } = useTranslation('common');
+  const lang = currentLanguage === 'ko' ? 'ko' : 'en';
+  const blogBase = lang === 'ko' ? '/kr/blog' : '/blog';
+
+  const [doc, setDoc] = useState({ status: 'loading', meta: {}, blocks: [] });
+  const [notice, setNotice] = useState('');
+  const noticeTimer = useRef(null);
+
+  // Read the text file for the current language (English is the fallback)
+  useEffect(() => {
+    let cancelled = false;
+    setDoc({ status: 'loading', meta: {}, blocks: [] });
+    (async () => {
+      const source =
+        (await fetchText(`/blog-posts/${post.slug}.${lang}.md`)) ||
+        (lang !== 'en' ? await fetchText(`/blog-posts/${post.slug}.en.md`) : null);
+      if (cancelled) return;
+      if (source === null) {
+        setDoc({ status: 'missing', meta: {}, blocks: [] });
+        return;
+      }
+      const { meta, body } = parseFrontmatter(source);
+      setDoc({ status: 'ready', meta, blocks: parseBlocks(body) });
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [post.slug, lang]);
+
+  useEffect(() => () => clearTimeout(noticeTimer.current), []);
+
+  const region = blogRegions.find((item) => item.id === post.country);
+  const city = region && region.cities.find((item) => item.id === post.city);
+  const title = post.title[lang] || post.title.en;
+  const summary = post.body[lang] || post.body.en;
+  const { meta } = doc;
+  const typeLabel = meta.type && TYPE_LABEL[meta.type] ? TYPE_LABEL[meta.type][lang] : '';
+
+  // Google Maps link: the one in the file, or a search link. Not for China (Google Maps does not work well there).
+  const isChina = post.country === 'china';
+  const mapUrl =
+    meta.map ||
+    (meta.address && !isChina
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meta.address)}`
+      : '');
+
+  const related = useMemo(
+    () => blogPostList.filter((item) => item.city === post.city && item.id !== post.id).slice(0, 4),
+    [post.city, post.id]
+  );
+
+  const flash = (message) => {
+    setNotice(message);
+    clearTimeout(noticeTimer.current);
+    noticeTimer.current = setTimeout(() => setNotice(''), 2500);
+  };
+
+  const copyText = async (text, message) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      flash(message);
+    } catch (error) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy');
+        flash(message);
+      } catch (copyError) {
+        /* nothing else to try */
+      }
+      document.body.removeChild(area);
+    }
+  };
+
+  const handleShare = async () => {
+    const url = window.location.href.split('#')[0];
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, text: summary, url });
+      } catch (error) {
+        /* closed without sharing */
+      }
+      return;
+    }
+    copyText(url, TEXT.linkCopied[lang]);
+  };
+
+  const image = `${THUMB_FOLDER}${encodeURIComponent(post.image)}`;
+  const ogImage = typeof window !== 'undefined' ? `${window.location.origin}${image}` : image;
+
+  return (
+    <>
+      <Helmet>
+        <title>{title} | Blog | Jeena&apos;s Kitchen</title>
+        <meta name="description" content={summary} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={summary} />
+        <meta property="og:image" content={ogImage} />
+      </Helmet>
+
+      <article className="blog-guide">
+        <div className="blog-guide__inner">
+          <nav className="blog-guide__crumbs" aria-label="Breadcrumb">
+            <Link to={`${blogBase}#blog-posts`}>{TEXT.blog[lang]}</Link>
+            {region && (
+              <>
+                <span aria-hidden="true">›</span>
+                <Link to={`${blogBase}?country=${region.id}#blog-posts`}>{region.name[lang]}</Link>
+              </>
+            )}
+            {region && city && (
+              <>
+                <span aria-hidden="true">›</span>
+                <Link to={`${blogBase}?country=${region.id}&city=${city.id}#blog-posts`}>{city.name[lang]}</Link>
+              </>
+            )}
+          </nav>
+
+          <header className="blog-guide__hero">
+            <div className="blog-guide__photo">
+              <img src={image} alt={title} />
+            </div>
+
+            <div className="blog-guide__summary">
+              <h1 className="blog-guide__title">{title}</h1>
+              <p className="blog-guide__lead">{summary}</p>
+
+              <section className="blog-guide__box" aria-label={TEXT.infoLabel[lang]}>
+                {typeLabel && <span className="blog-guide__label">{typeLabel}</span>}
+
+                <dl className="blog-guide__facts">
+                  {meta.address && (
+                    <div>
+                      <dt>{TEXT.address[lang]}</dt>
+                      <dd>
+                        {meta.address}
+                        {mapUrl && (
+                          <a className="blog-guide__map" href={mapUrl} target="_blank" rel="noopener noreferrer">
+                            {TEXT.openMap[lang]} ↗
+                          </a>
+                        )}
+                      </dd>
+                    </div>
+                  )}
+                  {meta.price && (
+                    <div>
+                      <dt>{TEXT.price[lang]}</dt>
+                      <dd>{meta.price}</dd>
+                    </div>
+                  )}
+                  {meta.website && (
+                    <div>
+                      <dt>{TEXT.website[lang]}</dt>
+                      <dd>
+                        <a href={meta.website} target="_blank" rel="noopener noreferrer">
+                          {meta.website.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '')}
+                        </a>
+                      </dd>
+                    </div>
+                  )}
+                  {meta.instagram && (
+                    <div>
+                      <dt>{TEXT.instagram[lang]}</dt>
+                      <dd>
+                        <a href={meta.instagram} target="_blank" rel="noopener noreferrer">
+                          {meta.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '@').replace(/\/$/, '')}
+                        </a>
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+
+                <div className="blog-guide__actions">
+                  <button type="button" className="blog-guide__button" onClick={handleShare}>
+                    <ShareIcon />
+                    {TEXT.share[lang]}
+                  </button>
+                  {meta.address && isChina && (
+                    <button
+                      type="button"
+                      className="blog-guide__button"
+                      onClick={() => copyText(meta.address, TEXT.addressCopied[lang])}
+                    >
+                      {TEXT.copyAddress[lang]}
+                    </button>
+                  )}
+                </div>
+                <p className="blog-guide__notice" role="status" aria-live="polite">
+                  {notice}
+                </p>
+              </section>
+            </div>
+          </header>
+
+          <div className="blog-guide__body">
+            {doc.status === 'loading' && <p className="guide-p guide-muted">{TEXT.loading[lang]}</p>}
+            {doc.status === 'missing' && <p className="guide-p guide-muted">{TEXT.soon[lang]}</p>}
+            {doc.status === 'ready' && <BlogMarkdown blocks={doc.blocks} />}
+          </div>
+        </div>
+
+        {related.length > 0 && (
+          <section className="blog-posts blog-guide__related" aria-labelledby="blog-guide-related-title">
+            <div className="blog-posts__inner">
+              <h2 id="blog-guide-related-title" className="blog-guide__related-title">
+                {lang === 'ko' ? `${city ? city.name.ko : ''}의 다른 글` : `${TEXT.more.en} ${city ? city.name.en : ''}`}
+              </h2>
+              <ul className="blog-posts__grid">
+                {related.map((item) => (
+                  <PostCard key={item.id} post={item} lang={lang} blogBase={blogBase} />
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+      </article>
+
+      <BlogPartnershipSection />
+    </>
+  );
+};
+
+export default BlogGuidePost;

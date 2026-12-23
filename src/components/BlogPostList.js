@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import './BlogPostList.css';
 import { useTranslation } from '../hooks/useTranslation';
@@ -34,7 +34,7 @@ const FilterButton = ({ state = 'off', onClick, children }) => (
   </button>
 );
 
-const PostCard = ({ post, lang, blogBase }) => {
+export const PostCard = ({ post, lang, blogBase }) => {
   const title = post.title[lang] || post.title.en;
   const body = post.body[lang] || post.body.en;
 
@@ -85,6 +85,13 @@ const BlogPostList = () => {
       ),
     [region, city]
   );
+
+  // Coming back from a post (…/blog?country=china#blog-posts): jump to the list
+  useEffect(() => {
+    if (window.location.hash !== '#blog-posts') return;
+    const section = document.getElementById('blog-posts');
+    if (section) section.scrollIntoView();
+  }, []);
 
   const select = (countryId, cityId) => {
     const next = new URLSearchParams(searchParams); // keeps any other values in the address

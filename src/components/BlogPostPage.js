@@ -10,6 +10,8 @@ import ItemsFeaturedCollection from './ItemsFeaturedCollection';
 import BlogPostBody from './BlogPostBody';
 import BlogMoreRecipes from './BlogMoreRecipes';
 import BlogPartnershipSection from './BlogPartnershipSection';
+import BlogGuidePost from './BlogGuidePost';
+import { blogPostList } from '../data/blogPostList';
 import './ItemsPage.css';
 import './BlogPostBody.css';
 
@@ -22,6 +24,12 @@ const BlogPostPage = () => {
 
   const heroContent = getFeaturedCollection(collectionSlug, currentLanguage);
   const blogContent = getFeaturedCollectionBlogContent(collectionSlug, currentLanguage);
+
+  // Guide posts (a place or an item) are listed in blogPostList.js and have their own page
+  const guide = blogPostList.find((item) => item.slug === collectionSlug);
+  if (guide) {
+    return <BlogGuidePost post={guide} />;
+  }
 
   if (!heroContent) {
     return <Navigate to={isKoreanRoute ? '/kr/blog' : '/blog'} replace />;
