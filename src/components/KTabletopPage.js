@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from '../hooks/useTranslation';
@@ -22,6 +22,27 @@ const PARTNERSHIP_LOTTIE_SRC = '/animations/lottie/animation-15.json';
 const KTabletopPage = () => {
   const { theme, dish } = useParams();
   const { t: tAbout } = useTranslation('about');
+
+  // Keep the theme picture below the fixed navigation bar: measure the bar and share its height with the CSS
+  useLayoutEffect(() => {
+    const nav = document.querySelector('.navigation-bar');
+    if (!nav) return undefined;
+    const root = document.documentElement;
+    const update = () => root.style.setProperty('--kt-nav-height', `${Math.round(nav.getBoundingClientRect().height)}px`);
+    update();
+
+    let observer;
+    if (typeof ResizeObserver === 'function') {
+      observer = new ResizeObserver(update);
+      observer.observe(nav);
+    }
+    window.addEventListener('resize', update);
+    return () => {
+      if (observer) observer.disconnect();
+      window.removeEventListener('resize', update);
+      root.style.removeProperty('--kt-nav-height');
+    };
+  }, []);
   
   const [currentThemeIndex, setCurrentThemeIndex] = useState(0);
   const [selectedDish, setSelectedDish] = useState(null);

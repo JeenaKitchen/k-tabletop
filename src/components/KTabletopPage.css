@@ -42,9 +42,11 @@
   cursor: grabbing;
 }
 
-/* Ensure the page takes full height and the navigation doesn't interfere */
+/* The theme picture starts below the navigation bar instead of running behind it.
+   --kt-nav-height is measured in KTabletopPage.js (60px is only used until it is known). */
 .k-tabletop-page .theme-background {
-  height: 100vh;
+  top: var(--kt-nav-height, 60px);
+  height: calc(100vh - var(--kt-nav-height, 60px));
 }
 
 .k-tabletop-page .top-controls {
