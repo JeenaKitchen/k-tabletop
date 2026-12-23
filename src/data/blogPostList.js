@@ -27,18 +27,18 @@ export const blogPostList = [
   },
   {
     id: "post-02",
-        image: "seattle-Pike Place Clam Chowder.jpg",
-    country: "usa",
-    city: "seattle",
+            image: "hk-Cheung Hing Tea Hong.jpg",
+    country: "china",
+    city: "hong-kong",
     title: {
-      en: "Pike Place Chowder",
-      ko: "Pike Place Chowder",
+      en: "Cheung Hing Tea Hong",
+      ko: "Cheung Hing Tea Hong",
     },
     body: {
-      en: "Are you still waiting in a long queue to try Pike Place Chowder? I recommend trying this deep, rich clam chowder at one of its other Seattle branches.",
-      ko: "아직도 Pike Place Chowder 앞에서 긴 줄을 서고 계신가요? 시애틀의 다른 지점에서 이 진하고 풍부한 클램 차우더를 드셔 보시길 추천해요.",
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
     },
-    slug: "seattle/pike-place-chowder",
+    slug: null,
   },
   {
     id: "post-03",
