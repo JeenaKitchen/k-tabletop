@@ -96,7 +96,7 @@ const BlogPostList = () => {
   };
 
   return (
-    <section className="blog-posts" aria-labelledby="blog-posts-title">
+    <section className="blog-posts" id="blog-posts" aria-labelledby="blog-posts-title">
       <div className="blog-posts__inner">
         <h2 id="blog-posts-title" className="blog-posts__title">
           {SECTION_TITLE[lang]}

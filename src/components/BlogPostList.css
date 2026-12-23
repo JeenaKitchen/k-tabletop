@@ -18,6 +18,7 @@
   --filter-row-gap: 20px;
 
   background: #ffffff;
+  scroll-margin-top: 72px; /* stops the button's scroll just below the navigation bar */
   padding: 72px 0 96px;
   font-family: var(--font-body);
 }

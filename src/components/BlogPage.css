@@ -13,6 +13,8 @@
   /* Left edge of the text = left edge of the navigation bar content (centred, max 1200px, 24px padding) */
   --blog-edge: max(24px, calc((100% - 1200px) / 2 + 24px));
   --blog-text-inset: 0px; /* set to 16px to line up with the logo picture itself instead of the nav box */
+  /* How far the text block sits below its 18% starting point: up to 80px, less on narrow screens so the button always fits on the picture */
+  --blog-text-drop: clamp(0px, calc((100vw - 700px) * 0.2), 80px);
 
   position: relative;
   width: 100%;
@@ -41,7 +43,7 @@
 .blog-hero-inner {
   position: absolute;
   z-index: 2;
-  top: 18%;
+  top: calc(18% + var(--blog-text-drop));
   left: calc(var(--blog-edge) + var(--blog-text-inset));
   /* up to 440px wide, but always stops 24px before the fridge (which starts at about 41% of the picture) */
   width: clamp(240px, calc(41% - var(--blog-edge) - var(--blog-text-inset) - 24px), 440px);
@@ -66,6 +68,15 @@
   display: block;
   width: 50%;
   height: auto;
+}
+
+/* Text inside the card, and the button below it (same look as the landing page .cta-button) */
+.blog-page-description__text {
+  margin: 0;
+}
+
+.blog-page-description .cta-button {
+  margin-top: 16px;
 }
 
 /* Frosted-glass card */
