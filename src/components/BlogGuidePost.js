@@ -196,18 +196,29 @@ const BlogGuidePost = ({ post }) => {
               </div>
 
               <div className="blog-guide__summary">
+                {(typeLabel || doc.status === 'loading') && (
+                  <span
+                    className={`blog-guide__label${typeLabel ? '' : ' is-pending'}`}
+                    aria-hidden={typeLabel ? undefined : true}
+                  >
+                    {typeLabel || '\u00A0'}
+                  </span>
+                )}
                 <div className="blog-guide__title-row">
                   <h1 className="blog-guide__title">{title}</h1>
-                  <button type="button" className="blog-guide__button" onClick={handleShare}>
+                  <button
+                    type="button"
+                    className="blog-guide__icon-button"
+                    aria-label={TEXT.share[lang]}
+                    title={TEXT.share[lang]}
+                    onClick={handleShare}
+                  >
                     <ShareIcon />
-                    {TEXT.share[lang]}
                   </button>
                 </div>
                 <p className="blog-guide__lead">{summary}</p>
 
                 <section className="blog-guide__box" aria-label={TEXT.infoLabel[lang]}>
-                  {typeLabel && <span className="blog-guide__label">{typeLabel}</span>}
-
                   <dl className="blog-guide__facts">
                     {meta.address && (
                       <div className="blog-guide__fact">
@@ -243,27 +254,22 @@ const BlogGuidePost = ({ post }) => {
                         <dd>{meta.price}</dd>
                       </div>
                     )}
-                    {meta.website && (
-                      <div className="blog-guide__fact">
-                        <dt>{TEXT.website[lang]}</dt>
-                        <dd>
-                          <a href={meta.website} target="_blank" rel="noopener noreferrer">
-                            {meta.website.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '')}
-                          </a>
-                        </dd>
-                      </div>
-                    )}
-                    {meta.instagram && (
-                      <div className="blog-guide__fact">
-                        <dt>{TEXT.instagram[lang]}</dt>
-                        <dd>
-                          <a href={meta.instagram} target="_blank" rel="noopener noreferrer">
-                            {meta.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '@').replace(/\/$/, '')}
-                          </a>
-                        </dd>
-                      </div>
-                    )}
                   </dl>
+
+                  {(meta.website || meta.instagram) && (
+                    <div className="blog-guide__links">
+                      {meta.website && (
+                        <a href={meta.website} target="_blank" rel="noopener noreferrer">
+                          {TEXT.website[lang]}
+                        </a>
+                      )}
+                      {meta.instagram && (
+                        <a href={meta.instagram} target="_blank" rel="noopener noreferrer">
+                          {TEXT.instagram[lang]}
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </section>
               </div>
             </header>
