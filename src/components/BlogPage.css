@@ -10,6 +10,9 @@
   --blog-nav-height: 60px; /* height of the fixed nav; the top of the picture sits behind it */
   --blog-hero-text: #15422b; /* brand green */
   --blog-hero-ratio: 2880 / 1752; /* only used while the image is loading; the real image size takes over */
+  /* Left edge of the text = left edge of the navigation bar content (centred, max 1200px, 24px padding) */
+  --blog-edge: max(24px, calc((100% - 1200px) / 2 + 24px));
+  --blog-text-inset: 0px; /* set to 16px to line up with the logo picture itself instead of the nav box */
 
   position: relative;
   width: 100%;
@@ -34,13 +37,14 @@
   aspect-ratio: auto var(--blog-hero-ratio);
 }
 
-/* Text block: placed in percentages so it keeps its spot relative to the picture */
+/* Text block: lines up with the navigation bar and keeps clear of the fridge */
 .blog-hero-inner {
   position: absolute;
   z-index: 2;
   top: 18%;
-  left: 6%;
-  width: clamp(240px, 28.5%, 440px);
+  left: calc(var(--blog-edge) + var(--blog-text-inset));
+  /* up to 440px wide, but always stops 24px before the fridge (which starts at about 41% of the picture) */
+  width: clamp(240px, calc(41% - var(--blog-edge) - var(--blog-text-inset) - 24px), 440px);
 }
 
 .blog-page-header {
@@ -96,7 +100,7 @@
   .blog-hero-inner {
     position: static;
     width: auto;
-    padding: calc(var(--blog-nav-height) + 16px) 16px 14px;
+    padding: calc(var(--blog-nav-height) + 16px) var(--blog-edge) 14px;
   }
 
   .blog-page-title-image {
@@ -111,5 +115,18 @@
   .blog-hero-stage {
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%);
     mask-image: linear-gradient(to bottom, transparent 0, #000 9%);
+  }
+}
+
+/* Same side spacing as the navigation bar */
+@media (max-width: 768px) {
+  .blog-hero {
+    --blog-edge: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .blog-hero {
+    --blog-edge: 12px;
   }
 }

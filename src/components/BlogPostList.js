@@ -1,0 +1,155 @@
+import React, { useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import './BlogPostList.css';
+import { useTranslation } from '../hooks/useTranslation';
+import { blogRegions } from '../data/blogRegions';
+import { blogPostList } from '../data/blogPostList';
+
+// Thumbnails live in public/images/blog/thumbnail-images/ (file names are case-sensitive).
+const THUMB_FOLDER = '/images/blog/thumbnail-images/';
+
+// Dummy text: edit freely.
+const SECTION_TITLE = { en: 'Guides from our trips', ko: '여행에서 만난 이야기' };
+
+const TEXT = {
+  all: { en: 'All', ko: '전체' },
+  country: { en: 'Country', ko: '나라' },
+  city: { en: 'City', ko: '도시' },
+  empty: { en: 'No guides here yet. Check back soon!', ko: '아직 이 지역의 글이 없어요. 곧 만나요!' },
+};
+
+const resultsText = (count, lang) =>
+  lang === 'ko' ? `${count}개의 글` : `${count} ${count === 1 ? 'guide' : 'guides'}`;
+
+const FilterButton = ({ active, onClick, children }) => (
+  <button
+    type="button"
+    className={`blog-posts__filter${active ? ' is-active' : ''}`}
+    aria-pressed={active}
+    onClick={onClick}
+  >
+    {children}
+  </button>
+);
+
+const PostCard = ({ post, lang, blogBase }) => {
+  const title = post.title[lang] || post.title.en;
+  const body = post.body[lang] || post.body.en;
+
+  const content = (
+    <>
+      <div className="blog-post-card__thumb">
+        <img
+          src={`${THUMB_FOLDER}${encodeURIComponent(post.image)}`}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div className="blog-post-card__text">
+        <h3 className="blog-post-card__title">{title}</h3>
+        <p className="blog-post-card__body">{body}</p>
+      </div>
+    </>
+  );
+
+  return (
+    <li className="blog-post-card">
+      {post.slug ? (
+        <Link className="blog-post-card__link" to={`${blogBase}/${post.slug}`}>
+          {content}
+        </Link>
+      ) : (
+        <div className="blog-post-card__link">{content}</div>
+      )}
+    </li>
+  );
+};
+
+const BlogPostList = () => {
+  const { currentLanguage } = useTranslation('common');
+  const lang = currentLanguage === 'ko' ? 'ko' : 'en';
+  const blogBase = lang === 'ko' ? '/kr/blog' : '/blog';
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Unknown or mismatched values in the address are ignored
+  const region = blogRegions.find((item) => item.id === searchParams.get('country')) || null;
+  const city = region ? region.cities.find((item) => item.id === searchParams.get('city')) || null : null;
+
+  const posts = useMemo(
+    () =>
+      blogPostList.filter(
+        (post) => (!region || post.country === region.id) && (!city || post.city === city.id)
+      ),
+    [region, city]
+  );
+
+  const select = (countryId, cityId) => {
+    const next = new URLSearchParams(searchParams); // keeps any other values in the address
+    if (countryId) next.set('country', countryId);
+    else next.delete('country');
+    if (cityId) next.set('city', cityId);
+    else next.delete('city');
+    setSearchParams(next);
+  };
+
+  return (
+    <section className="blog-posts" aria-labelledby="blog-posts-title">
+      <div className="blog-posts__inner">
+        <h2 id="blog-posts-title" className="blog-posts__title">
+          {SECTION_TITLE[lang]}
+        </h2>
+
+        <div className="blog-posts__filters">
+          <div className="blog-posts__filter-row" role="group" aria-label={TEXT.country[lang]}>
+            <FilterButton active={!region} onClick={() => select(null, null)}>
+              {TEXT.all[lang]}
+            </FilterButton>
+            {blogRegions.map((item) => (
+              <FilterButton
+                key={item.id}
+                active={Boolean(region) && region.id === item.id && !city}
+                onClick={() => select(item.id, null)}
+              >
+                {item.name[lang]}
+              </FilterButton>
+            ))}
+          </div>
+
+          {region && (
+            <div className="blog-posts__filter-row" role="group" aria-label={TEXT.city[lang]}>
+              <FilterButton active={!city} onClick={() => select(region.id, null)}>
+                {TEXT.all[lang]}
+              </FilterButton>
+              {region.cities.map((item) => (
+                <FilterButton
+                  key={item.id}
+                  active={Boolean(city) && city.id === item.id}
+                  onClick={() => select(region.id, item.id)}
+                >
+                  {item.name[lang]}
+                </FilterButton>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <p className="blog-posts__sr" aria-live="polite">
+          {resultsText(posts.length, lang)}
+        </p>
+
+        {posts.length > 0 ? (
+          <ul className="blog-posts__grid">
+            {posts.map((post) => (
+              <PostCard key={post.id} post={post} lang={lang} blogBase={blogBase} />
+            ))}
+          </ul>
+        ) : (
+          <p className="blog-posts__empty">{TEXT.empty[lang]}</p>
+        )}
+      </div>
+    </section>
+  );
+};
+
+export default BlogPostList;

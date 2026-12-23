@@ -1,0 +1,242 @@
+/* BlogPostList.css — filter + thumbnail list under the blog hero */
+
+.blog-posts {
+  /* Tweak these */
+  --posts-green: #15422b; /* brand green */
+  --posts-muted: #5d5d56;
+  --posts-thumb-ratio: 4 / 5; /* thumbnail shape. On a 1440x900 screen: 4 / 5 = 1.6 rows, 1 / 1 = 1.8, 4 / 3 = 2.2, 3 / 2 = 2.4 rows */
+  --posts-thumb-focus: 50% 40%; /* which part of the picture stays visible when it is cropped */
+  --posts-gap-x: 24px;
+  --posts-gap-y: 32px;
+  --posts-columns: 4;
+
+  background: #ffffff;
+  padding: 72px 0 96px;
+  font-family: var(--font-body);
+}
+
+.blog-posts__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.blog-posts__title {
+  margin: 0 0 20px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--posts-green);
+}
+
+/* ---------- Filter: plain text, 14px ---------- */
+.blog-posts__filters {
+  margin: 0 0 32px;
+}
+
+.blog-posts__filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.blog-posts__filter-row + .blog-posts__filter-row {
+  margin-top: 4px;
+}
+
+.blog-posts__filter {
+  margin: 0;
+  padding: 8px 0; /* keeps the tap area tall enough */
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--posts-muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blog-posts__filter:hover {
+  color: var(--posts-green);
+}
+
+.blog-posts__filter.is-active {
+  font-weight: 700;
+  color: var(--posts-green);
+  text-decoration-color: var(--posts-green);
+}
+
+.blog-posts__filter:focus-visible,
+.blog-post-card__link:focus-visible {
+  outline: 3px solid var(--posts-green);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Grid ---------- */
+.blog-posts__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--posts-columns), minmax(0, 1fr));
+  gap: var(--posts-gap-y) var(--posts-gap-x);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-post-card {
+  min-width: 0;
+}
+
+.blog-post-card__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.blog-post-card__thumb {
+  aspect-ratio: var(--posts-thumb-ratio);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #efe7da; /* shown while the picture loads */
+}
+
+.blog-post-card__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--posts-thumb-focus);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+a.blog-post-card__link:hover .blog-post-card__thumb img {
+  transform: scale(1.04);
+}
+
+.blog-post-card__text {
+  padding-top: 14px;
+}
+
+/* Sub text: Satoshi 24px, bold (Satoshi has no 600), one line, then "…" */
+.blog-post-card__title {
+  margin: 0 0 6px;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: clamp(18px, 1.9vw, 24px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--posts-green);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Body text: Satoshi 16px, medium, two lines, then "…" */
+.blog-post-card__body {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.25vw, 16px);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--posts-muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.blog-posts__empty {
+  margin: 48px 0;
+  font-size: 1rem;
+  color: var(--posts-muted);
+}
+
+/* Screen-reader-only text (result count) */
+.blog-posts__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Tablet: 3 columns ---------- */
+@media (max-width: 1024px) {
+  .blog-posts {
+    --posts-columns: 3;
+    --posts-gap-x: 20px;
+    padding: 56px 0 72px;
+  }
+
+  .blog-post-card__title {
+    font-size: 20px;
+  }
+
+  .blog-post-card__body {
+    font-size: 15px;
+  }
+}
+
+/* ---------- Phone: 2 columns ---------- */
+@media (max-width: 700px) {
+  .blog-posts {
+    --posts-columns: 2;
+    --posts-gap-x: 12px;
+    --posts-gap-y: 24px;
+    padding: 40px 0 56px;
+  }
+
+  .blog-posts__inner {
+    padding: 0 16px;
+  }
+
+  .blog-post-card__text {
+    padding-top: 10px;
+  }
+
+  .blog-post-card__title {
+    font-size: 17px;
+  }
+
+  .blog-post-card__body {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-post-card__thumb img,
+  .blog-posts__filter {
+    transition: none;
+  }
+
+  a.blog-post-card__link:hover .blog-post-card__thumb img {
+    transform: none;
+  }
+}
+
+/* Same side padding as the navigation bar */
+@media (max-width: 768px) {
+  .blog-posts__inner {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .blog-posts__inner {
+    padding: 0 12px;
+  }
+}

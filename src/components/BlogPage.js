@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from '../hooks/useTranslation';
 import BlogPartnershipSection from './BlogPartnershipSection';
+import BlogPostList from './BlogPostList';
 import BlogMagnets from './BlogMagnets';
 import './BlogPage.css';
 
@@ -67,6 +68,8 @@ const BlogPage = () => {
             <BlogMagnets />
           </div>
         </section>
+
+        <BlogPostList />
 
         <BlogPartnershipSection />
       </div>
