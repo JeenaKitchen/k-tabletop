@@ -120,15 +120,15 @@ export const blogPostList = [
     image: "macau-Leng Kei.jpg",
     country: "china",
     city: "macau",
-    title: {
-      en: "Leng Kei",
-      ko: "Leng Kei",
+        title: {
+      en: "Leng Kei (Cantonese BBQ)",
+      ko: "Leng Kei (Cantonese BBQ)",
     },
     body: {
-      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
-      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+      en: "A Cantonese roast meats restaurant near Senado Square, known for roast goose, crispy roast pork belly and suckling pig in generous, budget-friendly portions.",
+      ko: "세나도 광장 근처의 광둥식 로스트 미트 식당이에요. 거위구이, 바삭한 삼겹살구이, 새끼돼지구이로 유명하고 양이 푸짐하면서 가격도 부담 없어요.",
     },
-    slug: null,
+    slug: "macau/leng-kei",
   },
   {
     id: "post-09",
