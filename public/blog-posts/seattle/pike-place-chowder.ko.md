@@ -1,5 +1,6 @@
 ---
 type: food
+date: 2026-12-24
 address: Pacific Place (4층), 600 Pine St, Seattle, WA 98101
 map:
 price:
