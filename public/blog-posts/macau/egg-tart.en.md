@@ -1,5 +1,6 @@
 ---
 type: food
+draft: true
 address: Dummy address 12, Taipa, Macau
 map:
 price: MOP 10–20 per tart
