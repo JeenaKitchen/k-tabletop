@@ -1,35 +1,36 @@
 ---
 type: food
+category: Dessert
 draft: true
-address: Dummy address 12, Taipa, Macau
-map:
-price: MOP 10–20 per tart
-website: https://example.com
-instagram: https://www.instagram.com/
+date: 2026-12-24
+name: Lord Stow’s Bakery (Cotai Shop)
+address: s/n Estrada da Baia de Nossa Senhora da Esperanca, Macao
+price: Egg tart 11–13 MOP each / 65 MOP for six; coffee 22–39 MOP
+hours: 10:00 am – 10:30 pm
+visited: Dec 2026
+name-2: Jim Sai Padarias Bakery
+address-2: Edificio Fong Meng, 31 R. de São Lourenço, Macao
+price-2: Egg tart 9 MOP each
+hours-2: 8:00 am – 8:00 pm
+visited-2: Dec 2026
 ---
 
-## Dummy heading: why we came here
+## Lord Stow’s Bakery (Cotai Shop)
 
-This is dummy text. Replace it with your own story about the place or the item. You can write **bold words**, *slanted words* and [links](https://example.com) like this.
+We visited the Lord Stow’s branch at the Venetian Macao. It is the more accessible of the two, with four stores across Macau. The egg pudding had a standard taste with moderate sweetness, but the pastry was slightly less crispy and less baked than Jim Sai’s.
 
-A second paragraph. Keep each paragraph short, so it is easy to read on a phone.
+Even so, it’s popular with many people, not only for its convenient locations but also for its breads, coffee, tea and other drinks to enjoy alongside the tarts. We ordered six egg tarts and a latte, which was a great companion for eating more of them. Fun fact: my husband ate four egg tarts on the spot 😂
 
-> Tip: a line that starts with ">" becomes a green tip box. Good for opening hours, queue time or how to order.
+> Wheelchair-accessible entrance; accepts cards and mobile NFC payments.
 
-## What we ordered
+![Lord Stow’s egg tarts](macau-lord-stows-1.jpg)
+![Lord Stow’s bakery counter](macau-lord-stows-2.jpg)
 
-- The classic egg tart
-- Milk tea
-- Something you did not plan to buy
+## Jim Sai Bakery
 
-Three portrait pictures in a row (up to 3 columns). A landscape picture gets a row of its own.
+Jim Sai Bakery was our favourite. We wandered through the everyday streets of Macau while searching for my favourite Portuguese egg tart, and we found this bakery while walking around St. Augustine’s Church.
 
-![A dummy picture](/images/blog/thumbnail-images/macau-Leng Kei.jpg)
-![A dummy picture](/images/blog/thumbnail-images/macau-Portucau.jpeg)
-![A dummy picture](/images/blog/thumbnail-images/macau-Man Lay Hong Kei.jpg)
+> Takeaway and cash-only.
 
-## Before you go
-
-1. Go early, the best things sell out.
-2. Bring cash.
-3. Ask for a warm one.
+![Jim Sai egg tarts](macau-jim-sai-1.jpg)
+![Jim Sai bakery](macau-jim-sai-2.jpg)
