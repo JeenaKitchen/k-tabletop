@@ -1,10 +1,11 @@
 ---
 type: food
+date: 2026-12
 address: Pacific Place (4th floor), 600 Pine St, Seattle, WA 98101
 map:
 price:
 website: https://www.pikeplacechowder.com
-instagram:
+instagram:https://www.instagram.com/pikeplacechowder/?hl=en
 ---
 
 I visited the Pacific Place branch (600 Pine St) after shopping.
