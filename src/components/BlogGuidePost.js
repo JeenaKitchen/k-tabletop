@@ -23,7 +23,6 @@ const TEXT = {
   visited: { en: 'Visited', ko: '방문' },
   website: { en: 'Website', ko: '웹사이트' },
   instagram: { en: 'Instagram', ko: '인스타그램' },
-  openMap: { en: 'Open in Google Maps', ko: 'Google 지도에서 열기' },
   copyAddress: { en: 'Copy address', ko: '주소 복사' },
   share: { en: 'Share', ko: '공유하기' },
   linkCopied: { en: 'Link copied', ko: '링크가 복사됐어요' },
@@ -110,15 +109,8 @@ const BlogGuidePost = ({ post }) => {
   const typeLabel = typeName && meta.category ? `${typeName} · ${meta.category}` : typeName;
   const places = getPlaces(meta);
 
-  // Google Maps link: the one in the file, or a search link. Not for mainland China (Google Maps does not
-  // work well there), but Hong Kong and Macau are fine. The copy-address icon stays for all of China.
+  // The copy-address icon is shown for places in China (an address to show a taxi driver)
   const isChina = post.country === 'china';
-  const mapAllowed = !isChina || ['hong-kong', 'macau'].includes(post.city);
-  const mapFor = (place) =>
-    place.map ||
-    (place.address && mapAllowed
-      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.address)}`
-      : '');
 
   const related = useMemo(
     () => blogPostList.filter((item) => item.city === post.city && item.id !== post.id).slice(0, 4),
@@ -242,7 +234,6 @@ const BlogGuidePost = ({ post }) => {
 
                 <section className="blog-guide__box" aria-label={TEXT.infoLabel[lang]}>
                   {places.map((place, placeIndex) => {
-                    const mapUrl = mapFor(place);
                     return (
                       <div className="blog-guide__place" key={placeIndex}>
                         {places.length > 1 && place.name && <h2 className="blog-guide__place-name">{place.name}</h2>}
@@ -253,14 +244,7 @@ const BlogGuidePost = ({ post }) => {
                               <dt>{TEXT.address[lang]}</dt>
                               <dd>
                                 <div className="blog-guide__address">
-                                  <span>
-                                    {place.address}
-                                    {mapUrl && (
-                                      <a className="blog-guide__map" href={mapUrl} target="_blank" rel="noopener noreferrer">
-                                        {TEXT.openMap[lang]} ↗
-                                      </a>
-                                    )}
-                                  </span>
+                                  <span>{place.address}</span>
                                   {isChina && (
                                     <button
                                       type="button"
