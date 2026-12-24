@@ -1,5 +1,6 @@
 ---
 type: food
+draft: true
 address: 더미 주소 12, 타이파, 마카오
 map:
 price: 타르트 하나에 MOP 10–20
