@@ -1,7 +1,6 @@
 ---
 type: food
 category: Dessert
-draft: true
 date: 2026-12-24
 name: Lord Stow’s Bakery (Cotai Shop)
 address: s/n Estrada da Baia de Nossa Senhora da Esperanca, Macao
