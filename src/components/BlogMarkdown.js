@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { groupImageRuns, parseInline } from '../utils/blogMarkdown';
+import { layoutRows, parseInline } from '../utils/blogMarkdown';
 
 // Draws text with **bold**, *italic* and [links](...)
 const Inline = ({ text }) =>
@@ -30,9 +30,11 @@ const LightbulbIcon = () => (
   </svg>
 );
 
-// Pictures: landscape = 1 column, portrait = up to 3 columns.
-// The shape is read from the picture once it has loaded (or from a "landscape" / "portrait" hint in the text).
-const Images = ({ items }) => {
+// Pictures are laid out by templates (see layoutRows in utils/blogMarkdown.js):
+// P, PP, PPP (portraits), L, LL (landscapes) and PL / LP (a portrait and a landscape at the same height).
+// The shape of a picture is read from the picture once it has loaded, or from a "landscape" / "portrait"
+// hint in the text file (a hint avoids the page moving while the pictures load).
+const Images = ({ rows }) => {
   const [shapes, setShapes] = useState({});
 
   const shapeOf = (item) => item.hint || shapes[item.src] || 'portrait';
@@ -43,27 +45,19 @@ const Images = ({ items }) => {
     setShapes((prev) => (prev[item.src] === shape ? prev : { ...prev, [item.src]: shape }));
   };
 
-  const picture = (item, className) => (
-    <figure className={className} key={item.src}>
-      <img src={item.src} alt={item.alt} loading="lazy" decoding="async" onLoad={handleLoad(item)} />
-      {item.caption && <figcaption>{item.caption}</figcaption>}
-    </figure>
-  );
-
-  return groupImageRuns(items, shapeOf).map((group, index) =>
-    group.type === 'landscape' ? (
-      <div className="guide-images guide-images--landscape" key={index}>
-        {picture(group.items[0], 'guide-figure guide-figure--landscape')}
-      </div>
-    ) : (
-      <div
-        className={`guide-images guide-images--portrait guide-images--cols-${group.columns}`}
-        key={index}
-      >
-        {group.items.map((item) => picture(item, 'guide-figure guide-figure--portrait'))}
-      </div>
-    )
-  );
+  return layoutRows(rows, shapeOf).map((row, rowIndex) => (
+    <div className={`guide-row guide-row--${row.kind} guide-row--${row.key}`} key={rowIndex}>
+      {row.items.map((item) => {
+        const shape = shapeOf(item);
+        return (
+          <figure className={`guide-figure guide-figure--${shape}`} key={item.src}>
+            <img src={item.src} alt={item.alt} loading="lazy" decoding="async" onLoad={handleLoad(item)} />
+            {item.caption && <figcaption>{item.caption}</figcaption>}
+          </figure>
+        );
+      })}
+    </div>
+  ));
 };
 
 const BlogMarkdown = ({ blocks }) =>
@@ -109,7 +103,7 @@ const BlogMarkdown = ({ blocks }) =>
       case 'divider':
         return <hr className="guide-divider" key={index} />;
       case 'images':
-        return <Images items={block.items} key={index} />;
+        return <Images rows={block.rows} key={index} />;
       default:
         return null;
     }
