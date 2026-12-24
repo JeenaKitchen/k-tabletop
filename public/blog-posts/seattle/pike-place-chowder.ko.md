@@ -3,7 +3,7 @@ type: food
 date: 2026-12
 address: Pacific Place (4층), 600 Pine St, Seattle, WA 98101
 map:
-price:
+price: 마켓 차우더(스몰) $12.75, 콘 립 $7.75
 website: https://www.pikeplacechowder.com
 instagram: https://www.instagram.com/pikeplacechowder/
 ---
