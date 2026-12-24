@@ -35,3 +35,7 @@ Jim Sai Bakery was our favourite. We wandered through the everyday streets of Ma
 ![Jim Sai egg tarts](macau-jim-sai-1.jpg)
 ![Jim Sai bakery](macau-jim-sai-2.jpg)
 ![At Jim Sai Bakery](macau-jim-sai-3.jpg)
+
+Jim Sai has 50 years of history. It sits a little away from the commercial area, in a residential neighbourhood. The custard was closer to almost steamed egg pudding and moderately sweet and creamy, much like Lord Stow's, but the pastry was incredibly crispy, with no lingering buttery aftertaste.
+
+The walk made the experience even better. With an egg tart in hand, we strolled slowly through quiet streets where locals live: students heading home from school, neighbours chatting in a small community park, tradies working in a car repair shop. These ordinary scenes were so relaxing, and they took me back to my childhood, far from the tourist crowds.
