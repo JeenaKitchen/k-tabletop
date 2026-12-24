@@ -1,6 +1,5 @@
 ---
 type: food
-category: Cantonese BBQ
 date: 2026-12-24
 address: Senado Square, 139 Av. de Almeida Ribeiro, Macau
 price: BBQ pork (small dish) 35 MOP; dual-meat rice plate 35–40 MOP
