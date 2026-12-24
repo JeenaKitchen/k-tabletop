@@ -31,7 +31,7 @@ visited-2: 2026년 12월
 
 > 포장만 가능하고, 현금만 받아요.
 
-![](macau-Jim Sai Backery Store.jpeg)
-![](macau-Jim Sai Backery-Eggtart.jpeg)
+![](macau-Jim Sai Bakery Store.jpeg)
+![](macau-Jim Sai Bakery-Eggtart.jpeg)
 
-![](macau-Jim Sai Backery Store-1.jpeg)
+![](macau-Jim Sai Bakery Store-1.jpeg)
