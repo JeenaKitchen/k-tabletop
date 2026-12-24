@@ -4,10 +4,15 @@
 //   image   : file name inside public/images/blog/thumbnail-images/ (case-sensitive)
 //   country : id from blogRegions.js (usa, korea, china)
 //   city    : id of a city of that country, from blogRegions.js
-//   title   : restaurant or item name. Longer than one line is cut with "…".
-//   body    : short text. Longer than two lines is cut with "…".
-//   slug    : the post page, like "collection-name/post-name" (opens /blog/collection-name/post-name).
-//             Keep null while the post page does not exist: the card is then not a link.
+//       title: {
+      en: "Lord Stow’s Bakery (Cotai Shop) & Jim Sai Bakery",
+      ko: "Lord Stow’s Bakery (Cotai Shop) & Jim Sai Bakery",
+    },
+    body: {
+      en: "While travelling in Macau, we tried Portuguese-style egg tarts at two famous bakeries: Lord Stow’s Bakery and Jim Sai Bakery.",
+      ko: "마카오를 여행하며 유명한 두 베이커리, 로드 스토우스 베이커리와 짐사이 베이커리에서 포르투갈식 에그타르트를 먹어 봤어요.",
+    },
+    slug: "macau/egg-tart",
 
 export const blogPostList = [
   {
