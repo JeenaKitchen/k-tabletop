@@ -64,9 +64,30 @@ export const parseInline = (text) => {
   return tokens;
 };
 
-// ![alt](file name.jpg "landscape")  - file names may contain spaces
+// ![alt](file name.jpg "landscape")  - file names may contain spaces; the text in the quotes is a caption or an instruction
 const IMAGE_LINE = /^!\[([^\]]*)\]\(\s*(.+?)(?:\s+"([^"]*)")?\s*\)\s*$/;
-const HINTS = ['landscape', 'portrait'];
+// Words in the quotes after a picture that are instructions, not a caption:
+//   "landscape" / "portrait"  tells the shape in advance, "nocaption" hides the caption
+const KEYWORDS = ['landscape', 'portrait', 'nocaption'];
+
+// The caption under a picture is made from its file name:
+//   macau-Jim Sai Bakery Store-1.jpeg  ->  Jim Sai Bakery Store
+// (the city word at the start, the extension and a number at the end are taken away; - and _ become spaces)
+const CITY_WORDS = ['macau', 'hk', 'hongkong', 'seattle', 'sf', 'sh', 'shanghai', 'sz', 'shenzhen', 'seoul', 'busan', 'jeju'];
+
+export const captionFromFile = (file) => {
+  let name = String(file || '').split('/').pop();
+  try {
+    name = decodeURIComponent(name);
+  } catch (error) {
+    /* keep the name as it is */
+  }
+  name = name.replace(/\.[A-Za-z0-9]+$/, '');
+  const first = name.split('-')[0].toLowerCase();
+  if (name.includes('-') && CITY_WORDS.includes(first)) name = name.slice(name.indexOf('-') + 1);
+  name = name.replace(/[-_\s]*\d+$/, '');
+  return name.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').replace(/'/g, '’').trim();
+};
 
 // Turns the text below the "---" block into a list of blocks:
 // heading, paragraph, list, quote (a tip box), divider and images (one block for pictures next to each other).
@@ -117,10 +138,15 @@ export const parseBlocks = (body) => {
         }
         const image = lines[i].trim().match(IMAGE_LINE);
         if (!image) break;
-        const title = image[3] || '';
-        const hint = HINTS.includes(title.toLowerCase()) ? title.toLowerCase() : '';
+        const title = (image[3] || '').trim();
+        const words = title.toLowerCase().split(/\s+/).filter(Boolean);
+        const onlyKeywords = words.length > 0 && words.every((word) => KEYWORDS.includes(word));
+        const hint = onlyKeywords ? words.find((word) => word === 'landscape' || word === 'portrait') || '' : '';
         const file = image[2].trim().replace(/^<(.*)>$/, '$1');
-        row.push({ alt: image[1], src: resolveImage(file), hint, caption: hint ? '' : title });
+        const fromName = captionFromFile(file);
+        // caption: the text in the quotes if there is one, otherwise the file name ("nocaption" = none)
+        const caption = onlyKeywords ? (words.includes('nocaption') ? '' : fromName) : title || fromName;
+        row.push({ alt: image[1] || fromName, src: resolveImage(file), hint, caption });
         i += 1;
       }
       if (row.length) rows.push(row);
