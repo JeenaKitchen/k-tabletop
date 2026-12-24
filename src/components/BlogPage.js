@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
+import siteConfig from '../data/siteConfig.json';
 import { useTranslation } from '../hooks/useTranslation';
 import BlogPartnershipSection from './BlogPartnershipSection';
 import BlogPostList from './BlogPostList';
@@ -33,12 +35,16 @@ const scrollToPosts = () => {
 const BlogPage = () => {
   const { t, currentLanguage } = useTranslation('common');
   const [titleImageFailed, setTitleImageFailed] = useState(false);
+  const { pathname } = useLocation();
+  const isKoreanRoute = pathname.startsWith('/kr');
 
   return (
     <>
       <Helmet>
         <title>{t('navigation.blog')} | Jeena&apos;s Kitchen</title>
         <meta name="description" content="Blog - Jeena's Kitchen" />
+        {/* The filter addresses (?country=china&city=macau) all count as the plain blog page */}
+        <link rel="canonical" href={`${siteConfig.siteUrl.replace(/\/+$/, '')}${isKoreanRoute ? '/kr/blog' : '/blog'}`} />
       </Helmet>
       <div className="blog-page">
         <section className="blog-hero">
