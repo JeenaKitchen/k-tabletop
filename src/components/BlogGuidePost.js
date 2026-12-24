@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import './BlogGuidePost.css';
 import { useTranslation } from '../hooks/useTranslation';
 import { blogRegions } from '../data/blogRegions';
@@ -9,17 +9,11 @@ import { PostCard } from './BlogPostList';
 import BlogMarkdown from './BlogMarkdown';
 import BlogPartnershipSection from './BlogPartnershipSection';
 import { looksLikeHtml, parseBlocks, parseFrontmatter } from '../utils/blogMarkdown';
+import { TYPE_LABEL, buildPostSeo } from '../utils/blogSeo';
 
 // Pictures: public/images/blog/thumbnail-images/ (the card and the big picture on the left)
 const THUMB_FOLDER = '/images/blog/thumbnail-images/';
 // Text: public/blog-posts/<city>/<post>.en.md and .ko.md
-
-const TYPE_LABEL = {
-  food: { en: 'Food Guide', ko: '맛집 가이드' },
-  gift: { en: 'Gift Guide', ko: '선물 가이드' },
-  shopping: { en: 'Shopping Guide', ko: '쇼핑 가이드' },
-  hotel: { en: 'Hotel Guide', ko: '호텔 가이드' },
-};
 
 const TEXT = {
   blog: { en: 'Blog', ko: '블로그' },
@@ -68,6 +62,8 @@ const BlogGuidePost = ({ post }) => {
   const { currentLanguage } = useTranslation('common');
   const lang = currentLanguage === 'ko' ? 'ko' : 'en';
   const blogBase = lang === 'ko' ? '/kr/blog' : '/blog';
+  const location = useLocation();
+  const isKoreanRoute = location.pathname.startsWith('/kr/');
 
   const [doc, setDoc] = useState({ status: 'loading', meta: {}, blocks: [] });
   const [toast, setToast] = useState({ text: '', visible: false });
@@ -95,6 +91,12 @@ const BlogGuidePost = ({ post }) => {
   }, [post.slug, lang]);
 
   useEffect(() => () => clearTimeout(noticeTimer.current), []);
+
+  // The ready-made copy of the text that the build puts under the app (for search engines) is not needed any more
+  useEffect(() => {
+    const copy = document.getElementById('seo-prerender');
+    if (copy) copy.remove();
+  }, []);
 
   const region = blogRegions.find((item) => item.id === post.country);
   const city = region && region.cities.find((item) => item.id === post.city);
@@ -159,16 +161,29 @@ const BlogGuidePost = ({ post }) => {
   };
 
   const image = `${THUMB_FOLDER}${encodeURIComponent(post.image)}`;
-  const ogImage = typeof window !== 'undefined' ? `${window.location.origin}${image}` : image;
+
+  // Title, description, canonical address and share preview (the build script writes the same into the page)
+  const seo = buildPostSeo({ post, lang, meta, regions: blogRegions });
+  const canonical = isKoreanRoute ? buildPostSeo({ post, lang: 'ko', meta, regions: blogRegions }).canonical : seo.canonical;
 
   return (
     <>
       <Helmet>
-        <title>{title} | Blog | Jeena&apos;s Kitchen</title>
-        <meta name="description" content={summary} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={summary} />
-        <meta property="og:image" content={ogImage} />
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content={seo.siteName} />
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={seo.image} />
+        <meta property="og:locale" content={seo.locale} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content={seo.image} />
+        {(doc.status === 'missing' || /^(true|yes)$/i.test(meta.draft || '')) && <meta name="robots" content="noindex" />}
       </Helmet>
 
       <article className="blog-guide">
