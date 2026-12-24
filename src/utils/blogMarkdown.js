@@ -100,21 +100,31 @@ export const parseBlocks = (body) => {
     }
 
     if (IMAGE_LINE.test(line.trim())) {
-      const items = [];
+      // Pictures on lines right under each other are ONE ROW. A blank line starts the next row.
+      const rows = [];
+      let row = [];
       while (i < lines.length) {
         if (blank(lines[i])) {
-          i += 1;
-          continue;
+          let next = i;
+          while (next < lines.length && blank(lines[next])) next += 1;
+          if (next < lines.length && IMAGE_LINE.test(lines[next].trim())) {
+            if (row.length) rows.push(row);
+            row = [];
+            i = next;
+            continue;
+          }
+          break; // text follows: the pictures end here
         }
         const image = lines[i].trim().match(IMAGE_LINE);
         if (!image) break;
         const title = image[3] || '';
         const hint = HINTS.includes(title.toLowerCase()) ? title.toLowerCase() : '';
         const file = image[2].trim().replace(/^<(.*)>$/, '$1');
-        items.push({ alt: image[1], src: resolveImage(file), hint, caption: hint ? '' : title });
+        row.push({ alt: image[1], src: resolveImage(file), hint, caption: hint ? '' : title });
         i += 1;
       }
-      blocks.push({ type: 'images', items });
+      if (row.length) rows.push(row);
+      blocks.push({ type: 'images', rows, items: [].concat(...rows) });
       continue;
     }
 
@@ -151,28 +161,80 @@ export const parseBlocks = (body) => {
   return blocks;
 };
 
-// Pictures next to each other become rows:
-//  - a landscape picture gets a row of its own (1 column)
-//  - portrait pictures share a row of up to 2 pictures (3 pictures are shown 2 + 1, 4 pictures 2 + 2)
-export const groupImageRuns = (items, orientationOf) => {
-  const groups = [];
-  let run = [];
-  const flush = () => {
-    if (!run.length) return;
-    const count = run.length;
-    const columns = Math.min(count, 2);
-    groups.push({ type: 'portrait', columns, items: run });
-    run = [];
+// The picture templates. A row of pictures (pictures on lines right under each other) is laid out by the
+// shapes of its pictures: P = portrait, L = landscape.
+//   P      one portrait picture            PP   two portraits            PPP  three portraits
+//   L      one landscape, full width       LL   two landscapes side by side
+//   PL/LP  a portrait and a landscape side by side, both the same height
+// Any other mix is cut into the templates above (portraits up to 3 in a row, landscapes up to 2).
+const TEMPLATES = ['P', 'PP', 'PPP', 'L', 'LL', 'PL', 'LP'];
+
+const chunk = (list, sizes) => {
+  const out = [];
+  let index = 0;
+  sizes.forEach((size) => {
+    out.push(list.slice(index, index + size));
+    index += size;
+  });
+  return out;
+};
+
+export const layoutRows = (rows, shapeOf) => {
+  const result = [];
+  const push = (items) => {
+    const key = items.map((item) => (shapeOf(item) === 'landscape' ? 'L' : 'P')).join('');
+    const kind = key.includes('P') && key.includes('L') ? 'mixed' : key.includes('L') ? 'landscapes' : 'portraits';
+    result.push({ key, kind, items });
   };
 
-  items.forEach((item) => {
-    if (orientationOf(item) === 'landscape') {
-      flush();
-      groups.push({ type: 'landscape', items: [item] });
-    } else {
-      run.push(item);
+  rows.forEach((row) => {
+    const key = row.map((item) => (shapeOf(item) === 'landscape' ? 'L' : 'P')).join('');
+    if (TEMPLATES.includes(key)) {
+      push(row);
+      return;
     }
+    // cut the row into runs of the same shape, then into rows that fit a template
+    const runs = [];
+    row.forEach((item) => {
+      const shape = shapeOf(item) === 'landscape' ? 'L' : 'P';
+      const last = runs[runs.length - 1];
+      if (last && last.shape === shape) last.items.push(item);
+      else runs.push({ shape, items: [item] });
+    });
+    runs.forEach((run) => {
+      const count = run.items.length;
+      const sizes = [];
+      if (run.shape === 'P') {
+        if (count === 4) sizes.push(2, 2);
+        else for (let left = count; left > 0; left -= 3) sizes.push(Math.min(3, left));
+      } else {
+        for (let left = count; left > 0; left -= 2) sizes.push(Math.min(2, left));
+      }
+      chunk(run.items, sizes).forEach(push);
+    });
   });
-  flush();
-  return groups;
+  return result;
+};
+
+// A post can be about one place or about several (two bakeries, three shops...).
+// The first place uses the plain names (address, price...), the next ones add -2, -3 ...
+// (address-2, price-2 ...). "name" is the name of the place, shown when there is more than one.
+const PLACE_FIELDS = ['name', 'address', 'map', 'price', 'hours', 'visited', 'website', 'instagram'];
+
+export const getPlaces = (meta) => {
+  const places = [];
+  for (let number = 1; number <= 6; number += 1) {
+    const suffix = number === 1 ? '' : `-${number}`;
+    const place = {};
+    let found = false;
+    PLACE_FIELDS.forEach((field) => {
+      const value = meta[field + suffix];
+      if (value) {
+        place[field] = value;
+        found = true;
+      }
+    });
+    if (found) places.push(place);
+  }
+  return places;
 };
