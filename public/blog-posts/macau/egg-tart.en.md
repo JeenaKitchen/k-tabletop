@@ -23,14 +23,15 @@ Even so, it’s popular with many people, not only for its convenient locations 
 
 > Wheelchair-accessible entrance; accepts cards and mobile NFC payments.
 
-![Lord Stow’s egg tarts](macau-lord-stows-1.jpg)
-![Lord Stow’s bakery counter](macau-lord-stows-2.jpg)
+![Lord Stow’s egg tarts](macau-Lord-Stow's-Bakery-Eggtart with Coffee.jpg)
+![Lord Stow’s bakery counter](macau-Lord Stow's-Bakery Eggtart.jpg)
 
 ## Jim Sai Bakery
 
-Jim Sai Bakery was our favourite. We wandered through the everyday streets of Macau while searching for my favourite Portuguese egg tart, and we found this bakery while walking around St. Augustine’s Church.
+Jim Sai Bakery was our favourite. We wandered through Ruins of St. Paul’s and the everyday streets of Macau while searching for my favourite Portuguese egg tart, and we found this bakery while walking around St. Augustine’s Church.
 
 > Takeaway and cash-only.
 
-![Jim Sai egg tarts](macau-jim-sai-1.jpg)
-![Jim Sai bakery](macau-jim-sai-2.jpg)
+![Jim Sai bakery](macau-Jim Sai Backery Store-2.jpg)
+![Jim Sai egg tarts](macau-Jim Sai Backery Store.jpg)
+![Jim Sai bakery](macau-Jim Sai Bakery-Eggtart.jpg)
