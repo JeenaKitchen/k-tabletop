@@ -110,7 +110,7 @@
 /* ---------- Information (no box): a label column and a value column ---------- */
 .blog-guide__label {
   display: inline-block;
-  margin: 0 0 14px;
+  margin: 0 0 28px;
   padding: 5px 12px;
   border-radius: 999px;
   background: rgba(21, 66, 43, 0.1);
