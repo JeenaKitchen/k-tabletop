@@ -4,15 +4,10 @@
 //   image   : file name inside public/images/blog/thumbnail-images/ (case-sensitive)
 //   country : id from blogRegions.js (usa, korea, china)
 //   city    : id of a city of that country, from blogRegions.js
-//       title: {
-      en: "Lord Stow’s Bakery (Cotai Shop) & Jim Sai Bakery",
-      ko: "Lord Stow’s Bakery (Cotai Shop) & Jim Sai Bakery",
-    },
-    body: {
-      en: "While travelling in Macau, we tried Portuguese-style egg tarts at two famous bakeries: Lord Stow’s Bakery and Jim Sai Bakery.",
-      ko: "마카오를 여행하며 유명한 두 베이커리, 로드 스토우스 베이커리와 짐사이 베이커리에서 포르투갈식 에그타르트를 먹어 봤어요.",
-    },
-    slug: "macau/egg-tart",
+//   title   : restaurant or item name. Longer than one line is cut with "…".
+//   body    : short text. Longer than two lines is cut with "…".
+//   slug    : the post page, like "collection-name/post-name" (opens /blog/collection-name/post-name).
+//             Keep null while the post page does not exist: the card is then not a link.
 
 export const blogPostList = [
   {
@@ -32,7 +27,7 @@ export const blogPostList = [
   },
   {
     id: "post-02",
-            image: "hk-Cheung Hing Tea Hong.jpg",
+    image: "hk-Cheung Hing Tea Hong.jpg",
     country: "china",
     city: "hong-kong",
     title: {
@@ -111,12 +106,12 @@ export const blogPostList = [
     country: "china",
     city: "macau",
     title: {
-      en: "Egg Tart",
-      ko: "Egg Tart",
+      en: "Lord Stow’s Bakery (Cotai Shop) & Jim Sai Bakery",
+      ko: "Lord Stow’s Bakery (Cotai Shop) & Jim Sai Bakery",
     },
     body: {
-      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
-      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+      en: "While travelling in Macau, we tried Portuguese-style egg tarts at two famous bakeries: Lord Stow’s Bakery and Jim Sai Bakery.",
+      ko: "마카오를 여행하며 유명한 두 베이커리, 로드 스토우스 베이커리와 짐사이 베이커리에서 포르투갈식 에그타르트를 먹어 봤어요.",
     },
     slug: "macau/egg-tart",
   },
@@ -212,7 +207,7 @@ export const blogPostList = [
   },
   {
     id: "post-14",
-        image: "seattle-Pike Place Clam Chowder.jpg",
+    image: "seattle-Pike Place Clam Chowder.jpg",
     country: "usa",
     city: "seattle",
     title: {
