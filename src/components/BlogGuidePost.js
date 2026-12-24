@@ -8,7 +8,7 @@ import { blogPostList } from '../data/blogPostList';
 import { PostCard } from './BlogPostList';
 import BlogMarkdown from './BlogMarkdown';
 import BlogPartnershipSection from './BlogPartnershipSection';
-import { looksLikeHtml, parseBlocks, parseFrontmatter } from '../utils/blogMarkdown';
+import { getPlaces, looksLikeHtml, parseBlocks, parseFrontmatter } from '../utils/blogMarkdown';
 import { TYPE_LABEL, buildPostSeo } from '../utils/blogSeo';
 
 // Pictures: public/images/blog/thumbnail-images/ (the card and the big picture on the left)
@@ -19,6 +19,8 @@ const TEXT = {
   blog: { en: 'Blog', ko: '블로그' },
   address: { en: 'Address', ko: '주소' },
   price: { en: 'Price', ko: '가격대' },
+  hours: { en: 'Hours', ko: '영업시간' },
+  visited: { en: 'Visited', ko: '방문' },
   website: { en: 'Website', ko: '웹사이트' },
   instagram: { en: 'Instagram', ko: '인스타그램' },
   openMap: { en: 'Open in Google Maps', ko: 'Google 지도에서 열기' },
@@ -103,14 +105,19 @@ const BlogGuidePost = ({ post }) => {
   const title = post.title[lang] || post.title.en;
   const summary = post.body[lang] || post.body.en;
   const { meta } = doc;
-  const typeLabel = meta.type && TYPE_LABEL[meta.type] ? TYPE_LABEL[meta.type][lang] : '';
+  const typeName = meta.type && TYPE_LABEL[meta.type] ? TYPE_LABEL[meta.type][lang] : '';
+  // "Food Guide" or, with a "category:" line in the text file, "Food Guide · Dessert"
+  const typeLabel = typeName && meta.category ? `${typeName} · ${meta.category}` : typeName;
+  const places = getPlaces(meta);
 
-  // Google Maps link: the one in the file, or a search link. Not for China (Google Maps does not work well there).
+  // Google Maps link: the one in the file, or a search link. Not for mainland China (Google Maps does not
+  // work well there), but Hong Kong and Macau are fine. The copy-address icon stays for all of China.
   const isChina = post.country === 'china';
-  const mapUrl =
-    meta.map ||
-    (meta.address && !isChina
-      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meta.address)}`
+  const mapAllowed = !isChina || ['hong-kong', 'macau'].includes(post.city);
+  const mapFor = (place) =>
+    place.map ||
+    (place.address && mapAllowed
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.address)}`
       : '');
 
   const related = useMemo(
@@ -220,7 +227,7 @@ const BlogGuidePost = ({ post }) => {
                   </span>
                 )}
                 <div className="blog-guide__title-row">
-                  <h1 className="blog-guide__title">{title}</h1>
+                  <h1 className={`blog-guide__title${title.length > 30 ? ' blog-guide__title--long' : ''}`}>{title}</h1>
                   <button
                     type="button"
                     className="blog-guide__icon-button"
@@ -234,57 +241,78 @@ const BlogGuidePost = ({ post }) => {
                 <p className="blog-guide__lead">{summary}</p>
 
                 <section className="blog-guide__box" aria-label={TEXT.infoLabel[lang]}>
-                  <dl className="blog-guide__facts">
-                    {meta.address && (
-                      <div className="blog-guide__fact">
-                        <dt>{TEXT.address[lang]}</dt>
-                        <dd>
-                          <div className="blog-guide__address">
-                            <span>
-                              {meta.address}
-                              {mapUrl && (
-                                <a className="blog-guide__map" href={mapUrl} target="_blank" rel="noopener noreferrer">
-                                  {TEXT.openMap[lang]} ↗
-                                </a>
-                              )}
-                            </span>
-                            {isChina && (
-                              <button
-                                type="button"
-                                className="blog-guide__icon-button"
-                                aria-label={TEXT.copyAddress[lang]}
-                                title={TEXT.copyAddress[lang]}
-                                onClick={() => copyText(meta.address, TEXT.addressCopied[lang])}
-                              >
-                                <CopyIcon />
-                              </button>
+                  {places.map((place, placeIndex) => {
+                    const mapUrl = mapFor(place);
+                    return (
+                      <div className="blog-guide__place" key={placeIndex}>
+                        {places.length > 1 && place.name && <h2 className="blog-guide__place-name">{place.name}</h2>}
+
+                        <dl className="blog-guide__facts">
+                          {place.address && (
+                            <div className="blog-guide__fact">
+                              <dt>{TEXT.address[lang]}</dt>
+                              <dd>
+                                <div className="blog-guide__address">
+                                  <span>
+                                    {place.address}
+                                    {mapUrl && (
+                                      <a className="blog-guide__map" href={mapUrl} target="_blank" rel="noopener noreferrer">
+                                        {TEXT.openMap[lang]} ↗
+                                      </a>
+                                    )}
+                                  </span>
+                                  {isChina && (
+                                    <button
+                                      type="button"
+                                      className="blog-guide__icon-button"
+                                      aria-label={TEXT.copyAddress[lang]}
+                                      title={TEXT.copyAddress[lang]}
+                                      onClick={() => copyText(place.address, TEXT.addressCopied[lang])}
+                                    >
+                                      <CopyIcon />
+                                    </button>
+                                  )}
+                                </div>
+                              </dd>
+                            </div>
+                          )}
+                          {place.price && (
+                            <div className="blog-guide__fact">
+                              <dt>{TEXT.price[lang]}</dt>
+                              <dd>{place.price}</dd>
+                            </div>
+                          )}
+                          {place.hours && (
+                            <div className="blog-guide__fact">
+                              <dt>{TEXT.hours[lang]}</dt>
+                              <dd>{place.hours}</dd>
+                            </div>
+                          )}
+                          {place.visited && (
+                            <div className="blog-guide__fact">
+                              <dt>{TEXT.visited[lang]}</dt>
+                              <dd>{place.visited}</dd>
+                            </div>
+                          )}
+                        </dl>
+
+                        {(place.website || place.instagram) && (
+                          <div className="blog-guide__links">
+                            {place.website && (
+                              <a href={place.website} target="_blank" rel="noopener noreferrer">
+                                {TEXT.website[lang]}
+                              </a>
+                            )}
+                            {place.instagram && (
+                              <a href={place.instagram} target="_blank" rel="noopener noreferrer">
+                                {TEXT.instagram[lang]}
+                              </a>
                             )}
                           </div>
-                        </dd>
+                        )}
                       </div>
-                    )}
-                    {meta.price && (
-                      <div className="blog-guide__fact">
-                        <dt>{TEXT.price[lang]}</dt>
-                        <dd>{meta.price}</dd>
-                      </div>
-                    )}
-                  </dl>
-
-                  {(meta.website || meta.instagram) && (
-                    <div className="blog-guide__links">
-                      {meta.website && (
-                        <a href={meta.website} target="_blank" rel="noopener noreferrer">
-                          {TEXT.website[lang]}
-                        </a>
-                      )}
-                      {meta.instagram && (
-                        <a href={meta.instagram} target="_blank" rel="noopener noreferrer">
-                          {TEXT.instagram[lang]}
-                        </a>
-                      )}
-                    </div>
-                  )}
+                    );
+                  })}
                 </section>
               </div>
             </header>
