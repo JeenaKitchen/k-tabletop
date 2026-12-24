@@ -23,8 +23,8 @@ Even so, it’s popular with many people, not only for its convenient locations 
 
 > Wheelchair-accessible entrance; accepts cards and mobile NFC payments.
 
-![Lord Stow’s egg tarts](macau-lord-stows-1.jpg)
-![Lord Stow’s bakery counter](macau-lord-stows-2.jpg)
+![](macau-Lord Stow's-Bakery Eggtart.jpg)
+![](macau-Lord-Stow's-Bakery-Eggtart with Coffee.jpg)
 
 ## Jim Sai Bakery
 
@@ -32,9 +32,10 @@ Jim Sai Bakery was our favourite. We wandered through the everyday streets of Ma
 
 > Takeaway and cash-only.
 
-![Jim Sai egg tarts](macau-jim-sai-1.jpg)
-![Jim Sai bakery](macau-jim-sai-2.jpg)
-![At Jim Sai Bakery](macau-jim-sai-3.jpg)
+![](macau-Jim Sai Backery Store.jpeg)
+![](macau-Jim Sai Backery-Eggtart.jpeg)
+
+![](macau-Jim Sai Backery Store-1.jpeg)
 
 Jim Sai has 50 years of history. It sits a little away from the commercial area, in a residential neighbourhood. The custard was closer to almost steamed egg pudding and moderately sweet and creamy, much like Lord Stow's, but the pastry was incredibly crispy, with no lingering buttery aftertaste.
 
