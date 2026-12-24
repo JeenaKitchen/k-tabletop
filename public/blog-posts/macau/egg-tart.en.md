@@ -33,7 +33,7 @@ Jim Sai Bakery was our favourite. We wandered through the everyday streets of Ma
 
 ![](macau-Jim Sai Bakery Store.jpg)
 ![](macau-Jim Sai Bakery-Eggtart.jpeg)
-![](macau-Jim Sai Bakery Eggtart-2.jpeg)
+![](macau-Jim Sai Bakery-Eggtart-2.jpeg)
 
 ![](macau-Jim Sai Bakery Store-2.jpeg)
 
