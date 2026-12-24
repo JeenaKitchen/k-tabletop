@@ -1,37 +1,37 @@
 ---
 type: food
+category: 디저트
 draft: true
-address: 더미 주소 12, 타이파, 마카오
-map:
-price: 타르트 하나에 MOP 10–20
-website: https://example.com
-instagram: https://www.instagram.com/
+date: 2026-12-24
+name: Lord Stow’s Bakery (Cotai Shop)
+address: s/n Estrada da Baia de Nossa Senhora da Esperanca, Macao
+price: 에그타르트 개당 11–13 MOP / 6개 65 MOP, 커피 22–39 MOP
+hours: 오전 10:00 – 오후 10:30
+visited: 2026년 12월
+name-2: Jim Sai Padarias Bakery
+address-2: Edificio Fong Meng, 31 R. de São Lourenço, Macao
+price-2: 에그타르트 개당 9 MOP
+hours-2: 오전 8:00 – 오후 8:00
+visited-2: 2026년 12월
 ---
 
-## 더미 제목: 여기에 온 이유
+## Lord Stow’s Bakery (Cotai Shop)
 
-더미 글이에요. 이 자리에 가게나 아이템에 대한 이야기를 적어 주세요. **굵은 글씨**, *기울인 글씨*, [링크](https://example.com)도 쓸 수 있어요.
+베네시안 마카오 안에 있는 로드 스토우스(Lord Stow’s) 지점에 들렀어요. 마카오 전역에 매장이 네 곳 있어서 두 곳 중 접근하기 더 쉬워요. 에그 타르트는 맛에 평균정도 였고 단맛이 적당해서 좋았는데, 페이스트리는 짐사이(Jim Sai)보다 바삭함이 조금 덜하고 덜 구워진 느낌이었어요.
 
-두 번째 문단이에요. 문단을 짧게 나누면 폰에서도 읽기 편해요.
+그래도 위치가 편리할 뿐 아니라, 타르트와 함께 즐길 빵, 커피, 차 같은 음료도 있기 때문이에 많은 사람이 찾는 곳이에요. 에그타르트 여섯 개와 라테 한 잔을 주문했는데, 커피랑 먹는게 느끼함도 잡아주고 더 맛있는 것 같아요. 남편이 그 자리에서 에그타르트를 네 개나 먹었어요 😂
 
-> 팁: ">"로 시작하는 줄은 초록색 팁 상자가 돼요. 영업시간, 줄 서는 시간, 주문 방법을 적기 좋아요.
+> 휠체어로 출입할 수 있고, 카드와 모바일 NFC 결제가 가능해요.
 
-## 우리가 주문한 것
+![로드 스토우스의 에그타르트](macau-lord-stows-1.jpg)
+![로드 스토우스 매장 진열대](macau-lord-stows-2.jpg)
 
-- 클래식 에그타르트
-- 밀크티
-- 계획에 없던 간식
+## Jim Sai Bakery
 
-### 사진
+짐사이 베이커리가 저희가 제일 좋아한 에그 타르트집이예요. 성 바울 성당 유적 뒷편 마카오의 일상적인 골목을 걸으며 성 어거스틴 성당 근처를 걷던 중 이 베이커리를 발견했어요. 페스트리 부분이 정말 잘 구워져서 한 입 물자마자 어찌나 바삭거리던지 정말 기대없이 들린 곳에서 숨겨진 보석을 찾은 기분이었어요.
 
-세로 사진은 한 줄에 최대 3장까지 나란히 들어가요. 가로 사진은 한 줄을 혼자 써요.
+> 포장만 가능하고, 현금만 받아요.
 
-![더미 사진](/images/blog/thumbnail-images/macau-Leng Kei.jpg)
-![더미 사진](/images/blog/thumbnail-images/macau-Portucau.jpeg)
-![더미 사진](/images/blog/thumbnail-images/macau-Man Lay Hong Kei.jpg)
-
-## 가기 전에
-
-1. 일찍 가세요. 맛있는 건 먼저 팔려요.
-2. 현금을 챙기세요.
-3. 따뜻한 걸로 달라고 하세요.
+![짐사이의 에그타르트](macau-jim-sai-1.jpg)
+![짐사이 베이커리](macau-jim-sai-2.jpg)
+![짐사이 베이커리에서](macau-jim-sai-3.jpg)
