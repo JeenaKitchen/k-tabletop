@@ -1,9 +1,9 @@
 ---
 type: food
-date: 2026-12-24
+date: 2026-12
 address: Pacific Place (4층), 600 Pine St, Seattle, WA 98101
 map:
-price:
+price:Market Chowder (Small) $12.75, Corn Ribs $7.75, 
 website: https://www.pikeplacechowder.com
 instagram:
 ---
