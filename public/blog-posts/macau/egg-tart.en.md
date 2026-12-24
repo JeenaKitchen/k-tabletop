@@ -31,10 +31,10 @@ Jim Sai Bakery was our favourite. We wandered through the everyday streets of Ma
 
 > Takeaway and cash-only.
 
-![](macau-Jim Sai Bakery Store.jpeg)
+![](macau-Jim Sai Bakery Store.jpg)
 ![](macau-Jim Sai Bakery-Eggtart.jpeg)
 
-![](macau-Jim Sai Bakery Store-1.jpeg)
+![](macau-Jim Sai Bakery Store-2.jpeg)
 
 Jim Sai has 50 years of history. It sits a little away from the commercial area, in a residential neighbourhood. The custard was closer to almost steamed egg pudding and moderately sweet and creamy, much like Lord Stow's, but the pastry was incredibly crispy, with no lingering buttery aftertaste.
 
