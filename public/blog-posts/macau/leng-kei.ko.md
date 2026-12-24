@@ -1,7 +1,6 @@
 ---
 type: food
-category: 광둥식 바비큐
-date: 2026-12-24
+date: 2026-12
 address: Senado Square, 139 Av. de Almeida Ribeiro, Macau
 price: 바비큐 포크(소, 1접시) 35 MOP, 두 가지 고기 덮밥 약 35–40 MOP
 hours: 오전 10:30 – 오후 9:00
