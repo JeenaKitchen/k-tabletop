@@ -33,6 +33,6 @@ visited-2: 2026년 12월
 
 ![](macau-Jim Sai Bakery Store.jpg)
 ![](macau-Jim Sai Bakery-Eggtart.jpeg)
-![](macau-Jim Sai Bakery-Eggtart-2.jpeg)
+![](macau-Jim Sai Bakery-Eggtart-2.jpg)
 
 ![](macau-Jim Sai Bakery Store-2.jpeg)
