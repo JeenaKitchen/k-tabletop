@@ -1,6 +1,6 @@
 ---
 type: food
-date: 2026-12-24
+date: 2026-12
 address: Senado Square, 139 Av. de Almeida Ribeiro, Macau
 price: BBQ pork (small dish) 35 MOP; dual-meat rice plate 35–40 MOP
 hours: 10:30 am – 9:00 pm
