@@ -23,8 +23,8 @@ visited-2: 2026년 12월
 
 > 휠체어로 출입할 수 있고, 카드와 모바일 NFC 결제가 가능해요.
 
-![로드 스토우스의 에그타르트](macau-lord-stows-1.jpg)
-![로드 스토우스 매장 진열대](macau-lord-stows-2.jpg)
+![](macau-Lord Stow's-Bakery Eggtart.jpg)
+![](macau-Lord-Stow's-Bakery-Eggtart with Coffee.jpg)
 
 ## Jim Sai Bakery
 
@@ -32,6 +32,7 @@ visited-2: 2026년 12월
 
 > 포장만 가능하고, 현금만 받아요.
 
-![짐사이의 에그타르트](macau-jim-sai-1.jpg)
-![짐사이 베이커리](macau-jim-sai-2.jpg)
-![짐사이 베이커리에서](macau-jim-sai-3.jpg)
+![](macau-Jim Sai Backery Store.jpeg)
+![](macau-Jim Sai Backery-Eggtart.jpeg)
+
+![](macau-Jim Sai Backery Store-1.jpeg)
