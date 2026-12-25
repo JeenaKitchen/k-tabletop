@@ -72,9 +72,9 @@ const KEYWORDS = ['landscape', 'portrait', 'nocaption'];
 
 // The caption under a picture is made from its file name:
 //   macau-Jim Sai Bakery Store-1.jpeg  ->  Jim Sai Bakery Store
-// (the city word at the start, the extension and a number at the end are taken away; - and _ become spaces)
-const CITY_WORDS = ['macau', 'hk', 'hongkong', 'seattle', 'sf', 'sh', 'shanghai', 'sz', 'shenzhen', 'seoul', 'busan', 'jeju'];
-
+//   waso-table-sharing culture in HK.jpg  ->  Table sharing culture in HK
+// (a first word written in lower case and followed by "-" is a tag for the file, not a caption: macau-, waso-, hk-.
+//  The extension and a number at the end are taken away, - and _ become spaces, the first letter gets a capital)
 export const captionFromFile = (file) => {
   let name = String(file || '').split('/').pop();
   try {
@@ -83,10 +83,10 @@ export const captionFromFile = (file) => {
     /* keep the name as it is */
   }
   name = name.replace(/\.[A-Za-z0-9]+$/, '');
-  const first = name.split('-')[0].toLowerCase();
-  if (name.includes('-') && CITY_WORDS.includes(first)) name = name.slice(name.indexOf('-') + 1);
+  if (/^[a-z]+-./.test(name)) name = name.slice(name.indexOf('-') + 1);
   name = name.replace(/[-_\s]*\d+$/, '');
-  return name.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').replace(/'/g, '’').trim();
+  name = name.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').replace(/'/g, '’').trim();
+  return name.charAt(0).toUpperCase() + name.slice(1);
 };
 
 // Turns the text below the "---" block into a list of blocks:
