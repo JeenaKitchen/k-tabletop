@@ -86,14 +86,17 @@ const BlogPostList = () => {
     [region, city]
   );
 
-  // Coming back from a post (…/blog?country=china#blog-posts): jump to the list
+  // Coming back from a post (…/blog?country=china#blog-posts), or after a click on a magnet in the hero:
+  // go to the list. (The filter buttons clear the "#", so they do not scroll.)
   useEffect(() => {
-    if (window.location.hash !== '#blog-posts') return;
+    if (location.hash !== '#blog-posts') return;
     const section = document.getElementById('blog-posts');
-    if (section) section.scrollIntoView();
-  }, []);
-
-  const select = (countryId, cityId) => {
+    if (!section) return;
+    const smooth = Boolean(location.state && location.state.scrollToList);
+    const reduceMotion =
+      typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.scrollIntoView(smooth && !reduceMotion ? { behavior: 'smooth', block: 'start' } : undefined);
+  }, [location.key, location.hash, location.state]);
     const next = new URLSearchParams(searchParams); // keeps any other values in the address
     if (countryId) next.set('country', countryId);
     else next.delete('country');
