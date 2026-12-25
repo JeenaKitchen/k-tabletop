@@ -72,6 +72,7 @@ const BlogPostList = () => {
   const { currentLanguage } = useTranslation('common');
   const lang = currentLanguage === 'ko' ? 'ko' : 'en';
   const blogBase = lang === 'ko' ? '/kr/blog' : '/blog';
+  const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
 
   // Unknown or mismatched values in the address are ignored
@@ -97,6 +98,7 @@ const BlogPostList = () => {
       typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     section.scrollIntoView(smooth && !reduceMotion ? { behavior: 'smooth', block: 'start' } : undefined);
   }, [location.key, location.hash, location.state]);
+  const select = (countryId, cityId) => {
     const next = new URLSearchParams(searchParams); // keeps any other values in the address
     if (countryId) next.set('country', countryId);
     else next.delete('country');
