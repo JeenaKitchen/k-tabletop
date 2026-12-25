@@ -1,38 +1,313 @@
----
-type: food
-draft: true
-date: 2026-12
-address: G/F, Grandmark, 10 Granville Road, Tsim Sha Tsui, Kowloon, Hong Kong
-price: HK$18–68 per dish
-hours: Mon–Sun 8:00 am – 10:00 pm
-visited: Dec 2026
-instagram: https://www.instagram.com/wasocafe/
----
+// The posts shown in the list under the blog hero.
+//
+// The titles come from the picture file names and the body text is DUMMY text: replace them by hand.
+//   image   : file name inside public/images/blog/thumbnail-images/ (case-sensitive)
+//   country : id from blogRegions.js (usa, korea, china)
+//   city    : id of a city of that country, from blogRegions.js
+//   title   : restaurant or item name. Longer than one line is cut with "…".
+//   body    : short text. Longer than two lines is cut with "…".
+//   slug    : the post page, like "collection-name/post-name" (opens /blog/collection-name/post-name).
+//             Keep null while the post page does not exist: the card is then not a link.
 
-Waso is famous for neat, quick plates that draw both locals and visitors. In Sydney, Hong Kong-style cafés are few, and the ingredients often don’t taste fresh. My husband and I headed straight to Waso Café in Tsim Sha Tsui after dropping our luggage at the Eaton Hotel, to compare the freshness and taste of the two cafés in different countries.
-
-![](waso-Restaurant-1.jpg)
-![](waso-Restaurant-2.jpg)
-
-Customers share tables with strangers here, so we waited only 15–20 minutes. Some of you may not like sharing a table with someone, but it’s a good snapshot of Hong Kong’s culture of efficiency and fast-paced living.
-
-## What we ordered
-
-- Pork chop & chicken wings with shallot oil rice (HK$60–68)
-- Pineapple bun with fresh butter (HK$18–23)
-- Signature egg salad toast (HK$28)
-- Hot Hong Kong-style milk tea (HK$22)
-
-![](waso-table-sharing culture in HK.jpg)
-
-> Walk-in only with no reservations. Grab a queue ticket at the door, and visit early or between meal rushes to skip 30–45 minute waits. Sit-down branches use table QR codes (partly in English, with some items left in Chinese). Expect table sharing when busy. They accept cash or Octopus / NFC mobile payment.
-
-After a long flight, I wanted something light, so the Signature Egg Salad Toast was perfect. The egg salad was creamy, soft and very fresh, but slightly sweet. You can also customise it by choosing fully toasted or half-toasted bread, depending on your preference (note: they charge HK$2 for fully toasted). The Hong Kong milk tea comes without sugar or condensed milk, so you adjust the sweetness yourself. I recommend two raw sugars for just the right level.
-
-![](waso-Signature Egg Salad Toast.jpg)
-![](waso-Pork Chop & Chicken Wings with Shallot Oil Rice.jpg)
-![](waso-pineapple bun with fresh butter.jpg)
-
-Then came the main dish. When I bit into the pork chop and chicken wings, I was surprised at how fresh the ingredients were. There was none of the gamey smell I’ve had from meat at Hong Kong-style cafés in Sydney. The roast pork chop was crispy outside and juicy and tender inside. I especially recommend the chicken wings, which were well marinated in soy sauce and nicely balanced in flavour.
-
-The pineapple bun had a crunchy top and was just slightly sweet. Paired with the milk tea, it was a lovely way to finish lunch.
+export const blogPostList = [
+  {
+    id: "post-01",
+    image: "hk-Australia Daily Company.jpg",
+    country: "china",
+    city: "hong-kong",
+    title: {
+      en: "Australia Daily Company",
+      ko: "Australia Daily Company",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-02",
+    image: "hk-Cheung Hing Tea Hong.jpg",
+    country: "china",
+    city: "hong-kong",
+    title: {
+      en: "Cheung Hing Tea Hong",
+      ko: "Cheung Hing Tea Hong",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-03",
+    image: "hk-Samsen.jpg",
+    country: "china",
+    city: "hong-kong",
+    title: {
+      en: "Samsen",
+      ko: "Samsen",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-04",
+    image: "hk-Shi Shang House.jpg",
+    country: "china",
+    city: "hong-kong",
+    title: {
+      en: "Shi Shang House",
+      ko: "Shi Shang House",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-05",
+    image: "hk-The Astor.jpeg",
+    country: "china",
+    city: "hong-kong",
+    title: {
+      en: "The Astor",
+      ko: "The Astor",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-06",
+    image: "hk-Waso.jpg",
+    country: "china",
+    city: "hong-kong",
+    title: {
+      en: "Waso Cafe",
+      ko: "Waso Cafe",
+    },
+    body: {
+      en: "A modern Hong Kong cha chaan teng (Hong Kong-style cafe) that started in Yuen Long’s Ping Shan village and grew into one of the city’s best-known comfort-food stops.",
+      ko: "위엔롱 핑산 마을에서 시작해 홍콩에서 손꼽히는 컴포트 푸드 맛집으로 성장한 현대식 홍콩 차찬텡(홍콩식 카페)이에요.",
+    },
+    slug: "hong-kong/waso-cafe",
+  },
+  {
+    id: "post-07",
+    image: "macau-Egg Tart.jpg",
+    country: "china",
+    city: "macau",
+    title: {
+      en: "Lord Stow’s Bakery (Cotai Shop) & Jim Sai Bakery",
+      ko: "Lord Stow’s Bakery (Cotai Shop) & Jim Sai Bakery",
+    },
+    body: {
+      en: "While travelling in Macau, we tried Portuguese-style egg tarts at two famous bakeries: Lord Stow’s Bakery and Jim Sai Bakery.",
+      ko: "마카오를 여행하며 유명한 두 베이커리, 로드 스토우스 베이커리와 짐사이 베이커리에서 포르투갈식 에그타르트를 먹어 봤어요.",
+    },
+    slug: "macau/egg-tart",
+  },
+  {
+    id: "post-08",
+    image: "macau-Leng Kei.jpg",
+    country: "china",
+    city: "macau",
+    title: {
+      en: "Leng Kei (Cantonese BBQ)",
+      ko: "Leng Kei (Cantonese BBQ)",
+    },
+    body: {
+      en: "A Cantonese roast meats restaurant near Senado Square, known for roast goose, crispy roast pork belly and suckling pig in generous, budget-friendly portions.",
+      ko: "세나도 광장 근처의 광둥식 로스트 미트 식당이에요. 거위구이, 바삭한 삼겹살구이, 새끼돼지구이로 유명하고 양이 푸짐하면서 가격도 부담 없어요.",
+    },
+    slug: "macau/leng-kei",
+  },
+  {
+    id: "post-09",
+    image: "macau-Man Lay Hong Kei.jpg",
+    country: "china",
+    city: "macau",
+    title: {
+      en: "Man Lay Hong Kei",
+      ko: "Man Lay Hong Kei",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-10",
+    image: "macau-Portucau.jpeg",
+    country: "china",
+    city: "macau",
+    title: {
+      en: "Portucau",
+      ko: "Portucau",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-11",
+    image: "seattle-Friend of Carmela.jpeg",
+    country: "usa",
+    city: "seattle",
+    title: {
+      en: "Friend of Carmela",
+      ko: "Friend of Carmela",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-12",
+    image: "seattle-La llorona Taqueria Mexicana.jpeg",
+    country: "usa",
+    city: "seattle",
+    title: {
+      en: "La llorona Taqueria Mexicana",
+      ko: "La llorona Taqueria Mexicana",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-13",
+    image: "seattle-Nana Greantea.jpeg",
+    country: "usa",
+    city: "seattle",
+    title: {
+      en: "Nana Greantea",
+      ko: "Nana Greantea",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-14",
+    image: "seattle-Pike Place Clam Chowder.jpg",
+    country: "usa",
+    city: "seattle",
+    title: {
+      en: "Pike Place Chowder",
+      ko: "Pike Place Chowder",
+    },
+    body: {
+      en: "Are you still waiting in a long queue to try Pike Place Chowder? I recommend trying this deep, rich clam chowder at one of its other Seattle branches.",
+      ko: "아직도 Pike Place Chowder 앞에서 긴 줄을 서고 계신가요? 시애틀의 다른 지점에서 이 진하고 풍부한 클램 차우더를 드셔 보시길 추천해요.",
+    },
+    slug: "seattle/pike-place-chowder",
+  },
+  {
+    id: "post-15",
+    image: "sf-Great Eastern Restaurant.jpeg",
+    country: "usa",
+    city: "san-francisco",
+    title: {
+      en: "Great Eastern Restaurant",
+      ko: "Great Eastern Restaurant",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-16",
+    image: "sf-Il-Casaro.jpeg",
+    country: "usa",
+    city: "san-francisco",
+    title: {
+      en: "Il Casaro",
+      ko: "Il Casaro",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-17",
+    image: "sh-Diandude.jpeg",
+    country: "china",
+    city: "shenzhen",
+    title: {
+      en: "Diandude",
+      ko: "Diandude",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-18",
+    image: "sh-Huma.jpeg",
+    country: "china",
+    city: "shenzhen",
+    title: {
+      en: "Huma",
+      ko: "Huma",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-19",
+    image: "sh-Robot Food Delivery.jpeg",
+    country: "china",
+    city: "shenzhen",
+    title: {
+      en: "Robot Food Delivery",
+      ko: "Robot Food Delivery",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+  {
+    id: "post-20",
+    image: "sh-Yuan Gu Yun Jing.jpeg",
+    country: "china",
+    city: "shenzhen",
+    title: {
+      en: "Yuan Gu Yun Jing",
+      ko: "Yuan Gu Yun Jing",
+    },
+    body: {
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+    },
+    slug: null,
+  },
+];
