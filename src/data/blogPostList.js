@@ -166,14 +166,14 @@ export const blogPostList = [
     country: "usa",
     city: "seattle",
     title: {
-      en: "Friend of Carmela",
-      ko: "Friend of Carmela",
+      en: "Friends of Carmela",
+      ko: "Friends of Carmela",
     },
     body: {
-      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
-      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+      en: "A classic Italian-American deli in Pike Place for a quick breakfast or lunch, focused on fresh ingredients and well-fermented sourdough.",
+      ko: "파이크 플레이스에 있는 클래식한 이탈리안 아메리칸식 델리&샌드위치 가게예요. 신선한 재료와 잘 발효된 사워도우로 간단한 아침이나 점심을 먹기 좋아요.",
     },
-    slug: null,
+    slug: "seattle/friend-of-carmela",
   },
   {
     id: "post-12",
@@ -286,8 +286,8 @@ export const blogPostList = [
     country: "china",
     city: "shenzhen",
     title: {
-      en: "Robot Food Delivery",
-      ko: "Robot Food Delivery",
+      en: "Food Delivery Robot",
+      ko: "Food Delivery Robot",
     },
     body: {
       en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
