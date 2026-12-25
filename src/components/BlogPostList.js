@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import './BlogPostList.css';
 import { useTranslation } from '../hooks/useTranslation';
 import { blogRegions } from '../data/blogRegions';
@@ -72,7 +72,7 @@ const BlogPostList = () => {
   const { currentLanguage } = useTranslation('common');
   const lang = currentLanguage === 'ko' ? 'ko' : 'en';
   const blogBase = lang === 'ko' ? '/kr/blog' : '/blog';
-  const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
 
   // Unknown or mismatched values in the address are ignored
   const region = blogRegions.find((item) => item.id === searchParams.get('country')) || null;
