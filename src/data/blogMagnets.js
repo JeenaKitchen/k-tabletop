@@ -37,7 +37,8 @@ export const blogMagnets = [
     id: 'hong-kong',
     file: 'HK-magnet.png',
     label: { en: 'Hong Kong', ko: '홍콩' },
-    postSlug: null, // set to a blog post slug when the post exists
+        country: 'china',
+    city: 'hong-kong',
     aspect: 0.83,
     desktop: { x: 70, y: 27, width: 10 },
     mobile: { x: 33, y: 23, width: 15 },
