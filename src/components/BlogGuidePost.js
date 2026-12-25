@@ -20,7 +20,6 @@ const TEXT = {
   address: { en: 'Address', ko: '주소' },
   price: { en: 'Price', ko: '가격대' },
   hours: { en: 'Hours', ko: '영업시간' },
-  visited: { en: 'Visited', ko: '방문' },
   website: { en: 'Website', ko: '웹사이트' },
   instagram: { en: 'Instagram', ko: '인스타그램' },
   copyAddress: { en: 'Copy address', ko: '주소 복사' },
@@ -108,10 +107,6 @@ const BlogGuidePost = ({ post }) => {
   // "Food Guide" or, with a "category:" line in the text file, "Food Guide · Dessert"
   const typeLabel = typeName && meta.category ? `${typeName} · ${meta.category}` : typeName;
   const places = getPlaces(meta);
-
-  // The copy-address icon is shown for places in China (an address to show a taxi driver)
-  const isChina = post.country === 'china';
-
   const related = useMemo(
     () => blogPostList.filter((item) => item.city === post.city && item.id !== post.id).slice(0, 4),
     [post.city, post.id]
@@ -245,17 +240,15 @@ const BlogGuidePost = ({ post }) => {
                               <dd>
                                 <div className="blog-guide__address">
                                   <span>{place.address}</span>
-                                  {isChina && (
-                                    <button
-                                      type="button"
-                                      className="blog-guide__icon-button"
-                                      aria-label={TEXT.copyAddress[lang]}
-                                      title={TEXT.copyAddress[lang]}
-                                      onClick={() => copyText(place.address, TEXT.addressCopied[lang])}
-                                    >
-                                      <CopyIcon />
-                                    </button>
-                                  )}
+                                  <button
+                                    type="button"
+                                    className="blog-guide__icon-button"
+                                    aria-label={TEXT.copyAddress[lang]}
+                                    title={TEXT.copyAddress[lang]}
+                                    onClick={() => copyText(place.address, TEXT.addressCopied[lang])}
+                                  >
+                                    <CopyIcon />
+                                  </button>
                                 </div>
                               </dd>
                             </div>
@@ -270,12 +263,6 @@ const BlogGuidePost = ({ post }) => {
                             <div className="blog-guide__fact">
                               <dt>{TEXT.hours[lang]}</dt>
                               <dd>{place.hours}</dd>
-                            </div>
-                          )}
-                          {place.visited && (
-                            <div className="blog-guide__fact">
-                              <dt>{TEXT.visited[lang]}</dt>
-                              <dd>{place.visited}</dd>
                             </div>
                           )}
                         </dl>
