@@ -3,6 +3,7 @@
 // Positions and sizes are percentages of the hero picture, so the magnets stay on the same spot of
 // the fridge door at every screen size. Sizes are the VISIBLE magnet (transparent edges of the
 // PNG are detected automatically).
+//   country, city : the list of guides this magnet opens (ids from blogRegions.js)
 //   x, y   : top-left corner, as % of the picture width / height
 //   width  : magnet width, as % of the picture width
 //   aspect : visible width / height (only used until the real image has loaded)
@@ -37,7 +38,7 @@ export const blogMagnets = [
     id: 'hong-kong',
     file: 'HK-magnet.png',
     label: { en: 'Hong Kong', ko: '홍콩' },
-        country: 'china',
+    country: 'china', // opens the list of guides for this city (ids from blogRegions.js)
     city: 'hong-kong',
     aspect: 0.83,
     desktop: { x: 70, y: 27, width: 10 },
@@ -47,7 +48,8 @@ export const blogMagnets = [
     id: 'san-francisco',
     file: 'SF-magnet.png',
     label: { en: 'San Francisco', ko: '샌프란시스코' },
-    postSlug: null,
+    country: 'usa', // opens the list of guides for this city (ids from blogRegions.js)
+    city: 'san-francisco',
     aspect: 0.78,
     desktop: { x: 85, y: 28, width: 10 },
     mobile: { x: 65, y: 24, width: 14.5 },
@@ -56,7 +58,8 @@ export const blogMagnets = [
     id: 'seattle',
     file: 'Seattle-magnet.png',
     label: { en: 'Seattle', ko: '시애틀' },
-    postSlug: null,
+    country: 'usa', // opens the list of guides for this city (ids from blogRegions.js)
+    city: 'seattle',
     aspect: 0.81,
     desktop: { x: 55, y: 36, width: 10.6 },
     mobile: { x: 34, y: 38, width: 15 },
@@ -65,7 +68,8 @@ export const blogMagnets = [
     id: 'macau',
     file: 'Macau-magnet.png',
     label: { en: 'Macau', ko: '마카오' },
-    postSlug: null,
+    country: 'china', // opens the list of guides for this city (ids from blogRegions.js)
+    city: 'macau',
     aspect: 1,
     desktop: { x: 71, y: 52, width: 10.6 },
     mobile: { x: 62, y: 39, width: 15 },
@@ -74,7 +78,8 @@ export const blogMagnets = [
     id: 'shenzhen',
     file: 'Shenzhen-magnet.png',
     label: { en: 'Shenzhen', ko: '선전' },
-    postSlug: null,
+    country: 'china', // opens the list of guides for this city (ids from blogRegions.js)
+    city: 'shenzhen',
     aspect: 1,
     desktop: { x: 56, y: 64, width: 10.5 },
     mobile: { x: 33, y: 53, width: 15 },
