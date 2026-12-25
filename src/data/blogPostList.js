@@ -140,10 +140,10 @@ export const blogPostList = [
       ko: "Man Lay Hong Kei",
     },
     body: {
-      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
-      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+      en: "This noodle shop is great for a quick lunch or a light meal while looking around the busiest tourist area near Senado Square.",
+      ko: "세나도 광장 근처, 관광객으로 가장 붐비는 지역을 둘러보다가 간단히 점심이나 가벼운 식사를 하기 좋은 국숫집이에요.",
     },
-    slug: null,
+    slug: "macau/man-lay-hong-kei",
   },
   {
     id: "post-10",
