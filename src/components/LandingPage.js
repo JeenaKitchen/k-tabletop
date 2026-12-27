@@ -395,6 +395,31 @@ const LandingPage = () => {
             </div>
           </div>
         </section>
+        {/* What's in Our Basket */}
+        <section className="basket-section">
+          <div className="basket-inner">
+            <ScrollReveal className="basket-media" delay={0}>
+              <img
+                src="/item-basket.png"
+                alt={currentLanguage === 'ko' ? '지나키친의 주방 아이템이 담긴 바구니' : "What's in our basket"}
+                className="basket-image"
+              />
+            </ScrollReveal>
+            <ScrollReveal className="basket-text" delay={100}>
+              <h2 className="basket-title">
+                {currentLanguage === 'ko' ? '우리 바구니 속에는' : "What\u2019s in Our Basket"}
+              </h2>
+              <p className="basket-description">
+                {currentLanguage === 'ko'
+                  ? '지나키친은 시간과 수고는 줄이고, 나만의 시간은 더 즐길 수 있는 쉽고 효율적인 요리 레시피를 소개해요.'
+                  : "Jeena\u2019s Kitchen offers easy and efficient way of cooking recipes to save your time and effort but enjoy your own time"}
+              </p>
+              <button className="basket-button" type="button" onClick={() => navigate('/items')}>
+                {currentLanguage === 'ko' ? '추천 아이템' : 'Featured Items'}
+              </button>
+            </ScrollReveal>
+          </div>
+        </section>
         {/* What I Cook */}
         <section className="what-i-cook-section">
           <div className="landing-section-inner">
