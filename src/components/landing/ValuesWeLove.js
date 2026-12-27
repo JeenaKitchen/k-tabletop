@@ -4,7 +4,7 @@ import ScrollReveal from './ScrollReveal';
 import './ValuesWeLove.css';
 
 // Pictures live in public/home-images/ (file names are case-sensitive).
-const HOME_IMAGES = '/home-images/';
+const HOME_IMAGES = '/';
 
 // If a picture is not uploaded yet, hide it instead of showing a broken-image icon
 const hideIfMissing = (event) => {
@@ -35,7 +35,7 @@ const VALUES = [
   },
   {
     id: 'anyeong',
-    image: 'values-anyeong.png',
+    image: 'values-hello.png',
     title: { en: 'An-Yeong · Hello', ko: '안녕 · Hello' },
     term: { en: 'Anyeong', ko: '안녕' },
     sound: { en: 'annyeong', ko: 'annyeong' },
@@ -47,7 +47,7 @@ const VALUES = [
   },
   {
     id: 'gomaweo',
-    image: 'values-gomaweo.png',
+    image: 'values-thanks.png',
     title: { en: 'Go-Ma-Weo · Thanks', ko: '고마워 · Thanks' },
     term: { en: 'Gomaweo', ko: '고마워' },
     sound: { en: 'go-mah-wuh', ko: 'go-mah-wuh' },
@@ -67,7 +67,7 @@ const ValuesWeLove = () => {
       {/* The apron sits behind the text, on the left, and reaches up into the hero above */}
       <img
         className="values-apron"
-        src={`${HOME_IMAGES}values-apron.webp`}
+        src={`${HOME_IMAGES}values-apron.png`}
         alt=""
         aria-hidden="true"
         loading="lazy"
