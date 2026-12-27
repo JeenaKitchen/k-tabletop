@@ -1,4 +1,22 @@
 /* The blog hero placed inside the home page (the nav bar is not on top of it there) */
+
+/* Desktop / tablet: not taller than 85% of the screen. The picture is cropped evenly at the top and bottom
+   (the magnets stay on the same spot of the fridge). Change 85vh to make it taller or shorter. */
+@media (min-width: 701px) {
+  .blog-hero--embedded {
+    aspect-ratio: 2880 / 1752;
+    max-height: 85vh;
+  }
+
+  .blog-hero--embedded .blog-hero-stage {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
 @media (max-width: 700px) {
   .blog-hero--embedded .blog-hero-inner {
     padding: 32px var(--blog-edge) 14px;
