@@ -407,42 +407,6 @@ const LandingPage = () => {
             </div>
           </div>
         </section>
-        {/* Kitchen Pick — unchanged */}
-        <div className="kitchen-items-section">
-          <div className="landing-section-inner">
-            <div className="kitchen-items-container">
-              <ScrollReveal className="kitchen-items-header" delay={0}>
-                <h3 className="kitchen-items-title">{t('sections.ourKitchenItems')}</h3>
-                <button className="kitchen-items-cta" type="button" onClick={() => navigate('/items')}>
-                  <span>{t('View All')}</span>
-                  <div className="button-shine" />
-                </button>
-              </ScrollReveal>
-
-              <div className="kitchen-items-grid">
-                <div className="kitchen-items-row">
-                  {KITCHEN_PICK_ITEMS.slice(0, 4).map((item, index) => (
-                    <ScrollReveal key={item.src} className="kitchen-item" delay={index * 80}>
-                      <div className="kitchen-item-image-container">
-                        <img src={item.src} alt={item.alt} className="kitchen-item-image" />
-                      </div>
-                    </ScrollReveal>
-                  ))}
-                </div>
-                <div className="kitchen-items-row">
-                  {KITCHEN_PICK_ITEMS.slice(4, 8).map((item, index) => (
-                    <ScrollReveal key={item.src} className="kitchen-item" delay={(index + 4) * 80}>
-                      <div className="kitchen-item-image-container">
-                        <img src={item.src} alt={item.alt} className="kitchen-item-image" />
-                      </div>
-                    </ScrollReveal>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* What I Cook */}
         <section className="what-i-cook-section">
           <div className="landing-section-inner">
