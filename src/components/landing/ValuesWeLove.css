@@ -135,6 +135,16 @@
   right: 0;
   top: calc(var(--row-h) * var(--i));
   height: var(--row-h);
+  transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+/* step 2: push the two rows apart a little */
+.values-section[data-step='2'] .values-item--jipbap {
+  transform: translateY(calc(var(--row-h) * -0.15));
+}
+
+.values-section[data-step='2'] .values-item--gomaweo {
+  transform: translateY(calc(var(--row-h) * 0.15));
 }
 
 /* Patch: lies in the pile in the middle until its turn */
