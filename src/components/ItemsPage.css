@@ -623,3 +623,100 @@ a.item-card:visited {
   }
 }
 
+/* ===== What's in Our Basket ===== */
+.items-basket-section {
+  background: #ffffff;
+  padding: 72px 0;
+}
+
+.items-basket-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.items-basket-media {
+  display: flex;
+  justify-content: center;
+}
+
+.items-basket-image {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+}
+
+.items-basket-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.items-basket-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #000000;
+}
+
+.items-basket-description {
+  max-width: 420px;
+  margin: 16px 0 28px;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.items-basket-button {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--button-padding);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-button);
+  background: var(--color-button-primary);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.items-basket-button:hover {
+  background: var(--color-button-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(27, 58, 39, 0.3);
+}
+
+.items-basket-button:focus-visible {
+  outline: 3px solid var(--color-button-primary);
+  outline-offset: 3px;
+}
+
+/* 버튼 클릭 시 상단 메뉴/카테고리 바에 가리지 않게 */
+.items-grid {
+  scroll-margin-top: 150px;
+}
+
+@media (max-width: 900px) {
+  .items-basket-section {
+    padding: 48px 0;
+  }
+
+  .items-basket-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .items-basket-title {
+    font-size: 1.75rem;
+  }
+}
