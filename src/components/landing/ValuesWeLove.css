@@ -20,27 +20,52 @@
   background-color: transparent;
 }
 
-/* ---------- "Values we love" ---------- */
+/* ---------- "Values we love" ----------
+   Desktop: the section is tall and its inner stage stays pinned (sticky) while you scroll.
+   Step 1 (is-spread off): the three patches are gathered in the middle.
+   Step 2 (is-spread on):  they move to the left, one per row, and their text fades in. */
 .values-section {
+  --row-h: clamp(130px, 21vh, 190px);
+  --badge-h: clamp(100px, 17vh, 150px);
   position: relative;
-  z-index: 1; /* above the hero, so the apron can overlap it */
-  padding: 40px 0 96px;
-  background: linear-gradient(180deg, #ffffff 0%, #faf9f7 100%);
+  z-index: 1;
+  height: calc(100vh - 75px + 80vh); /* pinned stage + the extra scroll needed for step 2 */
+  min-height: 1100px;
+  background: #ffffff;
 }
 
-/* The apron: stuck to the bottom-left corner, its top reaches up into the hero.
-   The lower part fades out into the background. */
+.values-sticky {
+  position: sticky;
+  top: 75px;
+  height: calc(100vh - 75px);
+  min-height: 620px;
+  overflow: hidden;
+}
+
+/* The apron, centered behind the content; the bottom fades out */
+.values-apron-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+}
+
 .values-apron {
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: min(880px, 60vw);
+  top: 0;
+  left: 50%;
+  width: min(1060px, 94vw);
   height: auto;
-  z-index: 0;
-  pointer-events: none;
+  transform: translate(-50%, 150px);
+  transition: transform 0.9s cubic-bezier(0.22, 0.8, 0.3, 1);
   user-select: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+}
+
+.values-section.is-spread .values-apron {
+  transform: translate(-50%, -150px);
 }
 
 .values-inner {
@@ -50,11 +75,12 @@
 
 .values-head {
   text-align: center;
-  margin-bottom: 72px;
+  margin-top: 36px;
+  margin-bottom: 20px;
 }
 
 .values-title {
-  margin: 0 0 20px;
+  margin: 0 0 16px;
   font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 500;
@@ -71,38 +97,74 @@
   color: rgba(0, 0, 0, 0.85);
 }
 
+/* The three rows */
 .values-grid {
   list-style: none;
   margin: 0 auto;
   padding: 0;
-  max-width: 1000px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  position: relative;
+  width: min(720px, 100%);
+  height: calc(var(--row-h) * 3);
 }
 
 .values-item {
-  text-align: center;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--row-h) * var(--i));
+  height: var(--row-h);
 }
 
+/* Patch: gathered in the middle first */
 .values-badge {
-  height: 170px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 40px;
+  position: absolute;
+  left: 50%;
+  top: calc(50% + (1 - var(--i)) * var(--row-h));
+  height: var(--badge-h);
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(var(--s, 1));
+  transition: left 0.8s cubic-bezier(0.22, 0.8, 0.3, 1), top 0.8s cubic-bezier(0.22, 0.8, 0.3, 1),
+    transform 0.8s cubic-bezier(0.22, 0.8, 0.3, 1);
+  z-index: var(--z, 1);
 }
 
 .values-badge img {
   display: block;
   height: 100%;
   width: auto;
-  max-width: 100%;
   object-fit: contain;
 }
 
+.values-item--anyeong { --r: -8deg; --s: 1.1; --z: 1; --dx: -16%; }
+.values-item--jipbap  { --r: 0deg;  --s: 1.3; --z: 2; --dx: 0%; }
+.values-item--gomaweo { --r: 7deg;  --s: 1.1; --z: 1; --dx: 16%; }
+
+.values-item .values-badge { left: calc(50% + var(--dx, 0%)); }
+
+.values-copy {
+  position: absolute;
+  left: 46%;
+  top: 50%;
+  width: min(300px, 50%);
+  transform: translateY(calc(-50% + 16px));
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+/* Step 2: spread out to the left, text appears */
+.values-section.is-spread .values-badge {
+  left: 25%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(0deg) scale(1);
+}
+
+.values-section.is-spread .values-copy {
+  opacity: 1;
+  transform: translateY(-50%);
+  transition-delay: 0.35s;
+}
+
 .values-item-title {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   font-family: var(--font-heading);
   font-size: 1.125rem;
   font-weight: 500;
@@ -111,8 +173,7 @@
 }
 
 .values-item-text {
-  margin: 0 auto;
-  max-width: 270px;
+  margin: 0;
   font-size: 0.875rem;
   line-height: 1.6;
   color: rgba(0, 0, 0, 0.72);
@@ -122,13 +183,7 @@
   color: #000;
 }
 
-@media (max-width: 1024px) {
-  .values-badge {
-    height: 140px;
-    margin-bottom: 32px;
-  }
-}
-
+/* Phone (or "reduce motion"): no pinning and no animation, everything is shown one under the other */
 @media (max-width: 768px) {
   .hero-keyring-wrap {
     width: min(240px, 60vw);
@@ -136,25 +191,68 @@
   }
 
   .values-section {
+    height: auto;
+    min-height: 0;
     padding: 24px 0 72px;
+    background: linear-gradient(180deg, #ffffff 0%, #faf9f7 100%);
   }
 
-  /* On a phone the apron is only a soft background behind the text */
-  .values-apron {
-    width: 100vw;
-    opacity: 0.4;
+  .values-sticky {
+    position: static;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .values-apron-clip {
+    opacity: 0.35;
+  }
+
+  .values-apron,
+  .values-section.is-spread .values-apron {
+    transform: translate(-50%, 0);
+    transition: none;
   }
 
   .values-head {
-    margin-bottom: 48px;
+    margin-top: 0;
+    margin-bottom: 40px;
   }
 
   .values-grid {
+    height: auto;
+    width: 100%;
+    display: grid;
     grid-template-columns: 1fr;
-    gap: 56px;
+    gap: 48px;
   }
 
-  .values-badge {
-    height: 150px;
+  .values-item {
+    position: static;
+    height: auto;
+    text-align: center;
+  }
+
+  .values-badge,
+  .values-item .values-badge,
+  .values-section.is-spread .values-badge {
+    position: static;
+    height: 140px;
+    margin: 0 auto 24px;
+    transform: none;
+    transition: none;
+    display: flex;
+    justify-content: center;
+  }
+
+  .values-copy,
+  .values-section.is-spread .values-copy {
+    position: static;
+    width: auto;
+    max-width: 300px;
+    margin: 0 auto;
+    transform: none;
+    opacity: 1;
+    transition: none;
   }
 }
