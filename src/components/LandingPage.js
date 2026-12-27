@@ -5,7 +5,7 @@ import { useTranslation } from '../hooks/useTranslation';
 import LottieAnimation from './landing/LottieAnimation';
 import VideoAnimation from './landing/VideoAnimation';
 import ScrollReveal from './landing/ScrollReveal';
-import ValuesWeLove from './landing/ValuesWeLove';
+import BlogHero from './BlogHero';
 import './landing/ScrollReveal.css';
 import './LandingPage.css';
 
@@ -448,7 +448,11 @@ const LandingPage = () => {
             </div>
           </div>
         </section>
-
+        {/* Blog hero (same as the top of the blog page) */}
+        <BlogHero
+          embedded
+          onCta={() => navigate(currentLanguage === 'ko' ? '/kr/blog#blog-posts' : '/blog#blog-posts', { state: { scrollToList: true } })}
+        />
         {/* Grow Your Brand — Animation 15 */}
         <div className="contact-me-section grow-brand-section">
           <div className="contact-me-content">
