@@ -26,18 +26,6 @@ const LOTTIE_SOURCES = {
   14: '/animations/lottie/animation-14.json',
   15: '/animations/lottie/animation-15.json',
 };
-
-const KITCHEN_PICK_ITEMS = [
-  { src: '/items-images/Stagg EKG Electric Kettle.jpg', alt: 'Stagg EKG Electric Kettle' },
-  { src: '/items-images/Nespresso Vertuo Pop Solo Coconut White.jpg', alt: 'Nespresso Vertuo Pop Solo Coconut White' },
-  { src: '/items-images/Staub Round Cocotte 18cm Black.jpg', alt: 'Staub Round Cocotte 18cm Black' },
-  { src: '/items-images/Zwilling Four Star 6 Set.jpg', alt: 'Zwilling Four Star 6 Set' },
-  { src: '/items-images/Mino Pottery Mino Ware Curio 210 Deep Plate.jpg', alt: 'Mino Pottery Mino Ware Curio 210 Deep Plate' },
-  { src: '/items-images/Kinto Cast Iced Tea Glass.jpg', alt: 'Kinto Cast Iced Tea Glass' },
-  { src: '/items-images/Dusen Dusen Everybody Timer.png', alt: 'Dusen Dusen Everybody Timer' },
-  { src: '/items-images/airrmade ceramic butter mug.jpg', alt: 'Airrmade Ceramic Butter Mug' },
-];
-
 const LandingPage = () => {
   const navigate = useNavigate();
   const { t, currentLanguage } = useTranslation('landing');
