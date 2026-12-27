@@ -147,6 +147,15 @@
   transform: translateY(calc(var(--row-h) * 0.15));
 }
 
+/* step 2: push the two rows apart a little */
+.values-section[data-step='2'] .values-item--jipbap {
+  transform: translateY(calc(var(--row-h) * -0.15));
+}
+
+.values-section[data-step='2'] .values-item--gomaweo {
+  transform: translateY(calc(var(--row-h) * 0.15));
+}
+
 /* Patch: lies in the pile in the middle until its turn */
 .values-badge {
   position: absolute;
