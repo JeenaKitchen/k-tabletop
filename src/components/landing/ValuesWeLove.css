@@ -22,14 +22,16 @@
 
 /* ---------- "Values we love" ----------
    Desktop: the section is tall and its inner stage stays pinned (sticky) while you scroll.
-   Step 0: the three patches lie in a pile in the middle.
-   Steps 1-3 (data-step on the section): one more patch per scroll moves to its row on the left and its text fades in. */
+   data-step 0: the three patches lie in a pile in the middle.
+   data-step 1: only An-Yeong (patch + text); the other two wait below, hidden.
+   data-step 2: title and An-Yeong move away up; Jipbap and Go-Ma-Weo come in (patch + text). */
 .values-section {
   --row-h: clamp(150px, 24vh, 215px);
   --badge-h: var(--row-h);
+  --pile-y: 1.05; /* height of the pile, in rows (smaller = higher up) */
   position: relative;
   z-index: 1;
-  height: calc(100vh - 75px + 150vh); /* pinned stage + the extra scroll needed for the 3 steps */
+  height: calc(100vh - 75px + 110vh); /* pinned stage + the extra scroll needed for the 2 steps */
   min-height: 1100px;
   background: #ffffff;
 }
@@ -59,21 +61,17 @@
   left: 50%;
   width: min(1060px, 94vw);
   height: auto;
-  transform: translate(-50%, 150px);
+  transform: translate(-50%, 120px);
   transition: transform 0.9s cubic-bezier(0.22, 0.8, 0.3, 1);
   user-select: none;
 }
 
 .values-section[data-step='1'] .values-apron {
-  transform: translate(-50%, -20px);
+  transform: translate(-50%, -240px);
 }
 
 .values-section[data-step='2'] .values-apron {
-  transform: translate(-50%, -130px);
-}
-
-.values-section[data-step='3'] .values-apron {
-  transform: translate(-50%, -240px);
+  transform: translate(-50%, -400px);
 }
 
 .values-inner {
@@ -85,6 +83,12 @@
   text-align: center;
   margin-top: 36px;
   margin-bottom: 20px;
+  transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.values-section[data-step='2'] .values-head {
+  opacity: 0;
+  transform: translateY(-40px);
 }
 
 .values-title {
@@ -113,6 +117,16 @@
   position: relative;
   width: min(820px, 100%);
   height: calc(var(--row-h) * 3);
+  transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+/* the rows slide with the steps: An-Yeong sits lower; later the two rows move up to the middle */
+.values-section[data-step='1'] .values-grid {
+  transform: translateY(calc(var(--row-h) * 0.6));
+}
+
+.values-section[data-step='2'] .values-grid {
+  transform: translateY(calc(var(--row-h) * -0.85));
 }
 
 .values-item {
@@ -127,12 +141,11 @@
 .values-badge {
   position: absolute;
   left: 50%;
-  /* the pile always sits in the middle of the rows that are still empty (--k = patches already moved) */
-  top: calc(var(--row-h) * ((var(--k, 0) + 3) / 2 - var(--i)));
+  top: calc(var(--row-h) * (var(--pile-y) - var(--i)));
   height: var(--badge-h);
   transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(var(--s, 1));
   transition: left 0.8s cubic-bezier(0.22, 0.8, 0.3, 1), top 0.8s cubic-bezier(0.22, 0.8, 0.3, 1),
-    transform 0.8s cubic-bezier(0.22, 0.8, 0.3, 1);
+    transform 0.8s cubic-bezier(0.22, 0.8, 0.3, 1), opacity 0.5s ease;
   z-index: var(--z, 1);
 }
 
@@ -143,9 +156,9 @@
   object-fit: contain;
 }
 
-.values-item--anyeong { --r: -8deg; --s: 0.8;  --z: 1; --dx: -17%; }
+.values-item--anyeong { --r: -8deg; --s: 0.8;  --z: 1; --dx: -22%; }
 .values-item--jipbap  { --r: 0deg;  --s: 0.95; --z: 2; --dx: 0%; }
-.values-item--gomaweo { --r: 7deg;  --s: 0.85; --z: 1; --dx: 17%; }
+.values-item--gomaweo { --r: 7deg;  --s: 0.85; --z: 1; --dx: 22%; }
 
 .values-item .values-badge { left: calc(50% + var(--dx, 0%)); }
 
@@ -159,11 +172,31 @@
   transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
-/* Its turn: move to the left, text appears */
+/* Waiting for its turn: hidden, already lowered */
+.values-item.is-wait .values-badge {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, calc(-50% + 140px)) rotate(var(--r, 0deg)) scale(var(--s, 1));
+}
+
+/* Its turn: on its row at the left, text appears */
 .values-item.is-out .values-badge {
   left: 24%;
   top: 50%;
   transform: translate(-50%, -50%) rotate(0deg) scale(1);
+}
+
+/* Already shown: leaves upwards */
+.values-item.is-past .values-badge {
+  left: 24%;
+  top: 50%;
+  opacity: 0;
+  transform: translate(-50%, calc(-50% - 140px));
+}
+
+.values-item.is-past .values-copy {
+  opacity: 0;
+  transform: translateY(calc(-50% - 40px));
 }
 
 .values-item.is-out .values-copy {
