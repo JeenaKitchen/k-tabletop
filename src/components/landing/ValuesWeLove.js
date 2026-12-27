@@ -58,15 +58,16 @@ const VALUES = [
 ];
 
 const NAV_HEIGHT = 75; // height of the fixed top menu
-const SWITCH_AT = 0.25; // share of the pinned scroll after which the patches spread out
+// Share of the pinned scroll after which patch 1, 2 and 3 leave the pile and show their text
+const STEP_AT = [0.1, 0.4, 0.7];
 
 const ValuesWeLove = () => {
   const { currentLanguage } = useTranslation('common');
   const lang = currentLanguage === 'ko' ? 'ko' : 'en';
   const wrapRef = useRef(null);
-  const [spread, setSpread] = useState(false);
+  const [step, setStep] = useState(0); // 0 = all patches in a pile, 1..3 = that many patches shown with their text
 
-  // Step 1: the patches are gathered together. After one more scroll they spread out next to their text.
+  // First the three patches lie in a pile. Each further scroll moves one patch to its row and shows its text.
   useEffect(() => {
     const wrap = wrapRef.current;
     if (!wrap) return undefined;
@@ -77,13 +78,14 @@ const ValuesWeLove = () => {
       const small = window.matchMedia('(max-width: 768px)').matches;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (small || reduce) {
-        setSpread(true);
+        setStep(STEP_AT.length);
         return;
       }
       const rect = wrap.getBoundingClientRect();
       const pinnedRange = rect.height - (window.innerHeight - NAV_HEIGHT);
       const scrolled = NAV_HEIGHT - rect.top;
-      setSpread(scrolled > pinnedRange * SWITCH_AT);
+      const progress = scrolled / pinnedRange;
+      setStep(STEP_AT.filter((at) => progress > at).length);
     };
 
     const onScroll = () => {
@@ -103,11 +105,13 @@ const ValuesWeLove = () => {
   return (
     <section
       ref={wrapRef}
-      className={`values-section${spread ? ' is-spread' : ''}`}
+      className="values-section"
+      data-step={step}
+      style={{ '--k': step }}
       aria-labelledby="values-title"
     >
       <div className="values-sticky">
-        {/* The apron sits behind everything, centered; it slides up when the patches spread out */}
+        {/* The apron sits behind everything, centered; it slides up as the patches leave the pile */}
         <div className="values-apron-clip" aria-hidden="true">
           <img
             className="values-apron"
@@ -128,7 +132,7 @@ const ValuesWeLove = () => {
 
           <ul className="values-grid">
             {VALUES.map((value, index) => (
-              <li key={value.id} className={`values-item values-item--${value.id}`} style={{ '--i': index }}>
+              <li key={value.id} className={`values-item values-item--${value.id}${step > index ? ' is-out' : ''}`} style={{ '--i': index }}>
                 <div className="values-badge">
                   <img
                     src={`${HOME_IMAGES}${value.image}`}
