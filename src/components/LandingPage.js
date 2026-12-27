@@ -326,10 +326,10 @@ const LandingPage = () => {
             </ScrollReveal>
             <ScrollReveal className="hero-keyring-wrap" delay={120}>
               <img
-                src="/home-images/hero-keyring.png"
+                src="/hero-keyring.png"
                 alt="Jeena's Kitchen keyring"
-                width="880"
-                height="1260"
+                width="790"
+                height="1160"
                 decoding="async"
                 onError={(event) => {
                   event.currentTarget.style.visibility = 'hidden';
