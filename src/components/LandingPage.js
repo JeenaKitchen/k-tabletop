@@ -40,7 +40,7 @@ const KITCHEN_PICK_ITEMS = [
 
 const LandingPage = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation('landing');
+  const { t, currentLanguage } = useTranslation('landing');
 
   const blogCarouselImages = [
     { image: '/about-image/reel-photos/reel-photo-1.jpg', url: 'https://www.youtube.com/@Jeena.s.kitchen' },
