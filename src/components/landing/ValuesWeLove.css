@@ -204,7 +204,10 @@
   top: 50%;
   transform: translate(-50%, -50%) rotate(0deg) scale(1);
 }
-
+/* The Go-Ma-Weo patch is narrow, so it is shown larger */
+.values-item--gomaweo.is-out .values-badge {
+  transform: translate(-50%, -50%) rotate(0deg) scale(1.3);
+}
 /* Already shown: leaves upwards */
 .values-item.is-past .values-badge {
   left: 24%;
@@ -305,8 +308,9 @@
     justify-content: center;
   }
 
-  .values-copy,
-  .values-item.is-out .values-copy {
+  .values-item--gomaweo.is-out .values-badge {
+    transform: none;
+  }
     position: static;
     width: auto;
     max-width: 300px;
