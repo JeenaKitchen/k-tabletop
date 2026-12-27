@@ -1,6 +1,5 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../../hooks/useTranslation';
-import ScrollReveal from './ScrollReveal';
 import './ValuesWeLove.css';
 
 // Pictures live in public/home-images/ (file names are case-sensitive).
@@ -23,17 +22,6 @@ const TEXT = {
 // term / sound / note: the sentence is written as  ‘term’ [sound] note
 const VALUES = [
   {
-    id: 'jipbap',
-    image: 'values-jipbap.png',
-    title: { en: 'Jipbap · Home-Cooked Meal', ko: '집밥 · Home-Cooked Meal' },
-    term: { en: 'Jipbab', ko: '집밥' },
-    sound: { en: 'jeep-bahp', ko: 'jeep-bahp' },
-    note: {
-      en: 'is a Korean term for a comfort-focused, home-cooked meal.',
-      ko: '은 편안함에 초점을 둔, 집에서 만든 한 끼를 뜻하는 한국어예요.',
-    },
-  },
-  {
     id: 'anyeong',
     image: 'values-hello.png',
     title: { en: 'An-Yeong · Hello', ko: '안녕 · Hello' },
@@ -43,6 +31,17 @@ const VALUES = [
     note: {
       en: 'is a Korean greeting that means "hi" or "bye," literally rooted in "peace" or "well-being."',
       ko: '은 “안녕하세요”와 “잘 가”를 모두 뜻하는 한국어 인사예요. 글자 그대로 “평화”와 “평안”에서 왔어요.',
+    },
+  },
+  {
+    id: 'jipbap',
+    image: 'values-jipbap.png',
+    title: { en: 'Jipbap · Home-Cooked Meal', ko: '집밥 · Home-Cooked Meal' },
+    term: { en: 'Jipbab', ko: '집밥' },
+    sound: { en: 'jeep-bahp', ko: 'jeep-bahp' },
+    note: {
+      en: 'is a Korean term for a comfort-focused, home-cooked meal.',
+      ko: '은 편안함에 초점을 둔, 집에서 만든 한 끼를 뜻하는 한국어예요.',
     },
   },
   {
@@ -58,56 +57,100 @@ const VALUES = [
   },
 ];
 
+const NAV_HEIGHT = 75; // height of the fixed top menu
+const SWITCH_AT = 0.25; // share of the pinned scroll after which the patches spread out
+
 const ValuesWeLove = () => {
   const { currentLanguage } = useTranslation('common');
   const lang = currentLanguage === 'ko' ? 'ko' : 'en';
+  const wrapRef = useRef(null);
+  const [spread, setSpread] = useState(false);
+
+  // Step 1: the patches are gathered together. After one more scroll they spread out next to their text.
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap) return undefined;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const small = window.matchMedia('(max-width: 768px)').matches;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (small || reduce) {
+        setSpread(true);
+        return;
+      }
+      const rect = wrap.getBoundingClientRect();
+      const pinnedRange = rect.height - (window.innerHeight - NAV_HEIGHT);
+      const scrolled = NAV_HEIGHT - rect.top;
+      setSpread(scrolled > pinnedRange * SWITCH_AT);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
-    <section className="values-section" aria-labelledby="values-title">
-      {/* The apron sits behind the text, on the left, and reaches up into the hero above */}
-      <img
-        className="values-apron"
-        src={`${HOME_IMAGES}values-apron.png`}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-        onError={hideIfMissing}
-      />
+    <section
+      ref={wrapRef}
+      className={`values-section${spread ? ' is-spread' : ''}`}
+      aria-labelledby="values-title"
+    >
+      <div className="values-sticky">
+        {/* The apron sits behind everything, centered; it slides up when the patches spread out */}
+        <div className="values-apron-clip" aria-hidden="true">
+          <img
+            className="values-apron"
+            src={`${HOME_IMAGES}values-apron.png`}
+            alt=""
+            decoding="async"
+            onError={hideIfMissing}
+          />
+        </div>
 
-      <div className="landing-section-inner values-inner">
-        <ScrollReveal className="values-head" delay={0}>
-          <h2 id="values-title" className="values-title">
-            {TEXT.title[lang]}
-          </h2>
-          <p className="values-intro">{TEXT.intro[lang]}</p>
-        </ScrollReveal>
+        <div className="landing-section-inner values-inner">
+          <div className="values-head">
+            <h2 id="values-title" className="values-title">
+              {TEXT.title[lang]}
+            </h2>
+            <p className="values-intro">{TEXT.intro[lang]}</p>
+          </div>
 
-        <ul className="values-grid">
-          {VALUES.map((value, index) => (
-            <li key={value.id} className="values-item">
-              <ScrollReveal delay={index * 100}>
+          <ul className="values-grid">
+            {VALUES.map((value, index) => (
+              <li key={value.id} className={`values-item values-item--${value.id}`} style={{ '--i': index }}>
                 <div className="values-badge">
                   <img
                     src={`${HOME_IMAGES}${value.image}`}
                     alt=""
                     aria-hidden="true"
-                    loading="lazy"
                     decoding="async"
                     onError={hideIfMissing}
                   />
                 </div>
-                <h3 className="values-item-title">{value.title[lang]}</h3>
-                <p className="values-item-text">
-                  <strong>‘{value.term[lang]}’</strong>{' '}
-                  {value.italicSound ? <em>[{value.sound[lang]}]</em> : `[${value.sound[lang]}]`}
-                  {lang === 'ko' ? '' : ' '}
-                  {value.note[lang]}
-                </p>
-              </ScrollReveal>
-            </li>
-          ))}
-        </ul>
+                <div className="values-copy">
+                  <h3 className="values-item-title">{value.title[lang]}</h3>
+                  <p className="values-item-text">
+                    <strong>‘{value.term[lang]}’</strong>{' '}
+                    {value.italicSound ? <em>[{value.sound[lang]}]</em> : `[${value.sound[lang]}]`}
+                    {lang === 'ko' ? '' : ' '}
+                    {value.note[lang]}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
