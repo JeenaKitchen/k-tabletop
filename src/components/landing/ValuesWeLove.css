@@ -310,7 +310,12 @@
 
   .values-item--gomaweo.is-out .values-badge {
     transform: none;
+    .values-item--gomaweo.is-out .values-badge {
+    transform: none;
   }
+
+  .values-copy,
+  .values-item.is-out .values-copy {
     position: static;
     width: auto;
     max-width: 300px;
