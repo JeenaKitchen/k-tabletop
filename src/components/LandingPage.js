@@ -5,6 +5,7 @@ import { useTranslation } from '../hooks/useTranslation';
 import LottieAnimation from './landing/LottieAnimation';
 import VideoAnimation from './landing/VideoAnimation';
 import ScrollReveal from './landing/ScrollReveal';
+import ValuesWeLove from './landing/ValuesWeLove';
 import BlogHero from './BlogHero';
 import './landing/ScrollReveal.css';
 import './LandingPage.css';
