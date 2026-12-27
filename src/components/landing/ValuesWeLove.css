@@ -22,14 +22,14 @@
 
 /* ---------- "Values we love" ----------
    Desktop: the section is tall and its inner stage stays pinned (sticky) while you scroll.
-   Step 1 (is-spread off): the three patches are gathered in the middle.
-   Step 2 (is-spread on):  they move to the left, one per row, and their text fades in. */
+   Step 0: the three patches lie in a pile in the middle.
+   Steps 1-3 (data-step on the section): one more patch per scroll moves to its row on the left and its text fades in. */
 .values-section {
-  --row-h: clamp(130px, 21vh, 190px);
-  --badge-h: clamp(100px, 17vh, 150px);
+  --row-h: clamp(150px, 24vh, 215px);
+  --badge-h: var(--row-h);
   position: relative;
   z-index: 1;
-  height: calc(100vh - 75px + 80vh); /* pinned stage + the extra scroll needed for step 2 */
+  height: calc(100vh - 75px + 150vh); /* pinned stage + the extra scroll needed for the 3 steps */
   min-height: 1100px;
   background: #ffffff;
 }
@@ -64,7 +64,15 @@
   user-select: none;
 }
 
-.values-section.is-spread .values-apron {
+.values-section[data-step='1'] .values-apron {
+  transform: translate(-50%, -20px);
+}
+
+.values-section[data-step='2'] .values-apron {
+  transform: translate(-50%, -130px);
+}
+
+.values-section[data-step='3'] .values-apron {
   transform: translate(-50%, -240px);
 }
 
@@ -103,7 +111,7 @@
   margin: 0 auto;
   padding: 0;
   position: relative;
-  width: min(720px, 100%);
+  width: min(820px, 100%);
   height: calc(var(--row-h) * 3);
 }
 
@@ -115,11 +123,12 @@
   height: var(--row-h);
 }
 
-/* Patch: gathered in the middle first */
+/* Patch: lies in the pile in the middle until its turn */
 .values-badge {
   position: absolute;
   left: 50%;
-  top: calc(50% + (1 - var(--i)) * var(--row-h));
+  /* the pile always sits in the middle of the rows that are still empty (--k = patches already moved) */
+  top: calc(var(--row-h) * ((var(--k, 0) + 3) / 2 - var(--i)));
   height: var(--badge-h);
   transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(var(--s, 1));
   transition: left 0.8s cubic-bezier(0.22, 0.8, 0.3, 1), top 0.8s cubic-bezier(0.22, 0.8, 0.3, 1),
@@ -134,15 +143,15 @@
   object-fit: contain;
 }
 
-.values-item--anyeong { --r: -8deg; --s: 1.1; --z: 1; --dx: -16%; }
-.values-item--jipbap  { --r: 0deg;  --s: 1.3; --z: 2; --dx: 0%; }
-.values-item--gomaweo { --r: 7deg;  --s: 1.1; --z: 1; --dx: 16%; }
+.values-item--anyeong { --r: -8deg; --s: 0.8;  --z: 1; --dx: -17%; }
+.values-item--jipbap  { --r: 0deg;  --s: 0.95; --z: 2; --dx: 0%; }
+.values-item--gomaweo { --r: 7deg;  --s: 0.85; --z: 1; --dx: 17%; }
 
 .values-item .values-badge { left: calc(50% + var(--dx, 0%)); }
 
 .values-copy {
   position: absolute;
-  left: 46%;
+  left: 47%;
   top: 50%;
   width: min(300px, 50%);
   transform: translateY(calc(-50% + 16px));
@@ -150,14 +159,14 @@
   transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
-/* Step 2: spread out to the left, text appears */
-.values-section.is-spread .values-badge {
-  left: 25%;
+/* Its turn: move to the left, text appears */
+.values-item.is-out .values-badge {
+  left: 24%;
   top: 50%;
   transform: translate(-50%, -50%) rotate(0deg) scale(1);
 }
 
-.values-section.is-spread .values-copy {
+.values-item.is-out .values-copy {
   opacity: 1;
   transform: translateY(-50%);
   transition-delay: 0.35s;
@@ -208,9 +217,8 @@
     opacity: 0.35;
   }
 
-  .values-apron,
-  .values-section.is-spread .values-apron {
-    transform: translate(-50%, 0);
+  .values-section .values-apron {
+    transform: translate(-50%, 0) !important;
     transition: none;
   }
 
@@ -235,7 +243,7 @@
 
   .values-badge,
   .values-item .values-badge,
-  .values-section.is-spread .values-badge {
+  .values-item.is-out .values-badge {
     position: static;
     height: 140px;
     margin: 0 auto 24px;
@@ -246,7 +254,7 @@
   }
 
   .values-copy,
-  .values-section.is-spread .values-copy {
+  .values-item.is-out .values-copy {
     position: static;
     width: auto;
     max-width: 300px;
