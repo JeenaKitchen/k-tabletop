@@ -3,6 +3,10 @@ import './ItemsPage.css';
 import { itemsData, categories } from '../data/itemsData';
 import { useTranslation } from '../hooks/useTranslation';
 import ItemsFeaturedCollection from './ItemsFeaturedCollection';
+import ScrollReveal from './landing/ScrollReveal';
+
+// 이미지는 public 폴더에 있어요 (대소문자 정확히!)
+const BASKET_IMAGE = '/item-basket.png';
 
 const ItemsPage = () => {
   const { currentLanguage } = useTranslation();
@@ -11,6 +15,7 @@ const ItemsPage = () => {
   const [isStuck, setIsStuck] = useState(false);
   const [arePillsVisible, setArePillsVisible] = useState(true);
   const filterSectionRef = useRef(null);
+  const itemsGridRef = useRef(null);
   const lastScrollYRef = useRef(0);
 
   const SCROLL_THRESHOLD = 8;
@@ -49,6 +54,15 @@ const ItemsPage = () => {
     };
   }, []);
 
+  const scrollToItems = () => {
+    const grid = itemsGridRef.current;
+    if (!grid) return;
+    const reduceMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    grid.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  };
+
   // Filter items by category
   const filteredItems = items.filter(item => {
     if (selectedCategory === 'all') return true;
@@ -61,6 +75,32 @@ const ItemsPage = () => {
         currentLanguage={currentLanguage}
         variant="preview"
       />
+      {/* What's in Our Basket */}
+      <section className="items-basket-section">
+        <div className="items-basket-inner">
+          <ScrollReveal className="items-basket-media" delay={0}>
+            <img
+              src={BASKET_IMAGE}
+              alt={currentLanguage === 'ko' ? '지나키친의 주방 아이템이 담긴 바구니' : "What's in our basket"}
+              className="items-basket-image"
+            />
+          </ScrollReveal>
+          <ScrollReveal className="items-basket-text" delay={100}>
+            <h2 className="items-basket-title">
+              {currentLanguage === 'ko' ? '우리 바구니 속에는' : "What\u2019s in Our Basket"}
+            </h2>
+            <p className="items-basket-description">
+              {currentLanguage === 'ko'
+                ? '지나키친은 시간과 수고는 줄이고, 나만의 시간은 더 즐길 수 있는 쉽고 효율적인 요리 레시피를 소개해요.'
+                : "Jeena\u2019s Kitchen offers easy and efficient way of cooking recipes to save your time and effort but enjoy your own time"}
+            </p>
+            <button className="items-basket-button" type="button" onClick={scrollToItems}>
+              {currentLanguage === 'ko' ? '추천 아이템' : 'Featured Items'}
+            </button>
+          </ScrollReveal>
+        </div>
+      </section>
+
       {/* Category Filter — sticky, full-width */}
       <div
         ref={filterSectionRef}
@@ -85,22 +125,8 @@ const ItemsPage = () => {
       </div>
 
       <div className="items-page-content">
-        {/* Page Header */}
-        <div className="items-header">
-          <h1 className="items-title">
-            {currentLanguage === 'ko' ? '아이템' : 'Items'}
-          </h1>
-          <p className="items-description">
-            {currentLanguage === 'ko' 
-              ? '지나키친에서 사용하는 주방 필수품과 식기류의 큐레이션된 컬렉션을 탐색해보세요. 조리기구부터 도구까지, 한국 요리와 일반 요리에 필요한 모든 것을 찾아보세요. 일부 아이템은 제휴 링크를 포함할 수 있습니다!'
-              : 'Explore our curated collection of kitchen essentials and tableware. From cookware to utensils, find everything you need for Korean and general cooking. Some items may contain affiliate links!'
-            }
-          </p>
-        </div>
-
-
         {/* Items Grid - 4 columns × dynamic rows */}
-        <div className="items-grid">
+        <div className="items-grid" ref={itemsGridRef}>
           {filteredItems.map((item) => {
             // If item has a link, wrap in <a> tag, otherwise use <div>
             const ItemWrapper = item.link ? 'a' : 'div';
@@ -136,4 +162,3 @@ const ItemsPage = () => {
 };
 
 export default ItemsPage;
-
