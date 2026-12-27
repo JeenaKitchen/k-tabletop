@@ -6,6 +6,7 @@ import LottieAnimation from './landing/LottieAnimation';
 import VideoAnimation from './landing/VideoAnimation';
 import VerticalLottieCarousel from './landing/VerticalLottieCarousel';
 import ScrollReveal from './landing/ScrollReveal';
+import ValuesWeLove from './landing/ValuesWeLove';
 import './landing/ScrollReveal.css';
 import './LandingPage.css';
 
@@ -323,11 +324,16 @@ const LandingPage = () => {
                 </button>
               </div>
             </ScrollReveal>
-            <ScrollReveal className="hero-lottie-wrap" delay={120}>
-              <LottieAnimation
-                src={LOTTIE_SOURCES.hero}
-                className="hero-lottie"
-                preserveAspectRatio="xMidYMid meet"
+            <ScrollReveal className="hero-keyring-wrap" delay={120}>
+              <img
+                src="/home-images/hero-keyring.png"
+                alt="Jeena's Kitchen keyring"
+                width="880"
+                height="1260"
+                decoding="async"
+                onError={(event) => {
+                  event.currentTarget.style.visibility = 'hidden';
+                }}
               />
             </ScrollReveal>
           </div>
