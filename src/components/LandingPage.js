@@ -332,7 +332,7 @@ const LandingPage = () => {
             </ScrollReveal>
           </div>
         </section>
-
+        <ValuesWeLove />
         {/* Jeena's Kitchen Story */}
         <section className="kitchen-story-section">
           <div className="landing-section-inner">
