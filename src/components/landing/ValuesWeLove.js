@@ -14,8 +14,8 @@ const hideIfMissing = (event) => {
 const TEXT = {
   title: { en: 'Values we love', ko: '우리가 사랑하는 가치' },
   intro: {
-    en: '‘Gomaweo’ [go-ma-wo] means ‘Thanks’ in English',
-    ko: '‘고마워’ [go-ma-wo]는 영어로 ‘Thanks’라는 뜻이에요',
+    en: "We love very ordinary and simple things. Hello to someone and share home cooked food and say thank you for having me today",
+    ko: '만나는 사람에게 밝게 인사하고 따뜻한 음식을 나누고 고맙다고 말하는 것들은 아주 단순하고 평범한 것들이지요',
   },
 };
 
