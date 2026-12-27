@@ -14,7 +14,7 @@ const hideIfMissing = (event) => {
 const TEXT = {
   title: { en: 'Values we love', ko: '우리가 사랑하는 가치' },
   intro: {
-    en: "We love very ordinary and simple things. Hello to someone and share home cooked food and say thank you for having me today",
+    en: "We love the simplest, most ordinary things—saying hello, sharing home-cooked food, and thanking our hosts for having us today.",
     ko: '만나는 사람에게 밝게 인사하고 따뜻한 음식을 나누고 고맙다고 말하는 것들은 아주 단순하고 평범한 것들이지요',
   },
 };
