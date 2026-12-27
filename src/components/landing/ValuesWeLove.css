@@ -1,0 +1,160 @@
+/* ---------- Home hero: keyring picture (replaces the animation on the right) ---------- */
+.hero-keyring-wrap {
+  flex: 0 0 auto;
+  width: min(410px, 30vw);
+  aspect-ratio: 7 / 10;
+}
+
+.hero-keyring-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The hero sits above the apron (which reaches up into it), so the buttons stay clickable and readable.
+   Its white background comes from .landing-page behind it. */
+.landing-page .hero-section {
+  position: relative;
+  z-index: 2;
+  background-color: transparent;
+}
+
+/* ---------- "Values we love" ---------- */
+.values-section {
+  position: relative;
+  z-index: 1; /* above the hero, so the apron can overlap it */
+  padding: 40px 0 96px;
+  background: linear-gradient(180deg, #ffffff 0%, #faf9f7 100%);
+}
+
+/* The apron: stuck to the bottom-left corner, its top reaches up into the hero.
+   The lower part fades out into the background. */
+.values-apron {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(880px, 60vw);
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+}
+
+.values-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.values-head {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.values-title {
+  margin: 0 0 20px;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #000;
+}
+
+.values-intro {
+  margin: 0 auto;
+  max-width: 320px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.values-grid {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.values-item {
+  text-align: center;
+}
+
+.values-badge {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.values-badge img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.values-item-title {
+  margin: 0 0 16px;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #000;
+}
+
+.values-item-text {
+  margin: 0 auto;
+  max-width: 270px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.72);
+}
+
+.values-item-text strong {
+  color: #000;
+}
+
+@media (max-width: 1024px) {
+  .values-badge {
+    height: 140px;
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-keyring-wrap {
+    width: min(240px, 60vw);
+    align-self: center;
+  }
+
+  .values-section {
+    padding: 24px 0 72px;
+  }
+
+  /* On a phone the apron is only a soft background behind the text */
+  .values-apron {
+    width: 100vw;
+    opacity: 0.4;
+  }
+
+  .values-head {
+    margin-bottom: 48px;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .values-badge {
+    height: 150px;
+  }
+}
