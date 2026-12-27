@@ -4,7 +4,6 @@ import { Helmet } from 'react-helmet-async';
 import { useTranslation } from '../hooks/useTranslation';
 import LottieAnimation from './landing/LottieAnimation';
 import VideoAnimation from './landing/VideoAnimation';
-import VerticalLottieCarousel from './landing/VerticalLottieCarousel';
 import ScrollReveal from './landing/ScrollReveal';
 import ValuesWeLove from './landing/ValuesWeLove';
 import './landing/ScrollReveal.css';
@@ -408,33 +407,6 @@ const LandingPage = () => {
             </div>
           </div>
         </section>
-
-        {/* Things We Love — Animations 7–14 */}
-        <section className="things-we-love-section">
-          <div className="landing-section-inner">
-            <div className="things-we-love-grid">
-              <ScrollReveal className="things-we-love-left" delay={0}>
-                <h3 className="things-we-love-title">{t('thingsWeLove.title')}</h3>
-                <p className="things-we-love-description">{t('thingsWeLove.description')}</p>
-                <button className="cta-button" type="button" onClick={() => navigate('/about')}>
-                  <span>{t('thingsWeLove.ctaButton')}</span>
-                  <div className="button-shine" />
-                </button>
-              </ScrollReveal>
-              <ScrollReveal className="things-we-love-right" delay={100}>
-                <VerticalLottieCarousel
-                  sources={[
-                    LOTTIE_SOURCES[11],
-                    LOTTIE_SOURCES[12],
-                    LOTTIE_SOURCES[13],
-                    LOTTIE_SOURCES[14],
-                  ]}
-                />
-              </ScrollReveal>
-            </div>
-          </div>
-        </section>
-
         {/* Kitchen Pick — unchanged */}
         <div className="kitchen-items-section">
           <div className="landing-section-inner">
