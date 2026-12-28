@@ -11,7 +11,7 @@
   --posts-columns: 4;
   /* Container around the country filter */
   --filter-box-bg: #f9f5ed; /* the container */
-  --filter-pill-bg: #ffffff; /* the white tab behind the selected country */
+  --filter-pill-bg: #1b3a27; /* the tab behind the selected country */
   --filter-box-pad: 3px; /* space between the container edge and the texts: top, bottom, left, right */
   --filter-box-radius: 12px;
   --filter-btn-pad-x: 14px; /* sideways space inside each country button */
@@ -72,13 +72,12 @@
   transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* Selected country: a white tab with a soft shadow (it stays while one of its cities is chosen) */
 .blog-posts__filter-row--countries .blog-posts__filter.is-active,
 .blog-posts__filter-row--countries .blog-posts__filter.is-parent {
   background: var(--filter-pill-bg);
-  box-shadow: 0 1px 2px rgba(60, 40, 10, 0.14), 0 2px 6px rgba(60, 40, 10, 0.06);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(27, 58, 39, 0.25), 0 2px 6px rgba(27, 58, 39, 0.12);
 }
-
 .blog-posts__filter-row--countries .blog-posts__filter:focus-visible {
   border-radius: calc(var(--filter-box-radius) - var(--filter-box-pad));
 }
