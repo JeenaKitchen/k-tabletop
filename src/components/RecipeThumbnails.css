@@ -44,3 +44,49 @@
 .recipe-thumbs .blog-post-card__title {
   font-weight: 500;
 }
+
+/* ---------- Filter: sliding glass pill (like the iOS / Apple News tab bar) ---------- */
+.recipe-thumbs .recipe-thumbs__filters {
+  position: relative;
+}
+
+/* The pill moves behind the selected text. It slides, stretches a little and settles with a soft bounce. */
+.recipe-thumbs__pill {
+  position: absolute;
+  top: var(--filter-box-pad);
+  bottom: var(--filter-box-pad);
+  left: 0;
+  width: 0;
+  opacity: 0;
+  border-radius: calc(var(--filter-box-radius) - var(--filter-box-pad));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.72));
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 1px 2px rgba(60, 40, 10, 0.14),
+    0 4px 12px rgba(60, 40, 10, 0.1);
+  pointer-events: none;
+  transition:
+    transform 0.5s cubic-bezier(0.32, 1.25, 0.5, 1),
+    width 0.5s cubic-bezier(0.32, 1.25, 0.5, 1),
+    opacity 0.2s ease;
+}
+
+/* The pill is the selection now, so the buttons themselves have no white tab */
+.recipe-thumbs .blog-posts__filter-row--countries .blog-posts__filter.is-active {
+  background: none;
+  box-shadow: none;
+}
+
+.recipe-thumbs .blog-posts__filter-row--countries .blog-posts__filter {
+  position: relative;
+  z-index: 1; /* above the pill */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe-thumbs__pill {
+    transition: opacity 0.2s ease;
+  }
+}
