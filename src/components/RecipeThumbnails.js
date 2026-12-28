@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
+import RecipeSearch from './RecipeSearch';
 import { RECIPE_FILTERS, RECIPE_THUMB_FOLDER, recipeThumbnails } from '../data/recipeThumbnails';
 import './BlogPostList.css'; // the Recipes grid uses the same look as the blog list (class names blog-posts__*, blog-post-card__*)
 
@@ -70,9 +71,12 @@ const RecipeThumbnails = ({ themes, onOpenDish }) => {
   return (
     <section className="blog-posts recipe-thumbs" id="recipes" aria-labelledby="recipe-thumbs-title">
       <div className="blog-posts__inner">
-        <h2 id="recipe-thumbs-title" className="blog-posts__title">
-          {TEXT.title[lang]}
-        </h2>
+        <div className="recipe-thumbs__head">
+          <h2 id="recipe-thumbs-title" className="blog-posts__title">
+            {TEXT.title[lang]}
+          </h2>
+          <RecipeSearch />
+        </div>
 
         <div className="blog-posts__filters">
           <div
