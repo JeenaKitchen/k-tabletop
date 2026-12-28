@@ -15,6 +15,8 @@ import RecipeModal from './RecipeModal';
 import AudioManager from './AudioManager';
 import TopControls from './TopControls';
 import AboutJeenaModal from './AboutJeenaModal';
+import RecipeThumbnails from './RecipeThumbnails';
+import './RecipeThumbnails.css';
 import themeService from '../services/themeService';
 
 const PARTNERSHIP_LOTTIE_SRC = '/animations/lottie/animation-15.json';
@@ -219,7 +221,11 @@ const KTabletopPage = () => {
     const newUrl = `/k-tabletop/${themeName}/${dishName}`;
     window.history.pushState({}, '', newUrl);
   };
-
+  // A thumbnail under the theme picture was clicked: open that recipe
+  const handleThumbnailClick = (dish) => {
+    setSelectedDish(dish);
+    setIsModalOpen(true);
+  };
   const closeModal = () => {
     setIsModalOpen(false);
     setSelectedDish(null);
@@ -376,7 +382,8 @@ const KTabletopPage = () => {
             volume={volume}
           />
         </div>
-
+        {/* Recipe thumbnails + filter */}
+        <RecipeThumbnails themes={themes} onOpenDish={handleThumbnailClick} />
         <div
           ref={partnershipRef}
           className="contact-me-section grow-brand-section k-tabletop-partnership"
