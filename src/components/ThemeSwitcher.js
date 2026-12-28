@@ -12,8 +12,17 @@ const ThemeSwitcher = ({ onThemeChange, currentIndex, totalThemes }) => {
         ‹
       </button>
       
-      <div className="theme-indicator">
-        {currentIndex + 1} / {totalThemes}
+      <div
+        className="theme-indicator"
+        role="img"
+        aria-label={`Theme ${currentIndex + 1} of ${totalThemes}`}
+      >
+        {Array.from({ length: totalThemes }, (_, index) => (
+          <span
+            key={index}
+            className={`theme-dot${index === currentIndex ? ' is-active' : ''}`}
+          />
+        ))}
       </div>
       
       <button 
@@ -27,4 +36,4 @@ const ThemeSwitcher = ({ onThemeChange, currentIndex, totalThemes }) => {
   );
 };
 
-export default ThemeSwitcher; 
+export default ThemeSwitcher;
