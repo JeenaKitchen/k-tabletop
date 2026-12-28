@@ -1,25 +1,33 @@
 .theme-switcher {
   position: fixed;
-  bottom: 180px;
+  bottom: 160px; /* sits just above the dish dock */
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   z-index: 10;
 }
 
 .theme-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: rgba(255, 255, 255, 0.1);
-  border: 2px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: white;
-  font-size: 2rem;
-  width: 60px;
-  height: 60px;
+  font-size: 1.25rem;
+  line-height: 1;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 0 2px; /* the arrow character sits a little low, this centres it */
   border-radius: 50%;
   cursor: pointer;
   transition: all 0.3s ease;
   backdrop-filter: blur(10px);
+  flex-shrink: 0;
 }
 
 .theme-arrow:hover {
@@ -36,34 +44,37 @@
   right: 30px;
 }
 
+/* One dot for each theme, the selected one is white and a little longer */
 .theme-indicator {
-  color: white;
-  font-size: 1rem;
-  font-weight: semibold;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
-  background: rgba(0, 0, 0, 0.5);
-  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.35);
   border-radius: 20px;
   backdrop-filter: blur(10px);
-  white-space: nowrap;
+}
+
+.theme-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.theme-dot.is-active {
+  width: 20px;
+  background: #ffffff;
 }
 
 @media (max-width: 768px) {
   .theme-switcher {
-    bottom: 116px;
+    bottom: 96px;
   }
-  
-  .theme-arrow {
-    width: 50px;
-    height: 50px;
-    min-width: 50px;
-    min-height: 50px;
-    font-size: 1.5rem;
-    flex-shrink: 0;
-  }
-  
+
   .theme-arrow-left,
   .theme-arrow-right {
     position: static;
   }
-} 
+}
