@@ -171,6 +171,16 @@ a.items-featured-ingredient:hover .items-featured-ingredient-name {
 .items-featured-media {
   min-width: 0;
   width: 100%;
+  box-sizing: border-box;
+  padding: 56px; /* space around the picture: more = smaller picture */
+  background: #f7f3ec; /* the frame around the picture */
+  border-radius: 20px;
+}
+
+@media (max-width: 768px) {
+  .items-featured-media {
+    padding: 24px;
+  }
 }
 
 .items-featured-hero-image {
