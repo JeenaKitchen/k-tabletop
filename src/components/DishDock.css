@@ -20,7 +20,7 @@
   backdrop-filter: blur(10px);
   border: 2px solid rgba(255, 255, 255, 0.2);
   border-radius: 20px;
-  padding: 15px 25px;
+  padding: 5px 8px;
   max-width: 90vw;
   overflow-x: auto;
   overflow-y: hidden;
@@ -111,7 +111,7 @@
 @media (max-width: 768px) {
   .dock-container {
     gap: 10px;
-    padding: 10px 15px 10px 15px; /* Top padding for mobile tooltips */
+    padding: 5px 8px
     max-width: 359px; /* Show 4.5 items: (70px × 4.5) + (10px × 4) + (15px × 2) */
     /* Enhanced mobile touch scrolling */
     touch-action: pan-x;
