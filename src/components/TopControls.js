@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import './TopControls.css';
 import { themeConfig } from '../data/themeConfig';
 import { useTranslation } from '../hooks/useTranslation';
@@ -12,6 +12,27 @@ const TopControls = ({
   isHidden = false,
 }) => {
   const { t, currentLanguage } = useTranslation('common');
+  const accordionRef = useRef(null);
+
+  // The theme text is a popup: close it with a click outside or the Esc key
+  useEffect(() => {
+    if (!isAccordionOpen) return undefined;
+    const onDown = (event) => {
+      if (accordionRef.current && !accordionRef.current.contains(event.target)) {
+        onAccordionToggle();
+      }
+    };
+    const onKey = (event) => {
+      if (event.key === 'Escape') onAccordionToggle();
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [isAccordionOpen, onAccordionToggle]);
+
   const getThemeDescription = (themeName) => {
     const theme = themeConfig.find(t => t.name === themeName);
     
@@ -33,31 +54,20 @@ const TopControls = ({
   return (
     <div className={`top-controls ${isHidden ? 'top-controls--hidden' : ''}`}>
       <div className="top-controls-group">
-        <div className="theme-accordion">
+        <div className="theme-accordion" ref={accordionRef}>
           <button 
             className="theme-accordion-button"
             onClick={onAccordionToggle}
             aria-label={`${isAccordionOpen ? t('accessibility.collapse') : t('accessibility.expand')} ${t('accessibility.themeInfo')}`}
+            aria-expanded={isAccordionOpen}
           >
             <div className="theme-title-section">
+              <img src="/icons/jeena-logo.svg" alt="" className="theme-title-logo" />
               <h2 className="theme-title">{getThemeDisplayName(currentTheme.name)}</h2>
-              <svg 
-                className={`caret-icon ${isAccordionOpen ? 'open' : ''}`}
-                width="20" 
-                height="20" 
-                viewBox="0 0 24 24" 
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="m6 9 6 6 6-6"/>
-              </svg>
             </div>
           </button>
           
-          <div className={`theme-description ${isAccordionOpen ? 'open' : ''}`}>
+          <div className={`theme-description ${isAccordionOpen ? 'open' : ''}`} role="dialog" aria-hidden={!isAccordionOpen}>
             <p>{getThemeDescription(currentTheme.name)}</p>
           </div>
         </div>
