@@ -1,0 +1,41 @@
+/* The Recipes grid uses the blog list styles (BlogPostList.css). Only the differences are here. */
+
+/* The cards are buttons: no button look, same hover as the blog cards */
+.recipe-thumbs .recipe-thumbs__button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.recipe-thumbs .recipe-thumbs__button:hover .blog-post-card__thumb img {
+  transform: scale(1.04);
+}
+
+/* Recipe not ready yet: shown, but not clickable */
+.recipe-thumbs .recipe-thumbs__soon {
+  cursor: default;
+}
+
+/* The Recipes grid sits right under the theme picture of the page.
+   It covers the floating controls (search, theme picker, dish dock: z-index up to 1000),
+   but stays under the navigation bar (1002) and the recipe popup. */
+.recipe-thumbs {
+  position: relative;
+  z-index: 1001;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe-thumbs .recipe-thumbs__button:hover .blog-post-card__thumb img {
+    transform: none;
+  }
+}
+
+/* The popups must stay above the Recipes grid */
+.recipe-modal-overlay.recipe-modal-overlay,
+.about-jeena-modal-overlay.about-jeena-modal-overlay {
+  z-index: 1003;
+}
