@@ -126,7 +126,7 @@
   height: var(--search-size);
   border-radius: calc(var(--search-size) / 2);
   background: transparent; /* no fill when it is closed */
-  box-shadow: inset 0 0 0 1.5px #1b3a27; /* outline */
+    box-shadow: none; /* closed: only the icon, no circle */
   overflow: hidden;
   transition: box-shadow 0.25s ease, background-color 0.25s ease;
 }
