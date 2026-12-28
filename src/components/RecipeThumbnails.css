@@ -184,8 +184,8 @@
 
 /* The results list: green glass, right under the bar */
 .recipe-search .search-dropdown {
-  left: auto;
-  right: 0;
+  left: 0;
+  right: auto;
   width: 340px;
   max-width: calc(100vw - 24px);
 }
