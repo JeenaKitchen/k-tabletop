@@ -39,3 +39,8 @@
 .about-jeena-modal-overlay.about-jeena-modal-overlay {
   z-index: 1003;
 }
+
+/* Recipe names under the thumbnails: a little lighter than the blog titles (700 -> 500) */
+.recipe-thumbs .blog-post-card__title {
+  font-weight: 500;
+}
