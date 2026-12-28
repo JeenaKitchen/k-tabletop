@@ -612,3 +612,145 @@
     width: min(340px, calc(100vw - 100px));
   }
 }
+
+/* ---------- Theme title: white pill in the middle, the text opens as a popup ---------- */
+.top-controls {
+  justify-content: center;
+}
+
+.top-controls .theme-accordion {
+  position: relative;
+  width: auto;
+  min-height: 48px;
+  overflow: visible; /* the popup hangs below the pill */
+  background: #ffffff;
+  border: 0;
+  border-radius: 24px;
+  backdrop-filter: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.top-controls .theme-accordion:hover {
+  background: #ffffff;
+}
+
+.top-controls .theme-accordion-button {
+  justify-content: center;
+  width: auto;
+  padding: 8px 22px 8px 8px;
+  border-radius: 24px;
+  color: #111111;
+}
+
+.top-controls .theme-accordion-button:hover {
+  background: #f4f1ea;
+  transform: none;
+}
+
+.top-controls .theme-title-section {
+  width: auto;
+  gap: 10px;
+  justify-content: center;
+}
+
+.top-controls .theme-title-logo {
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+}
+
+.top-controls .theme-title {
+  flex: none;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  color: #111111;
+  text-shadow: none;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* The popup with the theme text */
+.top-controls .theme-description {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  width: min(340px, calc(100vw - 32px));
+  max-height: none;
+  padding: 16px 20px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -6px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.top-controls .theme-description.open {
+  max-height: none;
+  padding: 16px 20px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.top-controls .theme-description p {
+  color: #111111;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-shadow: none;
+  opacity: 1;
+}
+
+/* Sound: white round button, green icon */
+.top-controls .sound-toggle {
+  background: #ffffff;
+  border: 0;
+  backdrop-filter: none;
+  color: #1b3a27;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.top-controls .sound-toggle:hover {
+  background: #f4f1ea;
+}
+
+.top-controls .sound-toggle.muted {
+  color: rgba(27, 58, 39, 0.55);
+}
+
+.top-controls .sound-toggle:focus-visible {
+  outline-color: #1b3a27;
+}
+
+@media (max-width: 600px) {
+  .top-controls {
+    justify-content: center;
+  }
+
+  .top-controls .theme-accordion {
+    width: auto;
+    max-width: calc(100vw - 90px);
+  }
+
+  .top-controls .theme-title {
+    white-space: normal;
+  }
+
+  /* On a phone the popup starts at the left edge of the pill and never leaves the screen */
+  .top-controls .theme-description,
+  .top-controls .theme-description.open {
+    left: 0;
+    transform: none;
+    width: calc(100vw - 32px);
+  }
+
+  .top-controls .theme-description {
+    transform: translateY(-6px);
+  }
+}
