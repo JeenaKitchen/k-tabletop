@@ -1,6 +1,6 @@
 .theme-switcher {
   position: fixed;
-  bottom: 160px; /* sits just above the dish dock */
+  bottom: 140px; /* sits just above the dish dock */
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -44,33 +44,28 @@
   right: 30px;
 }
 
-/* One dot for each theme, the selected one is white and a little longer */
+/* One dot for each theme, the selected one is white (same size, no background) */
 .theme-indicator {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
-  background: rgba(0, 0, 0, 0.35);
-  border-radius: 20px;
-  backdrop-filter: blur(10px);
 }
 
 .theme-dot {
   width: 8px;
   height: 8px;
-  border-radius: 4px;
+  border-radius: 50%;
   background: rgba(255, 255, 255, 0.45);
-  transition: width 0.3s ease, background-color 0.3s ease;
+  transition: background-color 0.3s ease;
 }
 
 .theme-dot.is-active {
-  width: 20px;
   background: #ffffff;
 }
 
 @media (max-width: 768px) {
   .theme-switcher {
-    bottom: 96px;
+    bottom: 108px;
   }
 
   .theme-arrow-left,
