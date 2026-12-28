@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { RECIPE_FILTERS, RECIPE_THUMB_FOLDER, recipeThumbnails } from '../data/recipeThumbnails';
 import './BlogPostList.css'; // the Recipes grid uses the same look as the blog list (class names blog-posts__*, blog-post-card__*)
@@ -22,8 +22,9 @@ const findDish = (themes, dishName) => {
   return null;
 };
 
-const FilterButton = ({ active, onClick, children }) => (
+const FilterButton = React.forwardRef(({ active, onClick, children }, ref) => (
   <button
+    ref={ref}
     type="button"
     className={`blog-posts__filter${active ? ' is-active' : ''}`}
     data-label={children}
@@ -32,7 +33,7 @@ const FilterButton = ({ active, onClick, children }) => (
   >
     {children}
   </button>
-);
+));
 
 // themes:     the themes loaded by the Recipes page (to find the recipe of each thumbnail)
 // onOpenDish: called with the dish when a thumbnail is clicked (opens the recipe)
@@ -40,6 +41,23 @@ const RecipeThumbnails = ({ themes, onOpenDish }) => {
   const { currentLanguage } = useTranslation('common');
   const lang = currentLanguage === 'ko' ? 'ko' : 'en';
   const [category, setCategory] = useState(null); // null = All
+
+  // Sliding "glass" pill behind the selected filter
+  const rowRef = useRef(null);
+  const buttonRefs = useRef({});
+  const [pill, setPill] = useState(null); // { x, w }
+  const activeKey = category || 'all';
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const button = buttonRefs.current[activeKey];
+      if (button) setPill({ x: button.offsetLeft, w: button.offsetWidth });
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [activeKey, lang]);
 
   const cards = useMemo(
     () =>
@@ -57,12 +75,27 @@ const RecipeThumbnails = ({ themes, onOpenDish }) => {
         </h2>
 
         <div className="blog-posts__filters">
-          <div className="blog-posts__filter-row blog-posts__filter-row--countries" role="group" aria-label={TEXT.filters[lang]}>
-            <FilterButton active={!category} onClick={() => setCategory(null)}>
+          <div
+            ref={rowRef}
+            className="blog-posts__filter-row blog-posts__filter-row--countries recipe-thumbs__filters"
+            role="group"
+            aria-label={TEXT.filters[lang]}
+          >
+            <span
+              className="recipe-thumbs__pill"
+              aria-hidden="true"
+              style={pill ? { width: pill.w, transform: `translateX(${pill.x}px)`, opacity: 1 } : undefined}
+            />
+            <FilterButton ref={(el) => { buttonRefs.current.all = el; }} active={!category} onClick={() => setCategory(null)}>
               {TEXT.all[lang]}
             </FilterButton>
             {RECIPE_FILTERS.map((item) => (
-              <FilterButton key={item.id} active={category === item.id} onClick={() => setCategory(item.id)}>
+              <FilterButton
+                key={item.id}
+                ref={(el) => { buttonRefs.current[item.id] = el; }}
+                active={category === item.id}
+                onClick={() => setCategory(item.id)}
+              >
                 {item.name[lang]}
               </FilterButton>
             ))}
