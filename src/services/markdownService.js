@@ -220,6 +220,7 @@ class MarkdownService {
         'bibimbap.md',
         'bulgogi.md',
         'japchae.md',
+        'jeyuk-bokkem.md',
         'korean-fried-chicken.md',
         'tteokbokki.md'
       ],
