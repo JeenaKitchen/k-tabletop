@@ -97,11 +97,21 @@
   .blog-hero-inner {
     position: static;
     width: auto;
-    padding: calc(var(--blog-nav-height) + 16px) var(--blog-edge) 14px;
+    /* top: below the nav bar + 32px | left/right: 24px | bottom: 28px */
+    padding: calc(var(--blog-nav-height) + 32px) 24px 28px;
   }
 
   .blog-page-title-image {
     width: min(35%, 140px);
+  }
+
+  /* more space between the title picture, the text and the button */
+  .blog-page-title {
+    margin-bottom: 20px;
+  }
+
+  .blog-page-description__text {
+    margin-bottom: 24px;
   }
 
   /* Soft edge where the picture meets the text area */
