@@ -24,14 +24,15 @@
    Desktop: the section is tall and its inner stage stays pinned (sticky) while you scroll.
    data-step 0: the three patches lie in a pile in the middle.
    data-step 1: only An-Yeong (patch + text); the other two wait below, hidden.
-   data-step 2: title and An-Yeong move away up; Jipbap and Go-Ma-Weo come in (patch + text). */
+   data-step 2: title and An-Yeong move away up; only Jipbap comes in (patch + text).
+   data-step 3: Jipbap moves away up; only Go-Ma-Weo comes in (patch + text). */
 .values-section {
   --row-h: clamp(150px, 24vh, 215px);
   --badge-h: var(--row-h);
   --pile-y: 1.05; /* height of the pile, in rows (smaller = higher up) */
   position: relative;
   z-index: 1;
-  height: calc(100vh - 75px + 110vh); /* pinned stage + the extra scroll needed for the 2 steps */
+  height: calc(100vh - 75px + 165vh); /* pinned stage + the extra scroll needed for the 3 steps */
   min-height: 1100px;
   background: #ffffff;
 }
@@ -71,6 +72,10 @@
 }
 
 .values-section[data-step='2'] .values-apron {
+  transform: translate(-50%, -320px);
+}
+
+.values-section[data-step='3'] .values-apron {
   transform: translate(-50%, -400px);
 }
 
@@ -86,7 +91,8 @@
   transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
-.values-section[data-step='2'] .values-head {
+.values-section[data-step='2'] .values-head,
+.values-section[data-step='3'] .values-head {
   opacity: 0;
   transform: translateY(-40px);
 }
@@ -120,13 +126,17 @@
   transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
-/* the rows slide with the steps: An-Yeong sits lower; later the two rows move up to the middle */
+/* the rows slide with the steps: An-Yeong sits lower; later the rows move up to the middle */
 .values-section[data-step='1'] .values-grid {
   transform: translateY(calc(var(--row-h) * 0.6));
 }
 
 .values-section[data-step='2'] .values-grid {
-  transform: translateY(calc(var(--row-h) * -0.85));
+  transform: translateY(calc(var(--row-h) * -0.4)); /* Jipbap alone, in the middle */
+}
+
+.values-section[data-step='3'] .values-grid {
+  transform: translateY(calc(var(--row-h) * -1.4)); /* Go-Ma-Weo alone, in the middle */
 }
 
 .values-item {
@@ -136,24 +146,6 @@
   top: calc(var(--row-h) * var(--i));
   height: var(--row-h);
   transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.3, 1);
-}
-
-/* step 2: push the two rows apart a little */
-.values-section[data-step='2'] .values-item--jipbap {
-  transform: translateY(calc(var(--row-h) * -0.15));
-}
-
-.values-section[data-step='2'] .values-item--gomaweo {
-  transform: translateY(calc(var(--row-h) * 0.15));
-}
-
-/* step 2: push the two rows apart a little */
-.values-section[data-step='2'] .values-item--jipbap {
-  transform: translateY(calc(var(--row-h) * -0.15));
-}
-
-.values-section[data-step='2'] .values-item--gomaweo {
-  transform: translateY(calc(var(--row-h) * 0.15));
 }
 
 /* Patch: lies in the pile in the middle until its turn */
