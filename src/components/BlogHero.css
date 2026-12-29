@@ -22,3 +22,10 @@
     padding: 32px var(--blog-edge) 14px;
   }
 }
+
+/* Home page: the heading is plain text (h2, 32px) instead of the "Blog" picture */
+.blog-hero--embedded .blog-page-title {
+  font-size: 32px;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
