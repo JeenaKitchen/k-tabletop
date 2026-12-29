@@ -344,6 +344,7 @@ const KTabletopPage = () => {
         <div className="k-tabletop-stage">
           <ThemeBackground 
             background={currentTheme?.background || ''} 
+            mobileBackground={currentTheme?.mobileBackground || ''}
             video={currentTheme?.video || ''} 
             isTransitioning={isThemeTransitioning}
             transitionDirection={transitionDirection}
