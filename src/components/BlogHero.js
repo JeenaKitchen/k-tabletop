@@ -34,7 +34,18 @@ const BlogHero = ({ onCta, embedded = false }) => {
       <div className="blog-hero-inner">
         <header className="blog-page-header">
           {embedded ? (
-                        <h2 className="blog-page-title">{t('navigation.blog')}</h2>
+            <h2 className="blog-page-title">
+              {titleImageFailed ? (
+                t('navigation.blog')
+              ) : (
+                <img
+                  className="blog-page-title-image"
+                  src={TITLE_IMAGE}
+                  alt="Blog"
+                  onError={() => setTitleImageFailed(true)}
+                />
+              )}
+            </h2>
           ) : (
             <h1 className="blog-page-title">
               {titleImageFailed ? (
