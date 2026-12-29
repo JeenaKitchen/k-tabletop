@@ -3,6 +3,7 @@ import './ThemeBackground.css';
 
 const ThemeBackground = ({
   background,
+  mobileBackground,
   video,
   isTransitioning,
   transitionDirection,
@@ -112,7 +113,11 @@ const ThemeBackground = ({
       ) : background ? (
         <div 
           className="theme-background-image loaded"
-          style={{ backgroundImage: `url(${background})` }}
+          style={{
+            '--theme-bg-desktop': `url(${background})`,
+            // phone picture (screens up to 768px wide); if there is none, the desktop picture is used
+            '--theme-bg-mobile': `url(${mobileBackground || background})`,
+          }}
         />
       ) : null}
       
