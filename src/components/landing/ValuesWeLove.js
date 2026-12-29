@@ -58,19 +58,24 @@ const VALUES = [
 ];
 
 const NAV_HEIGHT = 75; // height of the fixed top menu
-// Share of the pinned scroll after which step 1 and step 2 start
+// Share of the pinned scroll after which step 1, 2 and 3 start
 //   step 0: the three patches lie in a pile
 //   step 1: only An-Yeong (patch + text)
-//   step 2: Jipbap and Go-Ma-Weo (patch + text)
-const STEP_AT = [0.15, 0.5];
-const ALL_SHOWN = 3; // phone / reduced motion: everything is shown, one under the other
+//   step 2: only Jipbap (patch + text)
+//   step 3: only Go-Ma-Weo (patch + text)
+const STEP_AT = [0.12, 0.38, 0.64];
+const ALL_SHOWN = STEP_AT.length + 1; // phone / reduced motion: everything is shown, one under the other
 
 // What each patch is doing in each step: pile | wait | out | past
 const stateOf = (index, step) => {
   if (step === ALL_SHOWN) return 'out';
   if (step === 0) return 'pile';
   if (step === 1) return index === 0 ? 'out' : 'wait';
-  return index === 0 ? 'past' : 'out';
+  if (step === 2) {
+    if (index === 0) return 'past';
+    return index === 1 ? 'out' : 'wait';
+  }
+  return index === 2 ? 'out' : 'past';
 };
 
 const ValuesWeLove = () => {
