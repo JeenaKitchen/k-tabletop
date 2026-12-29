@@ -1,6 +1,9 @@
-import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import RecipeSearch from './RecipeSearch';
+import markdownService from '../services/markdownService';
+import { themeConfig } from '../data/themeConfig';
+import { themes as staticThemes } from '../data/themes';
 import { RECIPE_FILTERS, RECIPE_THUMB_FOLDER, recipeThumbnails } from '../data/recipeThumbnails';
 import './BlogPostList.css'; // the Recipes grid uses the same look as the blog list (class names blog-posts__*, blog-post-card__*)
 
@@ -13,14 +16,15 @@ const TEXT = {
 
 const normalize = (value) => String(value || '').trim().toLowerCase();
 
-// Finds the dish (with its recipe) behind a thumbnail in the themes that are loaded on the Recipes page
-const findDish = (themes, dishName) => {
+// Finds the dish (with its recipe) behind a thumbnail.
+// Looks first in the themes shown on the Recipes page, then in every other recipe (hidden themes, recipe files).
+const findDish = (themes, extraDishes, dishName) => {
   const wanted = normalize(dishName);
   for (const theme of themes || []) {
     const dish = (theme.dishes || []).find((item) => normalize(item.name) === wanted);
     if (dish) return dish;
   }
-  return null;
+  return (extraDishes || []).find((item) => normalize(item.name) === wanted) || null;
 };
 
 const FilterButton = React.forwardRef(({ active, onClick, children }, ref) => (
@@ -43,6 +47,21 @@ const RecipeThumbnails = ({ themes, onOpenDish }) => {
   const lang = currentLanguage === 'ko' ? 'ko' : 'en';
   const [category, setCategory] = useState(null); // null = All
 
+  // All other recipes (themes that are not shown on this page), so every thumbnail can find its recipe
+  const [extraDishes, setExtraDishes] = useState([]);
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      const fromStatic = staticThemes.flatMap((theme) => theme.dishes || []);
+      const fromFiles = await Promise.all(
+        themeConfig.map((theme) => markdownService.getRecipesForTheme(theme.name).catch(() => []))
+      );
+      if (!cancelled) setExtraDishes([...fromStatic, ...fromFiles.flat()]);
+    };
+    load();
+    return () => { cancelled = true; };
+  }, []);
+
   // Sliding "glass" pill behind the selected filter
   const rowRef = useRef(null);
   const buttonRefs = useRef({});
@@ -64,8 +83,8 @@ const RecipeThumbnails = ({ themes, onOpenDish }) => {
     () =>
       recipeThumbnails
         .filter((item) => !category || item.category === category)
-        .map((item) => ({ ...item, recipe: findDish(themes, item.dish) })),
-    [category, themes]
+        .map((item) => ({ ...item, recipe: findDish(themes, extraDishes, item.dish) })),
+    [category, themes, extraDishes]
   );
 
   return (
