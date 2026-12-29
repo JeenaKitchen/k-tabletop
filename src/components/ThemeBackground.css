@@ -185,3 +185,14 @@
     transform: rotate(360deg);
   }
 } 
+
+/* Theme picture: desktop picture, and a separate portrait picture for phones (<= 768px) */
+.theme-background-image {
+  background-image: var(--theme-bg-desktop);
+}
+
+@media (max-width: 768px) {
+  .theme-background-image {
+    background-image: var(--theme-bg-mobile);
+  }
+}
