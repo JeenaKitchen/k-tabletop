@@ -1588,3 +1588,30 @@
 .grow-brand-section .contact-me-cta-secondary {
   padding: 8px 12px;
 }
+
+/* Phone: Values we love + Kitchen Story = 48px top, 40px left/right. What's in Our Basket text = 24px. */
+@media (max-width: 768px) {
+  .landing-page .values-section {
+    padding-top: 48px;
+  }
+
+  .landing-page .kitchen-story-section {
+    padding-top: 48px;
+  }
+
+  .landing-page .values-section .values-inner,
+  .landing-page .kitchen-story-section .landing-section-inner {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .landing-page .basket-section .basket-inner {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .landing-page .basket-section .basket-text {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
