@@ -29,3 +29,32 @@
   line-height: 1.2;
   margin-bottom: 16px;
 }
+
+/* Same side space as the "What I cook" section: 48px inside the 1200px content width (40px on phones).
+   The text starts 24px lower than before. */
+.blog-hero--embedded {
+  --home-edge: max(48px, calc((100% - 1200px) / 2 + 48px));
+}
+
+@media (min-width: 701px) {
+  .blog-hero--embedded .blog-hero-inner {
+    left: var(--home-edge);
+    top: calc(18% + var(--blog-text-drop) + 24px);
+    width: clamp(240px, calc(41% - var(--home-edge) - 24px), 440px);
+  }
+}
+
+@media (min-width: 701px) and (max-width: 768px) {
+  .blog-hero--embedded .blog-hero-inner {
+    left: 40px;
+    width: clamp(240px, calc(41% - 40px - 24px), 440px);
+  }
+}
+
+@media (max-width: 700px) {
+  .blog-hero--embedded .blog-hero-inner {
+    padding-top: 56px;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
