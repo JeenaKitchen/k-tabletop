@@ -35,6 +35,7 @@ export const themeConfig = [
     koreanDescription: "치열하게 살던 20대 시절, 한강을 지날 때면 늘 이런 상상을 하곤 했어요. 잔디밭에 돗자리를 펴고 앉아 김밥이랑 사라다빵을 먹으며 노을 지는 하늘을 바라보는 로망이요. 지금의 남편과의 데이트도 좋고, 친구들과의 끝없는 수다도 좋고, 그저 선선한 밤바람 쐬며 멍때리는 저녁도 좋겠죠. 한국에 가면 언젠간 꼭 하고 말 거예요. 벌써 설레네요!",
     background: "/Themes/Han-river.jpg",
         mobileBackground: "/Themes/mobile/Han-river.jpg", // phone picture (1080x1920)
+        backgroundPosition: "center bottom", // desktop picture: keep the bottom (the food) when the window is wide and short
     // video: "/Videos/han-gang.mp4",
     sound: "/Sounds/han-gang.mp3",
     dishes: staticThemes.find(t => t.name === "Han River")?.dishes || []
