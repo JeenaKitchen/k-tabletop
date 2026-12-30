@@ -292,3 +292,9 @@ a.blog-post-card__link:hover .blog-post-card__thumb img {
     padding: 0 12px;
   }
 }
+
+/* "Guides from our trips" on the Blog page: h1, 32px, black (the Recipes title keeps the green) */
+.blog-posts__title.blog-posts__title--page {
+  font-size: 32px;
+  color: #000;
+}
