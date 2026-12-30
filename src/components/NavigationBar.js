@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from '../hooks/useTranslation';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -8,6 +8,26 @@ const NavigationBar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const navRef = useRef(null);
+
+  // Shares the real height of the navigation bar with the page styles as --nav-height
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return undefined;
+    const root = document.documentElement;
+    const update = () => root.style.setProperty('--nav-height', `${Math.round(nav.getBoundingClientRect().height)}px`);
+    update();
+    window.addEventListener('resize', update);
+    let observer;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(update);
+      observer.observe(nav);
+    }
+    return () => {
+      window.removeEventListener('resize', update);
+      if (observer) observer.disconnect();
+    };
+  }, []);
   const { t } = useTranslation('common');
 
   const isBlogActive =
@@ -65,7 +85,7 @@ const NavigationBar = () => {
     location.pathname.startsWith('/kr/k-tabletop');
 
   return (
-    <nav className={`navigation-bar ${isKTabletopPage ? 'compact' : ''} ${isMenuOpen ? 'menu-open' : ''}`}>
+    <nav ref={navRef} className={`navigation-bar ${isKTabletopPage ? 'compact' : ''} ${isMenuOpen ? 'menu-open' : ''}`}>
       <div className="nav-container">
         {/* Home Button */}
         <button 
