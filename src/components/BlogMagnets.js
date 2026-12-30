@@ -85,7 +85,7 @@ const BlogMagnets = () => {
   const previousLayoutRef = useRef(layoutKey);
 
   const [stage, setStage] = useState({ w: 0, h: 0 });
-  const [positions, setPositions] = useState(() => getInitialPositions(layoutKey)); // % of the picture
+  const [savedPositions, setPositions] = useState(() => getInitialPositions(layoutKey)); // % of the picture (where each magnet was placed)
   const [shapes, setShapes] = useState({}); // visible aspect + transparent margins, measured on load
   const [order, setOrder] = useState(() => blogMagnets.map((magnet) => magnet.id)); // last = on top
   const [draggingId, setDraggingId] = useState(null);
