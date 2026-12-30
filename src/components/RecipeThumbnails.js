@@ -67,13 +67,13 @@ const RecipeThumbnails = ({ themes, onOpenDish }) => {
   // Sliding "glass" pill behind the selected filter
   const rowRef = useRef(null);
   const buttonRefs = useRef({});
-  const [pill, setPill] = useState(null); // { x, w }
+  const [pill, setPill] = useState(null); // { x, y, w, h }
   const activeKey = category || 'all';
 
   useLayoutEffect(() => {
     const measure = () => {
       const button = buttonRefs.current[activeKey];
-      if (button) setPill({ x: button.offsetLeft, w: button.offsetWidth });
+      if (button) setPill({ x: button.offsetLeft, y: button.offsetTop, w: button.offsetWidth, h: button.offsetHeight });
     };
     measure();
     window.addEventListener('resize', measure);
@@ -109,7 +109,7 @@ const RecipeThumbnails = ({ themes, onOpenDish }) => {
             <span
               className="recipe-thumbs__pill"
               aria-hidden="true"
-              style={pill ? { width: pill.w, transform: `translateX(${pill.x}px)`, opacity: 1 } : undefined}
+              style={pill ? { width: pill.w, height: pill.h, transform: `translate(${pill.x}px, ${pill.y}px)`, opacity: 1 } : undefined}
             />
             <FilterButton ref={(el) => { buttonRefs.current.all = el; }} active={!category} onClick={() => setCategory(null)}>
               {TEXT.all[lang]}
