@@ -27,6 +27,27 @@ const GoogleAnalytics = () => {
 };
 
 // Language wrapper component to handle language detection from URL
+// Every time a new page opens it starts at the top (a #hash link such as the blog list keeps its own scroll)
+const ScrollToTop = () => {
+  const { pathname, hash } = useLocation();
+  const segments = pathname.split('/').filter(Boolean);
+  if (segments[0] === 'kr' || segments[0] === 'en' || segments[0] === 'ko') segments.shift();
+  // The recipe theme / dish urls belong to one page, so they do not jump to the top
+  const pageKey = segments[0] === 'k-tabletop' ? 'k-tabletop' : segments.join('/');
+  const firstRender = React.useRef(true);
+
+  React.useLayoutEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    if (hash) return;
+    window.scrollTo(0, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pageKey]);
+
+  return null;
+};
 const LanguageWrapper = ({ children }) => {
   const { changeLanguage, currentLanguage } = useTranslation();
   const location = useLocation();
@@ -61,6 +82,7 @@ function App() {
       <Router>
         <LanguageWrapper>
           <GoogleAnalytics />
+          <ScrollToTop />
           <div className="App">
             <NavigationBar />
             <Routes>
