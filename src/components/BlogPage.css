@@ -7,7 +7,7 @@
 /* ---------- Hero ---------- */
 .blog-hero {
   /* Tweak these if the pictures change */
-  --blog-nav-height: 60px; /* height of the fixed nav; the top of the picture sits behind it */
+  --blog-nav-height: var(--nav-height, 60px); /* height of the fixed nav; the top of the picture sits behind it */
   --blog-hero-text: #15422b; /* brand green */
   --blog-hero-ratio: 2880 / 1752; /* only used while the image is loading; the real image size takes over */
   /* Left edge of the text = left edge of the navigation bar content (centred, max 1200px, 24px padding) */
@@ -97,8 +97,8 @@
   .blog-hero-inner {
     position: static;
     width: auto;
-    /* top: below the nav bar + 32px | left/right: 24px | bottom: 28px */
-    padding: calc(var(--blog-nav-height) + 32px) 24px 28px;
+    /* top: below the nav bar + 56px (the hero starts with a title) | left/right: 24px | bottom: 28px */
+    padding: calc(var(--blog-nav-height) + 56px) 24px 28px;
   }
 
   .blog-page-title-image {
