@@ -53,10 +53,11 @@ const RecipeThumbnails = ({ themes, onOpenDish }) => {
     let cancelled = false;
     const load = async () => {
       const fromStatic = staticThemes.flatMap((theme) => theme.dishes || []);
-      const fromFiles = await Promise.all(
+            const fromFiles = await Promise.all(
         [...themeConfig.map((theme) => theme.name), 'Korean Dining Room'].map((name) =>
           markdownService.getRecipesForTheme(name).catch(() => [])
         )
+      );
       if (!cancelled) setExtraDishes([...fromStatic, ...fromFiles.flat()]);
     };
     load();
