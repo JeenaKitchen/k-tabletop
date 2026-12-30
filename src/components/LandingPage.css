@@ -1490,3 +1490,18 @@
     font-size: 1.75rem;
   }
 }
+
+/* Phone: the hero starts with a title, so it begins 56px below the navigation bar */
+@media (max-width: 768px) {
+  .landing-page {
+    padding-top: var(--nav-height, 60px);
+  }
+
+  .hero-section {
+    padding-top: 0;
+  }
+
+  .hero-section-inner {
+    padding-top: 56px;
+  }
+}
