@@ -42,7 +42,7 @@
 /* Sticky Modal Header */
 .modal-header {
   display: flex;
-  justify-content: flex-start;
+  justify-content: flex-end;
   align-items: center;
   padding: 8px 8px;
   flex-shrink: 0;
@@ -350,13 +350,13 @@
 @media (max-width: 768px) {
   .recipe-modal-overlay {
     top: 0px; /* Account for mobile navigation bar - positioned higher */
-    padding: 10px;
+    padding: 10px 32px; /* space between the popup and the screen edges */
     align-items: flex-start;
   }
   
   .recipe-modal {
-    width: 95vw;
-    max-width: 95vw;
+    width: 100%;
+    max-width: 100%;
     height: auto;
     max-height: 95vh;
     margin: 60px auto;
@@ -411,8 +411,8 @@
 
 @media (max-width: 480px) {
   .recipe-modal {
-    width: 98vw;
-    max-width: 98vw;
+    width: 100%;
+    max-width: 100%;
     border-radius: 8px;
   }
   
