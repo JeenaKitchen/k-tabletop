@@ -145,23 +145,19 @@ const BlogMagnets = () => {
     [layoutKey, stage, shapes]
   );
 
-  // Keep every magnet inside the zone when the size or the real image shapes change
-  useEffect(() => {
-    if (!stage.w || !stage.h) return;
-    setPositions((prev) => {
-      let changed = false;
-      const next = {};
-      blogMagnets.forEach((magnet) => {
-        const current = prev[magnet.id] || { x: magnet[layoutKey].x, y: magnet[layoutKey].y };
-        const clamped = clampToZone(rectFor(magnet, current), zonePx);
-        const x = (clamped.x / stage.w) * 100;
-        const y = (clamped.y / stage.h) * 100;
-        if (Math.abs(x - current.x) > 0.001 || Math.abs(y - current.y) > 0.001) changed = true;
-        next[magnet.id] = { x, y };
-      });
-      return changed ? next : prev;
+  // The positions shown on screen: the saved positions, kept inside the zone.
+  // The saved positions are never changed by this, so a picture that is still loading (its size is
+  // small for a moment) cannot push the magnets to the wrong place for good.
+  const positions = useMemo(() => {
+    if (!stage.w || !stage.h) return savedPositions;
+    const shown = {};
+    blogMagnets.forEach((magnet) => {
+      const current = savedPositions[magnet.id] || { x: magnet[layoutKey].x, y: magnet[layoutKey].y };
+      const clamped = clampToZone(rectFor(magnet, current), zonePx);
+      shown[magnet.id] = { x: (clamped.x / stage.w) * 100, y: (clamped.y / stage.h) * 100 };
     });
-  }, [layoutKey, stage, zonePx, rectFor]);
+    return shown;
+  }, [savedPositions, layoutKey, stage, zonePx, rectFor]);
 
   // Development only: warn when the starting layout has magnets on top of each other
   useEffect(() => {
