@@ -143,15 +143,16 @@
 }
 
 .category-tag {
-  display: inline-block;
-  padding: 6px 12px;
-  background-color: #F5F5F5;
-  color: #424242;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #F9F5ED;
+  border: 1px solid #E5DFD6;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.72);
 }
-
 .modal-recipe-button {
   background: var(--color-button-primary);
   color: white;
