@@ -1505,3 +1505,54 @@
     padding-top: 56px;
   }
 }
+
+/* Same side space as the "What I cook" section: 48px inside the 1200px content width (40px on phones) */
+.hero-section {
+  padding-left: max(48px, calc((100% - 1200px) / 2 + 48px));
+  padding-right: max(48px, calc((100% - 1200px) / 2 + 48px));
+  box-sizing: border-box;
+}
+
+.kitchen-story-content {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.basket-inner {
+  padding-left: 48px;
+  padding-right: 48px;
+}
+
+.grow-brand-section .contact-me-content {
+  padding-left: 48px;
+  padding-right: 48px;
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .hero-section-inner {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .basket-inner {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .grow-brand-section .contact-me-content {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+/* Desktop / tablet: the hero text starts at the left edge of the content and the picture ends at the right edge */
+@media (min-width: 769px) {
+  .hero-section-inner {
+    justify-content: space-between;
+  }
+}
