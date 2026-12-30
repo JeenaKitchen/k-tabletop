@@ -44,8 +44,10 @@ const RecipeModal = ({ isOpen, dish, onClose }) => {
       <div className="modal-content">
         {/* Simple Header with Close Button */}
         <div className="modal-header">
-          <button className="modal-close" onClick={handleClose}>
-            ×
+          <button className="modal-close" onClick={handleClose} aria-label="Close">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
           </button>
         </div>
         
