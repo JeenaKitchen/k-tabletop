@@ -632,3 +632,10 @@ a.item-card:visited {
     font-size: 12px;
   }
 }
+
+/* Phone: let the category buttons wrap onto as many rows as they need (the last ones were cut off) */
+@media (max-width: 768px) {
+  .filter-pills-container {
+    max-height: 400px;
+  }
+}
