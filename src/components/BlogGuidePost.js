@@ -22,7 +22,7 @@ const TEXT = {
   hours: { en: 'Hours', ko: '영업시간' },
   website: { en: 'Website', ko: '웹사이트' },
   instagram: { en: 'Instagram', ko: '인스타그램' },
-  copyAddress: { en: 'Copy address', ko: '주소 복사' },
+  copyAddress: { en: 'Copy Address', ko: '주소 복사' },
   share: { en: 'Share', ko: '공유하기' },
   linkCopied: { en: 'Link copied', ko: '링크가 복사됐어요' },
   addressCopied: { en: 'Address copied', ko: '주소가 복사됐어요' },
