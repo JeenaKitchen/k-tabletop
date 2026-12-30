@@ -650,3 +650,11 @@ a.item-card:visited {
     padding-top: 32px;
   }
 }
+
+/* Phone: page titles are 24px */
+@media (max-width: 768px) {
+  .items-page .items-title,
+  .items-page .items-featured-title {
+    font-size: 24px;
+  }
+}
