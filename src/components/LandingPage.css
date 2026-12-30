@@ -1665,3 +1665,15 @@
   background: var(--color-button-primary-hover);
   transform: translateY(-2px);
 }
+
+/* Grow your brand: Email Us = secondary look (white background, black text, light gray outline) like "Watch on YouTube" */
+.grow-brand-section .contact-me-cta-secondary {
+  background: var(--color-button-secondary-bg);
+  border: 1px solid var(--color-button-secondary-border);
+  color: #000000;
+}
+
+.grow-brand-section .contact-me-cta-secondary:hover {
+  background: var(--color-button-secondary-hover-bg);
+  transform: translateY(-2px);
+}
