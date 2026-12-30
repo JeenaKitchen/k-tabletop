@@ -345,6 +345,7 @@ const KTabletopPage = () => {
           <ThemeBackground 
             background={currentTheme?.background || ''} 
             mobileBackground={currentTheme?.mobileBackground || ''}
+            backgroundPosition={currentTheme?.backgroundPosition || ''}
             video={currentTheme?.video || ''} 
             isTransitioning={isThemeTransitioning}
             transitionDirection={transitionDirection}
