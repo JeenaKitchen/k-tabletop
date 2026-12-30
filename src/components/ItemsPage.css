@@ -639,3 +639,14 @@ a.item-card:visited {
     max-height: 400px;
   }
 }
+
+/* Phone: the hero starts with a picture, so it begins 32px below the navigation bar */
+@media (max-width: 768px) {
+  .items-page {
+    padding-top: var(--nav-height, 60px);
+  }
+
+  .items-page .items-featured-collection-inner {
+    padding-top: 32px;
+  }
+}
