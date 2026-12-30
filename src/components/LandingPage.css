@@ -1642,3 +1642,26 @@
     padding-right: 40px;
   }
 }
+
+/* Grow your brand: Schedule a Chat / Email Us look like the "Explore the Guides" button (dark green, white text, auto width) */
+.grow-brand-section .contact-me-cta-buttons {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.grow-brand-section .contact-me-cta,
+.grow-brand-section .contact-me-cta-secondary {
+  width: auto;
+  background: var(--color-button-primary);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 8px 12px;
+}
+
+.grow-brand-section .contact-me-cta:hover,
+.grow-brand-section .contact-me-cta-secondary:hover {
+  background: var(--color-button-primary-hover);
+  transform: translateY(-2px);
+}
