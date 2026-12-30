@@ -298,3 +298,10 @@ a.blog-post-card__link:hover .blog-post-card__thumb img {
   font-size: 32px;
   color: #000;
 }
+
+/* Phone: the Recipes title is 24px (the blog page title keeps its own 32px) */
+@media (max-width: 768px) {
+  .blog-posts__title:not(.blog-posts__title--page) {
+    font-size: 24px;
+  }
+}
