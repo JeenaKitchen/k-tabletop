@@ -33,7 +33,7 @@
 .blog-posts__title {
   margin: 0 0 20px;
   font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-size: 32px;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
