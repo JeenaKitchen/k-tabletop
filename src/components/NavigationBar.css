@@ -208,11 +208,14 @@
 /* Mobile Menu Container - Apple Style */
 .mobile-menu-container {
   position: fixed;
-  top: 60px; /* Start below the navigation bar */
+  top: 0; /* starts at the very top, behind the navigation bar, so there is no gap between them */
   left: 0;
   right: 0;
   width: 100vw;
-  height: calc(100vh - 60px); /* Full height minus navbar */
+  height: 100vh;
+  height: 100dvh;
+  padding-top: 64px; /* the height of the navigation bar, so the menu items start below it */
+  box-sizing: border-box;
   background: white;
   z-index: 1001;
   overflow-y: auto;
