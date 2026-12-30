@@ -190,7 +190,11 @@
 .theme-background-image {
   background-image: var(--theme-bg-desktop);
 }
-
+@media (min-width: 769px) {
+  .theme-background-image {
+    background-position: var(--theme-bg-position, center);
+  }
+}
 @media (max-width: 768px) {
   .theme-background-image {
     background-image: var(--theme-bg-mobile);
