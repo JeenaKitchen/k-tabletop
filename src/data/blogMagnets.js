@@ -42,7 +42,7 @@ export const blogMagnets = [
     city: 'hong-kong',
     aspect: 0.83,
     desktop: { x: 70, y: 27, width: 10 },
-    mobile: { x: 33, y: 23, width: 15 },
+    mobile: { x: 33.3, y: 22.6, width: 15 },
   },
   {
     id: 'san-francisco',
@@ -52,7 +52,7 @@ export const blogMagnets = [
     city: 'san-francisco',
     aspect: 0.78,
     desktop: { x: 85, y: 28, width: 10 },
-    mobile: { x: 65, y: 24, width: 14.5 },
+    mobile: { x: 54.7, y: 22.7, width: 14.5 },
   },
   {
     id: 'seattle',
@@ -62,7 +62,7 @@ export const blogMagnets = [
     city: 'seattle',
     aspect: 0.81,
     desktop: { x: 55, y: 36, width: 10.6 },
-    mobile: { x: 34, y: 38, width: 15 },
+    mobile: { x: 46.2, y: 35.4, width: 15 },
   },
   {
     id: 'macau',
@@ -72,7 +72,7 @@ export const blogMagnets = [
     city: 'macau',
     aspect: 1,
     desktop: { x: 71, y: 52, width: 10.6 },
-    mobile: { x: 62, y: 39, width: 15 },
+    mobile: { x: 64.5, y: 35.1, width: 15 },
   },
   {
     id: 'shenzhen',
@@ -82,7 +82,7 @@ export const blogMagnets = [
     city: 'shenzhen',
     aspect: 1,
     desktop: { x: 56, y: 64, width: 10.5 },
-    mobile: { x: 33, y: 53, width: 15 },
+    mobile: { x: 29.7, y: 41.7, width: 15 },
   },
   {
     // Decoration: can be moved, but has no link and no speech bubble
@@ -92,6 +92,6 @@ export const blogMagnets = [
     decoration: true,
     aspect: 0.85,
     desktop: { x: 86, y: 62, width: 10 },
-    mobile: { x: 64, y: 52, width: 15 },
+    mobile: { x: 53, y: 48.5, width: 15 },
   },
 ];
