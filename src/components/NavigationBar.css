@@ -435,3 +435,9 @@
   }
 }
  */
+
+/* The mobile menu starts at the very top of the screen (no gap), so the logo and the menu button must stay on top of it */
+.navigation-bar .nav-container {
+  position: relative;
+  z-index: 1002;
+}
