@@ -15,8 +15,8 @@
     "viewAll": "View All Items",
     "mute": "Mute",
     "unmute": "Unmute",
-    "soundOn": "Sound on",
-    "soundOff": "Sound off"
+    "soundOn": "Sound On",
+    "soundOff": "Sound Off"
   },
   "search": {
     "placeholder": "Search recipes...",
