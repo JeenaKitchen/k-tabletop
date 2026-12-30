@@ -61,15 +61,15 @@
 }
 
 .modal-close {
-  background: #ff6b6b;
-  color: #ff6b6b;
-  border: 1px solid #ff4343;
-  font-size: 1.2rem;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 4px;
+  width: auto;
+  height: auto;
+  color: #1f1f1f;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: opacity 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -77,10 +77,10 @@
 }
 
 .modal-close:hover {
-  background: #ff6b6b;
-  color: #3a3a3a;
+  background: none;
+  color: #1f1f1f;
+  opacity: 0.6;
 }
-
 /* Scrollable Content Area */
 .modal-content-body {
   flex: 1;
