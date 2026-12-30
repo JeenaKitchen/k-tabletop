@@ -1556,3 +1556,29 @@
     justify-content: space-between;
   }
 }
+
+/* Phone: Values we love, Kitchen Story, Explore ... Themes and What's in Our Basket use 24px */
+@media (max-width: 768px) {
+  .values-section .values-inner,
+  .kitchen-story-section .landing-section-inner,
+  .basket-section .basket-inner {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .kitchen-story-section .kitchen-story-content {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .animation-grid-text {
+    padding: 24px;
+  }
+
+  .animation-grid-text-image {
+    width: calc(100% + 48px);
+    margin-left: -24px;
+    margin-right: -24px;
+    margin-bottom: -24px;
+  }
+}
