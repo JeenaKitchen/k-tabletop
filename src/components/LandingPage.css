@@ -1615,3 +1615,10 @@
     padding-right: 0;
   }
 }
+
+/* Home page: every section paragraph is 16px */
+.landing-page .values-intro,
+.landing-page .values-item-text,
+.landing-page .basket-description {
+  font-size: 16px;
+}
