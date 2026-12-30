@@ -1582,3 +1582,9 @@
     margin-bottom: -24px;
   }
 }
+
+/* Grow your brand: button padding 8px 12px */
+.grow-brand-section .contact-me-cta,
+.grow-brand-section .contact-me-cta-secondary {
+  padding: 8px 12px;
+}
