@@ -46,7 +46,7 @@
 .items-featured-title {
   margin: 0 0 20px;
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-size: 32px;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
