@@ -1629,3 +1629,16 @@
 .landing-page .basket-description {
   font-size: 16px;
 }
+
+/* Phone: Values we love / What's in Our Basket titles 24px; Basket left/right padding 40px */
+@media (max-width: 768px) {
+  .landing-page .values-title,
+  .landing-page .basket-title {
+    font-size: 24px;
+  }
+
+  .landing-page .basket-section .basket-inner {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
