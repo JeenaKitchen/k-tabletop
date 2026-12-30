@@ -19,7 +19,7 @@ const TITLE_IMAGE = '/hero-image/image-text-blog.png';
 
 // Text of the button in the description. On the blog page it scrolls down to the list of guides,
 // on the home page it opens the blog page.
-const CTA_TEXT = { en: 'Explore the guides', ko: '가이드 둘러보기' };
+const CTA_TEXT = { en: 'Explore the Guides', ko: '가이드 둘러보기' };
 
 // The blog hero (fridge picture + title + text + button + city magnets).
 //   onCta:    what the button does
