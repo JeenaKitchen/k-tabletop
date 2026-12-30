@@ -66,7 +66,7 @@ const strawberrySandwichHero = {
     meta: ['15mins', '4 servings'],
     description:
       'A popular spring dessert in Korea, this sandwich is beautifully geometric and pillowy-soft. The secret to a clean cut is chilling the sandwich while tightly wrapped.',
-    recipeButton: 'Check the recipe',
+    recipeButton: 'Check the Recipe',
     recipeLink: 'cafe-in-seoul/strawberry-sandwich',
     ingredientsTitle: 'Ingredients & Tools',
     heroImage: '/items-images/favourites/strawberry-sandwich.jpg',
