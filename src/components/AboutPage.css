@@ -553,3 +553,11 @@
   padding-left: 0;
   padding-right: 0;
 }
+
+/* Phone: no extra space above the paragraphs */
+@media (max-width: 768px) {
+  .about-text p,
+  .about-story-section .about-section.text-left .about-text p {
+    padding-top: 0;
+  }
+}
