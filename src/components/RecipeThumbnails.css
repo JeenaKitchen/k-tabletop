@@ -53,10 +53,10 @@
 /* The pill moves behind the selected text. It slides, stretches a little and settles with a soft bounce. */
 .recipe-thumbs__pill {
   position: absolute;
-  top: var(--filter-box-pad);
-  bottom: var(--filter-box-pad);
+  top: 0;
   left: 0;
   width: 0;
+  height: 0;
   opacity: 0;
   border-radius: calc(var(--filter-box-radius) - var(--filter-box-pad));
   background: #1b3a27;
@@ -68,6 +68,7 @@
   transition:
     transform 0.5s cubic-bezier(0.32, 1.25, 0.5, 1),
     width 0.5s cubic-bezier(0.32, 1.25, 0.5, 1),
+    height 0.5s cubic-bezier(0.32, 1.25, 0.5, 1),
     opacity 0.2s ease;
 }
 
