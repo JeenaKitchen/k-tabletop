@@ -305,3 +305,10 @@ a.blog-post-card__link:hover .blog-post-card__thumb img {
     font-size: 24px;
   }
 }
+
+/* Phone: the blog page title is 24px too */
+@media (max-width: 768px) {
+  .blog-posts__title.blog-posts__title--page {
+    font-size: 24px;
+  }
+}
