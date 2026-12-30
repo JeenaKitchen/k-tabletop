@@ -110,9 +110,9 @@ const BlogPostList = () => {
   return (
     <section className="blog-posts" id="blog-posts" aria-labelledby="blog-posts-title">
       <div className="blog-posts__inner">
-        <h2 id="blog-posts-title" className="blog-posts__title">
+        <h1 id="blog-posts-title" className="blog-posts__title blog-posts__title--page">
           {SECTION_TITLE[lang]}
-        </h2>
+        </h1>
 
         <div className="blog-posts__filters">
           <div className="blog-posts__filter-row blog-posts__filter-row--countries" role="group" aria-label={TEXT.country[lang]}>
