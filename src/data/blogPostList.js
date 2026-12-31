@@ -184,11 +184,11 @@ export const blogPostList = [
       en: "La llorona Taqueria Mexicana",
       ko: "La llorona Taqueria Mexicana",
     },
-    body: {
-      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
-      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+      body: {
+      en: "Authentic Mexican food in generous portions at friendly prices, a casual spot for a late dinner near our Seattle hotel.",
+      ko: "푸짐한 양의 정통 멕시칸 음식을 합리적인 가격에 먹을 수 있는 곳이에요. 시애틀 호텔 근처에서 늦은 저녁을 먹기 좋아요.",
     },
-    slug: null,
+    slug: "seattle/la-llorona-taqueria-mexicana",
   },
   {
     id: "post-13",
