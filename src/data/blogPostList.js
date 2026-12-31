@@ -20,10 +20,10 @@ export const blogPostList = [
       ko: "Australia Daily Company",
     },
     body: {
-      en: "An authentic Japanese matcha dessert café from Tokyo with savoury Japanese dishes too, so it works for sweet and non-sweet eaters alike.",
-      ko: "도쿄에서 시작한 정통 일본식 말차 디저트 카페예요. 짭짤한 일본 음식도 있어서 단 것을 좋아하지 않는 사람과도 함께 가기 좋아요.",
+      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
+      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
     },
-    slug: "seattle/nana-green-tea",
+    slug: null,
   },
   {
     id: "post-02",
@@ -184,7 +184,7 @@ export const blogPostList = [
       en: "La llorona Taqueria Mexicana",
       ko: "La llorona Taqueria Mexicana",
     },
-      body: {
+    body: {
       en: "Authentic Mexican food in generous portions at friendly prices, a casual spot for a late dinner near our Seattle hotel.",
       ko: "푸짐한 양의 정통 멕시칸 음식을 합리적인 가격에 먹을 수 있는 곳이에요. 시애틀 호텔 근처에서 늦은 저녁을 먹기 좋아요.",
     },
@@ -200,10 +200,14 @@ export const blogPostList = [
       ko: "Nana Greantea",
     },
     body: {
-      en: "Dummy text. Replace this with a short description of the place or the item. It is long enough to run onto a third line, so you can check the two-line limit.",
-      ko: "더미 텍스트예요. 이 자리에 장소나 아이템에 대한 짧은 설명을 넣어 주세요. 세 줄이 넘어가는 길이라서 두 줄 제한이 잘 적용되는지 볼 수 있어요.",
+      en: "Nana’s Green Tea",
+      ko: "Nana’s Green Tea",
     },
-    slug: null,
+    body: {
+      en: "An authentic Japanese matcha dessert café from Tokyo with savoury Japanese dishes too, so it works for sweet and non-sweet eaters alike.",
+      ko: "도쿄에서 시작한 정통 일본식 말차 디저트 카페예요. 짭짤한 일본 음식도 있어서 단 것을 좋아하지 않는 사람과도 함께 가기 좋아요.",
+    },
+    slug: "seattle/nana-green-tea",
   },
   {
     id: "post-14",
