@@ -200,10 +200,6 @@ export const blogPostList = [
       ko: "Nana Greantea",
     },
     body: {
-      en: "Nana’s Green Tea",
-      ko: "Nana’s Green Tea",
-    },
-    body: {
       en: "An authentic Japanese matcha dessert café from Tokyo with savoury Japanese dishes too, so it works for sweet and non-sweet eaters alike.",
       ko: "도쿄에서 시작한 정통 일본식 말차 디저트 카페예요. 짭짤한 일본 음식도 있어서 단 것을 좋아하지 않는 사람과도 함께 가기 좋아요.",
     },
