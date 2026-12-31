@@ -8,8 +8,8 @@ instagram: https://www.instagram.com/lalloronataqueriamexicana/?hl=en
 
 La llorona Taqueria Mexicana serves authentic Mexican food in generous portions. The prices are reasonable, so you can enjoy lunch or a late-night dinner with colleagues, friends or even family in a casual, friendly atmosphere.
 
-![](Barbacoa Plate (Slow-Cooked Shredded Beef).JPG "Barbacoa Plate (slow-cooked shredded beef)")
-![](Barbacoa Plate with a Tortilla.JPG "Barbacoa Plate with a tortilla")
+![](Barbacoa Plate (Slow-Cooked Shredded Beef).jpg "Barbacoa Plate (slow-cooked shredded beef)")
+![](Barbacoa Plate with a Tortilla.jpg "Barbacoa Plate with a tortilla")
 
 Authentic, flavourful Mexican food near our hotel. After the Mt. Rainier tour, we had a late dinner here on Saturday. My husband ordered a wet burrito, and I had the Barbacoa Plate (slow-cooked shredded beef), which we haven’t seen in Australia. The roasted jalapeño wasn’t spicy, so I wrapped Mexican rice, shredded beef, refried beans and jalapeño in a tortilla. Overall, both dishes were pretty mild and oniony. We were starving after the 13-hour tour, yet we still left some food behind.
 
